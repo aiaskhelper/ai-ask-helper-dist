@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         爱问答助手
 // @namespace    aiask/askHelper
-// @version      2.7.15
+// @version      2.7.16
 // @author       aiask
 // @description  全平台网课答题助手，一键解析当前页面试题并获取答案，支持作业 / 考试 / 章节测验的自动收录与答题。已适配【超星学习通、知到智慧树、中国大学MOOC、职教云·智慧职教、云班课、国家开放大学、广东开放大学、上海开放大学、江苏开放大学、云南开放大学、四川开放大学、云上河开、安徽继续教育、河南继续教育、武汉理工继续教育、东北财经大学成教、芯位教育、青书学堂、优课在线UOOC、西财在线、华医网、麦能网、良师在线、川农在线、成教云、电大中专、京人平台、北京联大学堂、绎通继教云、继教云、继教在线、学起Plus、日照专业技术人员继续教育、亿学宝、文顶在线、柠檬文才、春风雨、出头系统、云幕学苑、21tb、168网校、learnin、广西自考助学、UMU互动平台】等 40+ 平台，更多平台持续适配中...
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAHVQTFRFR3BMgICBQD8/QUVHQ0ZIRUhKX2FiQD8/Tk1NP0VJPzs7Pz8/QD4+UE9QQD8/PVlnQD8/M6vj////n5+fN5C60NDQSl9qOXWSZL/qTFNXzOr4QWl8yMjItLS02traOIOnNZzN6OfnlJeZ9/f3PYGgpdrzmdXxgSBJqQAAABB0Uk5TAP5E6vys+7/Q0RhsfPFV/OwFarYAAAEESURBVHjapdHrboMgGIBhUHBaD/sAlTE8VOt2/5c4GlBMRZOl7w8j+kQQ0FaVwbG48IDq+piMPcgkO1bD/8DXvhD4/fb9ePDuGiqa2krV7pO1AxSLYIl2ABoeTLSvYMBi4N0sphOAlVaqg1aTPggmZYYaFvNMBYGQz6G6m2vbhEBvF81MxALFTDpbQQd3ZhvBgxqiFfBEO/CJ7ZxkNPcUbWBwn5DJw4KSsJHcHPCTLLDuQxpLkiMLbAIWJs1wBRVkyAFXT7Sa+AYQjTywNfOD74DNA18I9Ifjpg7Es/3Jj5eKyIEcBgNwhk5L8XMPonMQQcfNhBfRpIfbFbiRskCX5enFyz/07TSN9vGxKwAAAABJRU5ErkJggg==
@@ -2351,7 +2351,7 @@
       if (t[1].split(/\s+/).filter(Boolean).some((e => "MathJax" === e || e.startsWith("MathJax_") || "katex" === e || e.startsWith("katex-") || e.startsWith("mjx-")))) return true;
     }
     return false;
-  }, Le = /\uff08[^\S\r\n]*\uff09|\([^\S\r\n]*\)|\[[^\S\r\n]*\]|[_\uff3f]{2,}|[-\uff0d]{2,}|[\u2014\u2015\u2500\u2501]+|\t+/g, countBlankPlaceholders = e => Array.from(e.matchAll(Le)).length, normalizeQuestionWhitespace = e => e.replace(/[^\S\t]+/g, " ").replace(/^ +| +$/g, ""), $e = /^([A-Ha-h\uff21-\uff28\uff41-\uff48])(?:\s*[.\uff0e\u3002\u3001)\uff09]\s*|\s+)(.+)$/, Me = /^(\u7b54\u6848|\u89e3\u6790|\u63d0\u793a)\s*[:\uff1a]/, He = /^((\d+|[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343\u4e07]+)[\s.\uff0e\u3002\u3001)\uff09]+)+/, cleanQuestionPrefix = e => normalizeQuestionWhitespace(e.replace(He, "")), Oe = {
+  }, Le = /\uff08[^\S\r\n]*\uff09|\([^\S\r\n]*\)|\[[^\S\r\n]*\]|[_\uff3f]{2,}|[-\uff0d]{2,}|[\u2014\u2015\u2500\u2501]+|\t+/g, countBlankPlaceholders = e => Array.from(e.matchAll(Le)).length, normalizeQuestionWhitespace = e => e.replace(/[^\S\t]+/g, " ").replace(/^ +| +$/g, ""), Me = /^([A-Ha-h\uff21-\uff28\uff41-\uff48])(?:\s*[.\uff0e\u3002\u3001)\uff09]\s*|\s+)(.+)$/, $e = /^(\u7b54\u6848|\u89e3\u6790|\u63d0\u793a)\s*[:\uff1a]/, He = /^((\d+|[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\u5343\u4e07]+)[\s.\uff0e\u3002\u3001)\uff09]+)+/, cleanQuestionPrefix = e => normalizeQuestionWhitespace(e.replace(He, "")), Oe = {
     thinking: {
       type: "disabled"
     }
@@ -3702,6 +3702,10 @@
 
   function isParentChecked(e) {
     return e.parent().parent().hasClass("is-checked");
+  }
+
+  function readCheckboxState(e) {
+    return 1 === e.length && e.is('input[type="checkbox"]') ? true === e.prop("checked") : null;
   }
 
   function qc(e) {
@@ -5812,17 +5816,17 @@
               if (2 != E.fmt) continue;
               var U = e._lctf.getInterval(E.cDef, d), P = E.cDef[U + 2], L = E.scset[P];
               for (i = 0; i < L.length; i++) {
-                var $ = L[i], M = $.input;
-                if (!(M.length > b)) {
-                  for (S = true, I = 0; I < M.length; I++) {
+                var M = L[i], $ = M.input;
+                if (!($.length > b)) {
+                  for (S = true, I = 0; I < $.length; I++) {
                     var H = e._lctf.getInterval(E.cDef, a[p + 1 + I]);
-                    if (-1 == U && E.cDef[H + 2] != M[I]) {
+                    if (-1 == U && E.cDef[H + 2] != $[I]) {
                       S = false;
                       break;
                     }
                   }
                   if (S) {
-                    var O = $.substLookupRecords;
+                    var O = M.substLookupRecords;
                     for (_ = 0; _ < O.length; _ += 2) O[_], O[_ + 1];
                   }
                 }
@@ -5923,8 +5927,8 @@
           w = y + r.shift(), Math.abs(b - p) > Math.abs(w - d) ? p = b + r.shift() : d = w + r.shift(), 
           e.U.P.curveTo(i, h, m, f, g, x, k), e.U.P.curveTo(i, v, y, b, w, p, d)); else if ("o14" == A) {
             if (r.length > 0 && !o && (l = r.shift() + a.nominalWidthX, o = true), 4 == r.length) {
-              var E = r.shift(), U = r.shift(), P = r.shift(), L = r.shift(), $ = e.CFF.glyphBySE(a, P), M = e.CFF.glyphBySE(a, L);
-              e.U._drawCFF(a.CharStrings[$], n, a, i), n.x = E, n.y = U, e.U._drawCFF(a.CharStrings[M], n, a, i);
+              var E = r.shift(), U = r.shift(), P = r.shift(), L = r.shift(), M = e.CFF.glyphBySE(a, P), $ = e.CFF.glyphBySE(a, L);
+              e.U._drawCFF(a.CharStrings[M], n, a, i), n.x = E, n.y = U, e.U._drawCFF(a.CharStrings[$], n, a, i);
             }
             c && (e.U.P.closePath(i), c = false);
           } else if ("o19" == A || "o20" == A) {
@@ -7364,6 +7368,10 @@
       }));
     },
     ischecked: isParentChecked,
+    isMultipleChecked: e => {
+      const t = e.parent("li[data-index]");
+      return 1 === t.length ? t.hasClass("checked") : null;
+    },
     questionHook: e => {
       switch (j(e.html).attr("data-questiontype")) {
        case "2":
@@ -9101,7 +9109,7 @@
         question: e
       } ], ct.setPaper(a.hash, a);
     }
-  } ], $t = [ {
+  } ], Mt = [ {
     type: "hook",
     name: "hook",
     match: "gdrtvu.exam-cloud.cn" === location.host,
@@ -9138,7 +9146,7 @@
     finish: e => {
       j(".next .qm-primary-button").length && j(".next .qm-primary-button")[0].click();
     }
-  } ], Mt = [ {
+  } ], $t = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("open.ha.cn"),
@@ -9388,6 +9396,7 @@
         return isExist(".testpaper-question.js-testpaper-question");
       }));
     },
+    isMultipleChecked: readCheckboxState,
     ischecked: e => e.hasClass("checked"),
     questionHook: e => {
       switch (e.options = removeStartChar(e.options), e.$options = j(e.html).find(".testpaper-question-choice-inputs > label > input"), 
@@ -10164,6 +10173,7 @@
       null == (t = j(".epcl_circle")[e]) || t.click();
     },
     ischecked: isParentChecked,
+    isMultipleChecked: readCheckboxState,
     questionHook: e => {
       if (e.question = e.question.replace(/^[0-9]+\u3001/, "").trim(), e.question = titleClean(e.question), 
       e.options = removeStartChar(e.options), e.type = typeMatch(j(e.html).find(".eptimu_title").text().trim()), 
@@ -11151,6 +11161,7 @@
       }));
     },
     ischecked: isParentChecked,
+    isMultipleChecked: readCheckboxState,
     questionHook: (e, t) => {
       j(e.html).find(".qaCate.j-qacate.f-fl > span:eq(0)").attr("class");
       const n = K.learnUtilQuestionList[t];
@@ -12370,11 +12381,11 @@
       answerIndexes: s,
       type: t
     };
-  }, hasBgzkSolution = e => !!(null == e ? void 0 : e.solution) || ((null == e ? void 0 : e.subQuestions) ?? []).some((e => !!(null == e ? void 0 : e.solution))), Pn = [ 2, 3, 4 ], Ln = [ -1, 0, 1 ], $n = [ /\/Student\/Course\/Quiz\/Detail/i, /\/Student\/course\/resource\/quizDetail/i, /\/Student\/exam\/quiz/i ], Mn = ".question-quiz > .question-detail-container", isQuizPage = () => location.host.endsWith("bgzk-edu.cn") && $n.some((e => e.test(location.pathname))), getQuestions$1 = () => K.bgzkques || [], hasSolutions = () => getQuestions$1().some(hasBgzkSolution), isAnalysisMode = () => (e => {
+  }, hasBgzkSolution = e => !!(null == e ? void 0 : e.solution) || ((null == e ? void 0 : e.subQuestions) ?? []).some((e => !!(null == e ? void 0 : e.solution))), Pn = [ 2, 3, 4 ], Ln = [ -1, 0, 1 ], Mn = [ /\/Student\/Course\/Quiz\/Detail/i, /\/Student\/course\/resource\/quizDetail/i, /\/Student\/exam\/quiz/i ], $n = ".question-quiz > .question-detail-container", isQuizPage = () => location.host.endsWith("bgzk-edu.cn") && Mn.some((e => e.test(location.pathname))), getQuestions$1 = () => K.bgzkques || [], hasSolutions = () => getQuestions$1().some(hasBgzkSolution), isAnalysisMode = () => (e => {
     if (!e) return false;
     const t = Number(e.answerStatus);
     return !!Pn.includes(t) || 2 === Number(e.quizStatus) && Ln.includes(t);
-  })(K.bgzkquiz || null), questionsLoaded = () => getQuestions$1().length > 0, containersReady = () => isExist(Mn) && questionsLoaded(), waitOrSkip = async e => {
+  })(K.bgzkquiz || null), questionsLoaded = () => getQuestions$1().length > 0, containersReady = () => isExist($n) && questionsLoaded(), waitOrSkip = async e => {
     try {
       return await waitUntil(e, {
         timeout: 3e4
@@ -12434,7 +12445,7 @@
     match: () => isQuizPage(),
     types: [ "0", "1", "3" ],
     question: {
-      html: Mn,
+      html: $n,
       question: ".question-detail-description",
       options: ".question-detail-options .question-detail-option > label, .question-detail-judgment .el-radio",
       type: ".question-detail-type-desc",
@@ -13248,7 +13259,7 @@
     cnzx: Ct,
     cqsdx: yn,
     dufe: _n,
-    gkks: $t,
+    gkks: Mt,
     guokai: vt,
     huayi: Kt,
     jhjypt: In,
@@ -13262,7 +13273,7 @@
     mosoteach: cn,
     mynep: Gt,
     olearn: xn,
-    openha: Mt,
+    openha: $t,
     ouchn: dn,
     qingshu: It,
     quanshian: Gn,
@@ -15762,9 +15773,9 @@
   }, Pa = vue.createElementVNode("strong", null, "AI \u8bb2\u89e3 \xb7 \u5f85\u6838\u5bf9", -1), La = {
     class: "explanation-text",
     "aria-label": "AI \u8bb2\u89e3\u5185\u5bb9"
-  }, $a = {
-    key: 0
   }, Ma = {
+    key: 0
+  }, $a = {
     key: 0,
     role: "status"
   }, Ha = {
@@ -15852,8 +15863,8 @@
         key: t,
         class: "explanation-pair"
       }, [ Ea, vue.createElementVNode("div", Ua, vue.toDisplayString(e.user), 1), Pa, vue.createElementVNode("div", La, vue.toDisplayString(e.assistant), 1), e.truncated ? (vue.openBlock(), 
-      vue.createElementBlock("p", $a, "\u672c\u6b21\u5185\u5bb9\u8fbe\u5230\u957f\u5ea6\u4e0a\u9650\uff0c\u53ef\u80fd\u4e0d\u5b8c\u6574\uff1b\u53ef\u8ffd\u95ee\u5177\u4f53\u6b65\u9aa4\u3002")) : vue.createCommentVNode("", true) ])))), 128)), "preparing" === q.value.phase ? (vue.openBlock(), 
-      vue.createElementBlock("p", Ma, "\u6b63\u5728\u51c6\u5907\u5b8c\u6574\u9898\u9762\u4e0e\u56fe\u7247\uff0c\u5c1a\u672a\u8c03\u7528\u8bb2\u89e3\u6a21\u578b\u3002")) : vue.createCommentVNode("", true), "waiting" === q.value.phase ? (vue.openBlock(), 
+      vue.createElementBlock("p", Ma, "\u672c\u6b21\u5185\u5bb9\u8fbe\u5230\u957f\u5ea6\u4e0a\u9650\uff0c\u53ef\u80fd\u4e0d\u5b8c\u6574\uff1b\u53ef\u8ffd\u95ee\u5177\u4f53\u6b65\u9aa4\u3002")) : vue.createCommentVNode("", true) ])))), 128)), "preparing" === q.value.phase ? (vue.openBlock(), 
+      vue.createElementBlock("p", $a, "\u6b63\u5728\u51c6\u5907\u5b8c\u6574\u9898\u9762\u4e0e\u56fe\u7247\uff0c\u5c1a\u672a\u8c03\u7528\u8bb2\u89e3\u6a21\u578b\u3002")) : vue.createCommentVNode("", true), "waiting" === q.value.phase ? (vue.openBlock(), 
       vue.createElementBlock("p", Ha, "\u6b63\u5728\u7b49\u5f85 " + vue.toDisplayString(q.value.label) + "\uff1b\u51c6\u5907\u4e0e\u6a21\u578b\u5171\u7528\u5355\u6b21\u6700\u591a 60 \u79d2\u9884\u7b97\u3002", 1)) : vue.createCommentVNode("", true), q.value.message ? (vue.openBlock(), 
       vue.createElementBlock("p", Oa, vue.toDisplayString(q.value.message), 1)) : vue.createCommentVNode("", true), "preview" === q.value.phase ? (vue.openBlock(), 
       vue.createElementBlock("div", za, [ ja, vue.createElementVNode("p", null, vue.toDisplayString(q.value.label) + " \xb7 \u5c06\u53d1\u9001\u672c\u9898\u9898\u9762\u3001\u5b8c\u6574\u9009\u9879\u3001\u53c2\u8003\u7b54\u6848\u53ca\u6700\u8fd1\u5bf9\u8bdd\uff0c\u53ef\u80fd\u4ea7\u751f\u6a21\u578b\u8d39\u7528\u3002\u9884\u89c8\u6700\u591a\u4fdd\u7559\u4e94\u5206\u949f\u3002", 1), vue.createElementVNode("div", Da, "\u8ffd\u95ee\uff1a" + vue.toDisplayString(q.value.question), 1), vue.createElementVNode("div", Na, "\u53c2\u8003\u7b54\u6848\uff08\u672a\u8ba4\u8bc1\uff09\uff1a" + vue.toDisplayString(q.value.reference || "\u65e0"), 1), vue.createElementVNode("details", null, [ Ra, vue.createElementVNode("div", Fa, vue.toDisplayString(q.value.context), 1) ]), (vue.openBlock(true), 
@@ -16064,7 +16075,7 @@
     class: "aah-tag"
   }, Ui = {
     class: "ask-detail-actions"
-  }, Pi = [ "disabled" ], Li = [ "disabled" ], $i = [ "innerHTML" ], Mi = [ "innerHTML" ], Hi = {
+  }, Pi = [ "disabled" ], Li = [ "disabled" ], Mi = [ "innerHTML" ], $i = [ "innerHTML" ], Hi = {
     class: "ask-option-key"
   }, Oi = [ "innerHTML" ], zi = [ "innerHTML" ], ji = {
     class: "ask-option-key"
@@ -16146,10 +16157,10 @@
     class: "ask-empty"
   }, Tr = vue.createElementVNode("h2", null, "\u5f53\u524d\u9875\u9762\u672a\u8bc6\u522b\u5230\u9898\u76ee", -1), Sr = vue.createElementVNode("p", null, "\u6253\u5f00\u4f5c\u4e1a\u3001\u8003\u8bd5\u6216\u7ae0\u8282\u6d4b\u9a8c\u9875\u9762\u540e\u4f1a\u81ea\u52a8\u8bc6\u522b\u5e76\u5f00\u59cb\u67e5\u627e\u7b54\u6848\u3002", -1), Ir = vue.createElementVNode("li", null, "\u786e\u8ba4\u5f53\u524d\u7f51\u7ad9\u5728\u652f\u6301\u7684\u5e73\u53f0\u5217\u8868\u91cc", -1), Er = vue.createElementVNode("li", null, "\u9898\u76ee\u5728 iframe \u91cc\u65f6\uff0c\u7b49\u9875\u9762\u5b8c\u5168\u52a0\u8f7d\u540e\u518d\u6253\u5f00\u9762\u677f", -1), Ur = vue.createElementVNode("li", null, "\u8bc6\u522b\u4e0d\u5230\u53ef\u4ee5\u5148\u7528\u300c\u641c\u9898\u300d\uff0c\u5e76\u628a\u9875\u9762\u5730\u5740\u53cd\u9988\u7ed9\u4f5c\u8005", -1), Pr = {
     class: "ask-empty-actions"
-  }, Lr = [ "innerHTML" ], $r = {
+  }, Lr = [ "innerHTML" ], Mr = {
     key: 2,
     class: "area-foot"
-  }, Mr = {
+  }, $r = {
     class: "ask-tally num"
   }, Hr = {
     class: "is-done",
@@ -16222,7 +16233,7 @@
         miss: "\u672a\u547d\u4e2d",
         wait: "\u5f85\u786e\u8ba4",
         off: "\u4e0d\u67e5"
-      }, L = vue.computed((() => "off" === U.value[2].state && U.value.every((e => "hit" !== e.state)) ? "AI \u672a\u5f00\u542f\uff1a\u53ef\u5728 \u8bbe\u7f6e \u2192 \u7b54\u9898 \u4e2d\u542f\u7528\uff0c\u7ed3\u679c\u9700\u8981\u4f60\u786e\u8ba4\u540e\u624d\u586b\u5165" : "")), M = vue.computed((() => {
+      }, L = vue.computed((() => "off" === U.value[2].state && U.value.every((e => "hit" !== e.state)) ? "AI \u672a\u5f00\u542f\uff1a\u53ef\u5728 \u8bbe\u7f6e \u2192 \u7b54\u9898 \u4e2d\u542f\u7528\uff0c\u7ed3\u679c\u9700\u8981\u4f60\u786e\u8ba4\u540e\u624d\u586b\u5165" : "")), $ = vue.computed((() => {
         var e, n;
         const a = null == (n = null == (e = t.current) ? void 0 : e.form) ? void 0 : n.match;
         return Array.isArray(a) ? a : [];
@@ -16308,13 +16319,13 @@
         }, [ vue.createElementVNode("div", {
           class: "ask-stem reading-passage",
           innerHTML: renderSafeQuestionHtml(vue.unref(t).current.question)
-        }, null, 8, $i), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.options, ((e, n) => (vue.openBlock(), vue.createElementBlock("div", {
+        }, null, 8, Mi), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.options, ((e, n) => (vue.openBlock(), vue.createElementBlock("div", {
           key: n,
           class: "ask-sub"
         }, [ vue.createElementVNode("div", {
           class: "ask-sub-title",
           innerHTML: renderSafeQuestionHtml(n + 1 + ". " + e.question)
-        }, null, 8, Mi), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((e, a) => {
+        }, null, 8, $i), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((e, a) => {
           var i, r, s, o, l, m;
           return vue.openBlock(), vue.createElementBlock("div", {
             key: a,
@@ -16338,12 +16349,12 @@
         }, null, 8, zi), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.options, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
           key: t,
           class: vue.normalizeClass([ "ask-option", {
-            "is-hit": M.value.includes(t)
+            "is-hit": $.value.includes(t)
           } ])
         }, [ vue.createElementVNode("span", ji, vue.toDisplayString(optionKey(t)), 1), vue.createElementVNode("span", {
           class: "ask-option-text",
           innerHTML: renderSafeQuestionHtml(e)
-        }, null, 8, Di), M.value.includes(t) ? (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
+        }, null, 8, Di), $.value.includes(t) ? (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
           key: 0,
           icon: "mdi:check",
           class: "ask-option-check"
@@ -16463,7 +16474,7 @@
           key: 0,
           class: "ask-empty-types",
           innerHTML: renderSafeHtml(vue.unref(t).typesMd)
-        }, null, 8, Lr)) : vue.createCommentVNode("", true) ])), vue.unref(t).questionList.length ? (vue.openBlock(), vue.createElementBlock("footer", $r, [ vue.createElementVNode("div", Mr, [ vue.createElementVNode("span", Hr, [ vue.createVNode(di, {
+        }, null, 8, Lr)) : vue.createCommentVNode("", true) ])), vue.unref(t).questionList.length ? (vue.openBlock(), vue.createElementBlock("footer", Mr, [ vue.createElementVNode("div", $r, [ vue.createElementVNode("span", Hr, [ vue.createVNode(di, {
           mark: "done",
           size: 12
         }), Or, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.done), 1) ]), vue.createElementVNode("span", zr, [ vue.createVNode(di, {
@@ -16832,10 +16843,10 @@
     class: "form-row"
   }, Is = vue.createElementVNode("label", null, [ vue.createTextVNode("\u9009\u9879 "), vue.createElementVNode("small", null, "\u70b9\u5b57\u6bcd\u6807\u8bb0\u6b63\u786e\u7b54\u6848") ], -1), Es = {
     class: "option-list"
-  }, Us = [ "onClick" ], Ps = [ "onUpdate:modelValue" ], Ls = [ "onClick" ], $s = {
+  }, Us = [ "onClick" ], Ps = [ "onUpdate:modelValue" ], Ls = [ "onClick" ], Ms = {
     key: 1,
     class: "form-row"
-  }, Ms = vue.createElementVNode("label", null, "\u7b54\u6848", -1), Hs = {
+  }, $s = vue.createElementVNode("label", null, "\u7b54\u6848", -1), Hs = {
     class: "option-list"
   }, Os = [ "onUpdate:modelValue" ], zs = [ "onClick" ], js = vue.defineComponent({
     __name: "QuestionEdit",
@@ -16908,7 +16919,7 @@
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: 0 !== a ? "mdi:minus" : "mdi:plus"
       }, null, 8, [ "icon" ]) ], 8, Ls) ])))), 128)) ]) ])) : Array.isArray(e.ques.answer) && 0 === e.ques.options.length ? (vue.openBlock(), 
-      vue.createElementBlock("div", $s, [ Ms, vue.createElementVNode("div", Hs, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.ques.answer, ((t, n) => (vue.openBlock(), 
+      vue.createElementBlock("div", Ms, [ $s, vue.createElementVNode("div", Hs, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.ques.answer, ((t, n) => (vue.openBlock(), 
       vue.createElementBlock("div", {
         key: n,
         class: "option-row"
@@ -17362,9 +17373,9 @@
     class: "qt-strategy-label"
   }, "\u5df2\u5b58\u5728\u7684\u9898", -1), Lo = {
     class: "qt-radio"
-  }, $o = {
-    class: "qt-radio"
   }, Mo = {
+    class: "qt-radio"
+  }, $o = {
     class: "qt-stats num"
   }, Ho = {
     class: "qt-stat-error"
@@ -17488,11 +17499,11 @@
         "onUpdate:modelValue": n[0] || (n[0] = e => s.value = e),
         type: "radio",
         value: "overwrite"
-      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("\u8986\u76d6") ]), vue.createElementVNode("label", $o, [ vue.withDirectives(vue.createElementVNode("input", {
+      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("\u8986\u76d6") ]), vue.createElementVNode("label", Mo, [ vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": n[1] || (n[1] = e => s.value = e),
         type: "radio",
         value: "skip"
-      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("\u8df3\u8fc7") ]) ]), vue.createElementVNode("span", Mo, [ vue.createTextVNode(" \u5171 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.total), 1), vue.createTextVNode(" \xb7 \u65b0\u589e "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.create), 1), vue.createTextVNode(" \xb7 \u8986\u76d6 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.overwrite), 1), vue.createTextVNode(" \xb7 \u8df3\u8fc7 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.skip), 1), w.value.stats.error ? (vue.openBlock(), 
+      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("\u8df3\u8fc7") ]) ]), vue.createElementVNode("span", $o, [ vue.createTextVNode(" \u5171 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.total), 1), vue.createTextVNode(" \xb7 \u65b0\u589e "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.create), 1), vue.createTextVNode(" \xb7 \u8986\u76d6 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.overwrite), 1), vue.createTextVNode(" \xb7 \u8df3\u8fc7 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.skip), 1), w.value.stats.error ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 0
       }, [ vue.createTextVNode(" \xb7 "), vue.createElementVNode("b", Ho, "\u9519\u8bef " + vue.toDisplayString(w.value.stats.error), 1) ], 64)) : vue.createCommentVNode("", true) ]), Oo, vue.createElementVNode("button", {
@@ -17642,11 +17653,11 @@
     role: "menu"
   }, Il = [ "disabled" ], El = vue.createElementVNode("small", null, "\u4e5f\u53ef\u4ee5\u76f4\u63a5\u628a\u6587\u4ef6\u62d6\u8fdb\u9875\u9762", -1), Ul = vue.createElementVNode("small", null, "\u7c98\u8d34\u9898\u76ee\u6587\u672c\uff0c\u53ef\u7528 AI \u6574\u7406\u683c\u5f0f", -1), Pl = {
     class: "lib-menu-wrap"
-  }, Ll = [ "aria-expanded" ], $l = {
+  }, Ll = [ "aria-expanded" ], Ml = {
     key: 0,
     class: "aah-menu lib-menu",
     role: "menu"
-  }, Ml = vue.createElementVNode("small", null, "\u52a0\u5bc6\u6587\u4ef6\uff0c\u53ef\u5728\u5176\u4ed6\u6d4f\u89c8\u5668\u5bfc\u5165", -1), Hl = {
+  }, $l = vue.createElementVNode("small", null, "\u52a0\u5bc6\u6587\u4ef6\uff0c\u53ef\u5728\u5176\u4ed6\u6d4f\u89c8\u5668\u5bfc\u5165", -1), Hl = {
     key: 0,
     class: "area-sheet",
     role: "dialog",
@@ -17661,7 +17672,7 @@
   }, Nl = vue.createElementVNode("p", null, "\u677e\u5f00\u5bfc\u5165\u5907\u4efd\u6587\u4ef6\uff08.bak\uff09", -1), Rl = 100, Fl = vue.defineComponent({
     __name: "Library",
     setup(e) {
-      const t = ha(), n = qa(), a = useLibraryCount(), q = vue.shallowRef(Cache.matchGet("ques1_") || []), A = vue.shallowRef(null), _ = vue.ref(""), C = vue.ref(false), S = vue.ref(""), I = vue.ref(Rl), E = vue.ref(0), U = vue.ref(""), P = vue.ref(false), L = vue.ref(false), M = vue.ref(null), H = vue.ref(false);
+      const t = ha(), n = qa(), a = useLibraryCount(), q = vue.shallowRef(Cache.matchGet("ques1_") || []), A = vue.shallowRef(null), _ = vue.ref(""), C = vue.ref(false), S = vue.ref(""), I = vue.ref(Rl), E = vue.ref(0), U = vue.ref(""), P = vue.ref(false), L = vue.ref(false), $ = vue.ref(null), H = vue.ref(false);
       let O = 0;
       const z = vue.computed((() => n.saveQuestionData.length > 0)), j = vue.ref("saved" === t.subPage && z.value ? "saved" : "all");
       vue.watch(z, (e => {
@@ -17719,7 +17730,7 @@
         "`" === e.key && W.value++;
       }, startImportFile = () => {
         var e;
-        U.value = "", null == (e = M.value) || e.click();
+        U.value = "", null == (e = $.value) || e.click();
       }, importFile = e => {
         L.value = true, ((e, t) => {
           const n = new FileReader;
@@ -17745,7 +17756,7 @@
       }, handleFileChange = e => {
         var t;
         const n = null == (t = e.target.files) ? void 0 : t[0];
-        n && importFile(n), M.value && (M.value.value = "");
+        n && importFile(n), $.value && ($.value.value = "");
       }, openTool = () => {
         U.value = "", P.value = true;
       }, closeTool = () => {
@@ -17894,7 +17905,7 @@
       }, [ vue.createTextVNode(" \xb7 \u7b5b\u9009\u540e "), vue.createElementVNode("b", null, vue.toDisplayString(R.value.length), 1) ], 64)) : vue.createCommentVNode("", true), L.value ? (vue.openBlock(), 
       vue.createElementBlock("span", Al, "\u5bfc\u5165\u4e2d\u2026")) : vue.createCommentVNode("", true) ]), _l, vue.createElementVNode("input", {
         ref_key: "uploadInput",
-        ref: M,
+        ref: $,
         type: "file",
         accept: ".bak",
         class: "lib-file-input",
@@ -17924,12 +17935,12 @@
         onClick: i[8] || (i[8] = e => U.value = "export" === U.value ? "" : "export")
       }, [ vue.createTextVNode(" \u5bfc\u51fa"), vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:chevron-down"
-      }) ], 8, Ll), "export" === U.value ? (vue.openBlock(), vue.createElementBlock("div", $l, [ vue.createElementVNode("button", {
+      }) ], 8, Ll), "export" === U.value ? (vue.openBlock(), vue.createElementBlock("div", Ml, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-menu-item",
         role: "menuitem",
         onClick: i[9] || (i[9] = e => doExport("backup"))
-      }, [ vue.createTextVNode(" \u5bfc\u51fa\u5907\u4efd\uff08.bak\uff09"), Ml ]), W.value > 10 ? (vue.openBlock(), 
+      }, [ vue.createTextVNode(" \u5bfc\u51fa\u5907\u4efd\uff08.bak\uff09"), $l ]), W.value > 10 ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 0
       }, [ vue.createElementVNode("button", {
@@ -18166,9 +18177,9 @@
     value: "anthropic-messages"
   }, "Claude \u517c\u5bb9 \xb7 Magpie \u63a8\u8350", -1), Pc = vue.createElementVNode("option", {
     value: "openai-compatible"
-  }, "OpenAI \u517c\u5bb9", -1), Lc = [ Uc, Pc ], $c = {
+  }, "OpenAI \u517c\u5bb9", -1), Lc = [ Uc, Pc ], Mc = {
     class: "ai-config-field"
-  }, Mc = vue.createElementVNode("span", null, "\u72ec\u7acb\u7f51\u5173\u5bc6\u94a5\uff08\u53ef\u9009\uff09", -1), Hc = [ "placeholder" ], Oc = {
+  }, $c = vue.createElementVNode("span", null, "\u72ec\u7acb\u7f51\u5173\u5bc6\u94a5\uff08\u53ef\u9009\uff09", -1), Hc = [ "placeholder" ], Oc = {
     class: "ai-wizard-actions"
   }, zc = [ "disabled" ], jc = {
     key: 1,
@@ -18247,7 +18258,7 @@
         "onUpdate:modelValue": t[1] || (t[1] = e => x.value = e),
         class: "aah-select",
         "aria-label": "\u672c\u673a\u7f51\u5173\u63a5\u53e3"
-      }, Lc, 512), [ [ vue.vModelSelect, x.value ] ]) ]), vue.createElementVNode("label", $c, [ Mc, vue.withDirectives(vue.createElementVNode("input", {
+      }, Lc, 512), [ [ vue.vModelSelect, x.value ] ]) ]), vue.createElementVNode("label", Mc, [ $c, vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": t[2] || (t[2] = e => q.value = e),
         class: "aah-input",
         "aria-label": "\u672c\u673a\u7f51\u5173\u5bc6\u94a5",
@@ -18349,10 +18360,10 @@
   }, Lu = {
     class: "ai-wizard-steps",
     "aria-label": "\u914d\u7f6e\u8fdb\u5ea6"
-  }, $u = vue.createElementVNode("span", {
+  }, Mu = vue.createElementVNode("span", {
     class: "ai-wizard-dot",
     "aria-hidden": "true"
-  }, null, -1), Mu = {
+  }, null, -1), $u = {
     key: 0,
     class: "ai-wizard-body"
   }, Hu = vue.createElementVNode("p", {
@@ -18445,9 +18456,9 @@
   }, " \u9009\u300c\u81ea\u52a8\u300d\u65f6\uff0c\u767b\u5f55\u540e\u4f60\u7684 API Key \u4f1a\u7ecf\u7231\u95ee\u7b54\u670d\u52a1\u5668\u8f6c\u53d1\u7ed9\u5382\u5546\uff1b\u6211\u4eec\u4e0d\u4fdd\u5b58\u5b83\u3002\u5f53\u524d\u4efb\u52a1\u5931\u8d25\u4e0d\u81ea\u52a8\u91cd\u53d1\uff0c\u53ef\u4e3b\u52a8\u5207\u6362\u94fe\u8def\u540e\u91cd\u8bd5\u3002 \u4ecb\u610f\u7684\u8bdd\u9009\u300c\u4ec5\u76f4\u8fde\u300d\u3002 ", -1), Lp = {
     key: 0,
     class: "aah-card ai-config-detail"
-  }, $p = {
-    class: "ai-config-section-head"
   }, Mp = {
+    class: "ai-config-section-head"
+  }, $p = {
     class: "ai-config-card-tags"
   }, Hp = {
     key: 0,
@@ -18535,7 +18546,7 @@
     class: "ai-config-field"
   }, Ud = vue.createElementVNode("span", null, "\u6a21\u578b\u540d\u79f0", -1), Pd = {
     class: "ai-config-field"
-  }, Ld = vue.createElementVNode("span", null, "API Key", -1), $d = [ "placeholder" ], Md = {
+  }, Ld = vue.createElementVNode("span", null, "API Key", -1), Md = [ "placeholder" ], $d = {
     key: 0,
     class: "aah-alert aah-alert-error",
     role: "alert"
@@ -18558,7 +18569,7 @@
         var t;
         return null == (t = e.credential) ? void 0 : t.value;
       })));
-      const s = t.settings.instances[0], l = vue.ref(s ? 2 : 1), _ = vue.ref((null == s ? void 0 : s.channelId) ?? ""), C = vue.ref(false), I = vue.ref(t.settings.defaultChannelId || (null == s ? void 0 : s.channelId) || ""), E = vue.ref(false), U = vue.ref(false), P = vue.ref(false), L = vue.ref(""), M = vue.ref(""), H = vue.ref(""), O = vue.ref(""), z = vue.ref(""), j = vue.ref(null), channelOf2 = e => {
+      const s = t.settings.instances[0], l = vue.ref(s ? 2 : 1), _ = vue.ref((null == s ? void 0 : s.channelId) ?? ""), C = vue.ref(false), I = vue.ref(t.settings.defaultChannelId || (null == s ? void 0 : s.channelId) || ""), E = vue.ref(false), U = vue.ref(false), P = vue.ref(false), L = vue.ref(""), $ = vue.ref(""), H = vue.ref(""), O = vue.ref(""), z = vue.ref(""), j = vue.ref(null), channelOf2 = e => {
         const n = resolveChannel(t.catalog, t.settings.customChannels, e);
         return n ? asChannel(n) : void 0;
       }, isCustom = e => t.settings.customChannels.some((t => t.id === e)), D = vue.computed((() => t.catalogForDisplay().filter((e => !t.settings.instances.some((t => t.channelId === e.id)))))), N = vue.computed((() => C.value ? D.value : D.value.slice(0, 6))), R = vue.computed((() => t.settings.instances.map((e => ({
@@ -18592,7 +18603,7 @@
         _.value = "", l.value = 1, C.value = false, a.value = true;
       }, editCustom = (e = "") => {
         const n = t.settings.customChannels.find((t => t.id === e));
-        L.value = e, M.value = (null == n ? void 0 : n.baseUrl) ?? "", H.value = (null == n ? void 0 : n.model) ?? "", 
+        L.value = e, $.value = (null == n ? void 0 : n.baseUrl) ?? "", H.value = (null == n ? void 0 : n.model) ?? "", 
         O.value = "", z.value = "", P.value = true, E.value = false;
       }, closeCustom = () => {
         O.value = "", P.value = false;
@@ -18600,7 +18611,7 @@
         try {
           const e = L.value || `custom-${createAiNonce()}`;
           t.saveCustomChannel(e, {
-            baseUrl: M.value,
+            baseUrl: $.value,
             model: H.value,
             credential: O.value
           }), I.value = e, a.value = !1, closeCustom(), msg("\u5df2\u4fdd\u5b58\u81ea\u5b9a\u4e49\u63a5\u53e3\uff0c\u4f7f\u7528\u65f6\u7ecf\u7231\u95ee\u7b54\u8f6c\u53d1\u3002", "success");
@@ -18663,7 +18674,7 @@
             done: l.value > t + 1,
             current: l.value === t + 1
           })
-        }, [ $u, vue.createElementVNode("span", null, vue.toDisplayString(e), 1) ], 2))), 64)) ]), 1 === l.value ? (vue.openBlock(), vue.createElementBlock("div", Mu, [ Hu, vue.createElementVNode("div", Ou, [ (vue.openBlock(true), 
+        }, [ Mu, vue.createElementVNode("span", null, vue.toDisplayString(e), 1) ], 2))), 64)) ]), 1 === l.value ? (vue.openBlock(), vue.createElementBlock("div", $u, [ Hu, vue.createElementVNode("div", Ou, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(N.value, (e => (vue.openBlock(), vue.createElementBlock("button", {
           key: e.id,
           type: "button",
@@ -18794,9 +18805,9 @@
         vue.createElementBlock("section", Lp, [ (vue.openBlock(), vue.createBlock(xc, {
           key: I.value,
           "config-id": I.value
-        }, null, 8, [ "config-id" ])), vue.createElementVNode("header", $p, [ vue.createElementVNode("div", null, [ vue.createElementVNode("h4", null, vue.toDisplayString(B.value.name), 1), vue.createElementVNode("p", null, vue.toDisplayString(B.value.providerKind) + " \xb7 " + vue.toDisplayString(B.value.baseUrl), 1) ]), vue.createElementVNode("span", {
+        }, null, 8, [ "config-id" ])), vue.createElementVNode("header", Mp, [ vue.createElementVNode("div", null, [ vue.createElementVNode("h4", null, vue.toDisplayString(B.value.name), 1), vue.createElementVNode("p", null, vue.toDisplayString(B.value.providerKind) + " \xb7 " + vue.toDisplayString(B.value.baseUrl), 1) ]), vue.createElementVNode("span", {
           class: vue.normalizeClass([ "aah-tag", (null == (o = F.value.credential) ? void 0 : o.value) ? "aah-tag-success" : "aah-tag-warning" ])
-        }, vue.toDisplayString((null == (T = F.value.credential) ? void 0 : T.value) ? isCustom(B.value.id) ? "\u5df2\u914d\u7f6e" : "\u53ef\u7528" : "\u5f85\u586b API Key"), 3) ]), vue.createElementVNode("div", Mp, [ (vue.openBlock(true), 
+        }, vue.toDisplayString((null == (T = F.value.credential) ? void 0 : T.value) ? isCustom(B.value.id) ? "\u5df2\u914d\u7f6e" : "\u53ef\u7528" : "\u5f85\u586b API Key"), 3) ]), vue.createElementVNode("div", $p, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(channelTags)(B.value), (e => (vue.openBlock(), vue.createElementBlock("span", {
           key: e.label,
           class: vue.normalizeClass([ "aah-tag", e.cls ])
@@ -18937,11 +18948,11 @@
           onClick: closeCustom
         }, "\u5173\u95ed") ]), vue.createElementVNode("div", _d, [ Cd, vue.createElementVNode("label", Td, [ Sd, vue.withDirectives(vue.createElementVNode("input", {
           class: "aah-input",
-          "onUpdate:modelValue": i[24] || (i[24] = e => M.value = e),
+          "onUpdate:modelValue": i[24] || (i[24] = e => $.value = e),
           "aria-label": "\u81ea\u5b9a\u4e49 API \u5730\u5740",
           placeholder: "https://api.example.com/v1",
           autocomplete: "off"
-        }, null, 512), [ [ vue.vModelText, M.value ] ]), Id ]), vue.createElementVNode("label", Ed, [ Ud, vue.withDirectives(vue.createElementVNode("input", {
+        }, null, 512), [ [ vue.vModelText, $.value ] ]), Id ]), vue.createElementVNode("label", Ed, [ Ud, vue.withDirectives(vue.createElementVNode("input", {
           class: "aah-input",
           "onUpdate:modelValue": i[25] || (i[25] = e => H.value = e),
           "aria-label": "\u81ea\u5b9a\u4e49 AI \u6a21\u578b",
@@ -18954,7 +18965,7 @@
           type: "password",
           autocomplete: "off",
           placeholder: L.value ? "\u5730\u5740\u4e0d\u53d8\u53ef\u7559\u7a7a\uff1b\u66f4\u6362\u5730\u5740\u9700\u91cd\u65b0\u586b\u5199" : "\u586b\u5199 API Key"
-        }, null, 8, $d), [ [ vue.vModelText, O.value ] ]) ]), z.value ? (vue.openBlock(), vue.createElementBlock("p", Md, vue.toDisplayString(z.value), 1)) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", {
+        }, null, 8, Md), [ [ vue.vModelText, O.value ] ]) ]), z.value ? (vue.openBlock(), vue.createElementBlock("p", $d, vue.toDisplayString(z.value), 1)) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", {
           class: "modal-footer"
         }, [ vue.createElementVNode("button", {
           class: "aah-btn",
@@ -19200,9 +19211,9 @@
   }, Lh = {
     key: 1,
     class: "settings-rows"
-  }, $h = {
-    class: "config-item"
   }, Mh = {
+    class: "config-item"
+  }, $h = {
     class: "config-item-content"
   }, Hh = {
     class: "config-label"
@@ -19301,7 +19312,7 @@
       };
       return vue.onMounted((() => {
         f.value && t.fetchUserInfo();
-      })), (e, i) => (vue.openBlock(), vue.createElementBlock("div", bh, [ f.value ? (vue.openBlock(), vue.createElementBlock("div", Lh, [ vue.createElementVNode("div", $h, [ vue.createElementVNode("div", Mh, [ vue.createElementVNode("div", Hh, [ vue.unref(t).avatar ? (vue.openBlock(), 
+      })), (e, i) => (vue.openBlock(), vue.createElementBlock("div", bh, [ f.value ? (vue.openBlock(), vue.createElementBlock("div", Lh, [ vue.createElementVNode("div", Mh, [ vue.createElementVNode("div", $h, [ vue.createElementVNode("div", Hh, [ vue.unref(t).avatar ? (vue.openBlock(), 
       vue.createElementBlock("img", {
         key: 0,
         src: vue.unref(t).avatar,
@@ -19501,9 +19512,9 @@
     class: "label-desc"
   }, "\u4e5f\u53ef\u4ee5\u70b9\u9762\u677f\u53f3\u4e0a\u89d2\u7684\u4e3b\u9898\u6309\u94ae\u5207\u6362") ]) ], -1), Lm = {
     class: "config-control"
-  }, $m = {
-    class: "config-item"
   }, Mm = {
+    class: "config-item"
+  }, $m = {
     class: "config-item-content"
   }, Hm = vue.createElementVNode("div", {
     class: "config-label"
@@ -19695,7 +19706,7 @@
         key: 2
       })) : "general" === A.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 3
-      }, [ Sm, vue.createElementVNode("div", Im, [ vue.createElementVNode("div", Em, [ vue.createElementVNode("div", Um, [ Pm, vue.createElementVNode("div", Lm, [ vue.createVNode(gh) ]) ]) ]), vue.createElementVNode("div", $m, [ vue.createElementVNode("div", Mm, [ Hm, vue.createElementVNode("div", Om, [ vue.createElementVNode("input", {
+      }, [ Sm, vue.createElementVNode("div", Im, [ vue.createElementVNode("div", Em, [ vue.createElementVNode("div", Um, [ Pm, vue.createElementVNode("div", Lm, [ vue.createVNode(gh) ]) ]) ]), vue.createElementVNode("div", Mm, [ vue.createElementVNode("div", $m, [ Hm, vue.createElementVNode("div", Om, [ vue.createElementVNode("input", {
         type: "range",
         min: "480",
         max: "1200",
@@ -19868,9 +19879,9 @@
     "aria-label": "\u641c\u9898\u65b9\u5f0f"
   }, Uf = [ "aria-selected", "onClick" ], Pf = vue.createElementVNode("span", {
     class: "ai-tabs-spacer"
-  }, null, -1), Lf = [ "title" ], $f = vue.createElementVNode("i", {
+  }, null, -1), Lf = [ "title" ], Mf = vue.createElementVNode("i", {
     "aria-hidden": "true"
-  }, null, -1), Mf = {
+  }, null, -1), $f = {
     class: "ai-split"
   }, Hf = {
     class: "ai-input"
@@ -19943,7 +19954,7 @@
       const t = wa(), n = ha(), a = fa(), s = vue.ref(""), k = vue.ref("1"), q = vue.ref(""), A = vue.ref([]), _ = vue.ref(false), C = vue.ref(""), T = vue.ref(false), S = vue.ref(false), I = vue.computed((() => "1" === k.value)), E = vue.computed((() => I.value ? t.aiLoading : _.value)), U = vue.computed((() => E.value ? "\u641c\u7d22\u4e2d..." : "\u5f00\u59cb\u641c\u7d22")), P = vue.computed((() => t.selectTarget("search"))), L = vue.computed((() => {
         var e;
         return null == (e = P.value) ? void 0 : e.config;
-      })), M = vue.computed((() => {
+      })), $ = vue.computed((() => {
         const e = P.value;
         if (!e) {
           const e = t.settings.instances.length > 0;
@@ -20060,8 +20071,8 @@
           let i = false, r = false;
           return t.forEach((e => {
             if (r) return;
-            if (i && Me.test(e)) return void (r = true);
-            const t = e.match($e);
+            if (i && $e.test(e)) return void (r = true);
+            const t = e.match(Me);
             if (t) return i = true, void a.push(t[2].trim());
             i && a.length ? a[a.length - 1] = `${a[a.length - 1]} ${e}`.trim() : n.push(e);
           })), {
@@ -20118,9 +20129,9 @@
           onClick: t => k.value = e.value
         }, vue.toDisplayString(e.label), 11, Uf))), 64)), Pf, "1" === k.value ? (vue.openBlock(), vue.createElementBlock("span", {
           key: 0,
-          class: vue.normalizeClass([ "ai-status", `is-${M.value.tone}` ]),
-          title: M.value.desc
-        }, [ $f, vue.createTextVNode(vue.toDisplayString("success" === M.value.tone ? M.value.model : M.value.title), 1) ], 10, Lf)) : vue.createCommentVNode("", true), "1" === k.value ? (vue.openBlock(), 
+          class: vue.normalizeClass([ "ai-status", `is-${$.value.tone}` ]),
+          title: $.value.desc
+        }, [ Mf, vue.createTextVNode(vue.toDisplayString("success" === $.value.tone ? $.value.model : $.value.title), 1) ], 10, Lf)) : vue.createCommentVNode("", true), "1" === k.value ? (vue.openBlock(), 
         vue.createElementBlock("button", {
           key: 1,
           class: "aah-btn aah-btn-plain aah-btn-small",
@@ -20128,7 +20139,7 @@
           onClick: openAiSettings
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:cog-outline"
-        }), vue.createTextVNode("AI \u8bbe\u7f6e ") ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", Mf, [ vue.createElementVNode("section", Hf, [ Of, vue.withDirectives(vue.createElementVNode("textarea", {
+        }), vue.createTextVNode("AI \u8bbe\u7f6e ") ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", $f, [ vue.createElementVNode("section", Hf, [ Of, vue.withDirectives(vue.createElementVNode("textarea", {
           id: "aah-ai-input",
           "onUpdate:modelValue": a[0] || (a[0] = e => s.value = e),
           class: "ai-textarea",
@@ -20325,9 +20336,9 @@
     class: "panel-name"
   }, Lg = {
     class: "panel-version num"
-  }, $g = vue.createElementVNode("span", {
+  }, Mg = vue.createElementVNode("span", {
     class: "panel-spacer"
-  }, null, -1), Mg = {
+  }, null, -1), $g = {
     class: "panel-actions"
   }, Hg = [ "aria-pressed" ], Og = vue.createElementVNode("span", {
     class: "panel-tool-label"
@@ -20417,7 +20428,7 @@
         t.closeSearch(), t.setPage("settings", "account");
       }, switchArea = e => {
         t.closeSearch(), t.setPage(e);
-      }, M = vue.reactive({
+      }, $ = vue.reactive({
         dragging: false,
         offsetX: 0,
         offsetY: 0
@@ -20488,13 +20499,13 @@
         N.startWidth = t.app.dialogWidth, F = N.startWidth, window.addEventListener("pointermove", handleResizeMove), 
         window.addEventListener("pointerup", stopResize);
       }, handleDragMove = e => {
-        if (!M.dragging || !q.value) return;
+        if (!$.dragging || !q.value) return;
         const t = q.value, {clientX: n, clientY: a} = e, i = t.offsetWidth, r = t.offsetHeight, s = window.innerWidth - i, o = window.innerHeight - r;
-        let l = n - M.offsetX, c = a - M.offsetY;
+        let l = n - $.offsetX, c = a - $.offsetY;
         l = Math.min(Math.max(0, l), Math.max(0, s)), c = Math.min(Math.max(0, c), Math.max(0, o)), 
         H.left = `${l}px`, H.top = `${c}px`, H.useTransform = false;
       }, stopDrag = () => {
-        M.dragging && (M.dragging = false, window.removeEventListener("pointermove", handleDragMove), 
+        $.dragging && ($.dragging = false, window.removeEventListener("pointermove", handleDragMove), 
         window.removeEventListener("pointerup", stopDrag));
       }, startDrag = e => {
         if ((t = e.target) instanceof Element && t.closest("button, a, input, textarea, select, option, label")) return;
@@ -20502,8 +20513,8 @@
         if (!q.value) return;
         e.preventDefault();
         const n = q.value.getBoundingClientRect();
-        H.useTransform && (H.left = `${n.left}px`, H.top = `${n.top}px`), M.dragging = true, 
-        M.offsetX = e.clientX - n.left, M.offsetY = e.clientY - n.top, H.useTransform = false, 
+        H.useTransform && (H.left = `${n.left}px`, H.top = `${n.top}px`), $.dragging = true, 
+        $.offsetX = e.clientX - n.left, $.offsetY = e.clientY - n.top, H.useTransform = false, 
         window.addEventListener("pointermove", handleDragMove), window.addEventListener("pointerup", stopDrag);
       };
       return vue.watch((() => t.app.showFloat), (e => {
@@ -20542,7 +20553,7 @@
         key: 0,
         mark: S.value.mark,
         size: 12
-      }, null, 8, [ "mark" ])) : vue.createCommentVNode("", true), vue.createTextVNode(" " + vue.toDisplayString(S.value.text), 1) ], 2), $g, vue.createElementVNode("div", Mg, [ vue.createElementVNode("button", {
+      }, null, 8, [ "mark" ])) : vue.createCommentVNode("", true), vue.createTextVNode(" " + vue.toDisplayString(S.value.text), 1) ], 2), Mg, vue.createElementVNode("div", $g, [ vue.createElementVNode("button", {
         type: "button",
         class: vue.normalizeClass([ "panel-tool", {
           "is-on": vue.unref(t).searchOpen
