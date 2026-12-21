@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         爱问答助手
 // @namespace    aiask/askHelper
-// @version      2.8.1
+// @version      2.8.2
 // @author       aiask
 // @description  全平台网课答题助手，一键解析当前页面试题并获取答案，支持作业 / 考试 / 章节测验的自动收录与答题。已适配【超星学习通、知到智慧树、中国大学MOOC、职教云·智慧职教、云班课、国家开放大学、广东开放大学、上海开放大学、江苏开放大学、云南开放大学、四川开放大学、云上河开、安徽继续教育、河南继续教育、武汉理工继续教育、东北财经大学成教、芯位教育、青书学堂、优课在线UOOC、西财在线、华医网、麦能网、良师在线、川农在线、成教云、电大中专、京人平台、北京联大学堂、绎通继教云、继教云、继教在线、学起Plus、日照专业技术人员继续教育、亿学宝、文顶在线、柠檬文才、春风雨、出头系统、云幕学苑、21tb、168网校、learnin、广西自考助学、UMU互动平台】等 40+ 平台，更多平台持续适配中...
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAAXNSR0IArs4c6QAAAHVQTFRFR3BMgICBQD8/QUVHQ0ZIRUhKX2FiQD8/Tk1NP0VJPzs7Pz8/QD4+UE9QQD8/PVlnQD8/M6vj////n5+fN5C60NDQSl9qOXWSZL/qTFNXzOr4QWl8yMjItLS02traOIOnNZzN6OfnlJeZ9/f3PYGgpdrzmdXxgSBJqQAAABB0Uk5TAP5E6vys+7/Q0RhsfPFV/OwFarYAAAEESURBVHjapdHrboMgGIBhUHBaD/sAlTE8VOt2/5c4GlBMRZOl7w8j+kQQ0FaVwbG48IDq+piMPcgkO1bD/8DXvhD4/fb9ePDuGiqa2krV7pO1AxSLYIl2ABoeTLSvYMBi4N0sphOAlVaqg1aTPggmZYYaFvNMBYGQz6G6m2vbhEBvF81MxALFTDpbQQd3ZhvBgxqiFfBEO/CJ7ZxkNPcUbWBwn5DJw4KSsJHcHPCTLLDuQxpLkiMLbAIWJs1wBRVkyAFXT7Sa+AYQjTywNfOD74DNA18I9Ifjpg7Es/3Jj5eKyIEcBgNwhk5L8XMPonMQQcfNhBfRpIfbFbiRskCX5enFyz/07TSN9vGxKwAAAABJRU5ErkJggg==
@@ -208,7 +208,7 @@
 // ==/UserScript==
 // hello
 
-(function (vue, vue$1, pinia, H, j, z) {
+(function (vue, vue$1, pinia, H, z, j) {
   'use strict';
 
   var e = Object.defineProperty, __publicField = (t, n, a) => ((t, n, a) => n in t ? e(t, n, {
@@ -218,7 +218,7 @@
     value: a
   }) : t[n] = a)(t, "symbol" != typeof n ? n + "" : n, a);
 
-  var N = (() => "undefined" != typeof GM_deleteValue ? GM_deleteValue : void 0)(), D = (() => "undefined" != typeof GM_getValue ? GM_getValue : void 0)(), R = (() => "undefined" != typeof GM_info ? GM_info : void 0)(), F = (() => "undefined" != typeof GM_listValues ? GM_listValues : void 0)(), B = (() => "undefined" != typeof GM_setValue ? GM_setValue : void 0)(), K = (() => "undefined" != typeof GM_xmlhttpRequest ? GM_xmlhttpRequest : void 0)(), G = (() => "undefined" != typeof unsafeWindow ? unsafeWindow : void 0)();
+  var N = (() => "undefined" != typeof GM_deleteValue ? GM_deleteValue : void 0)(), D = (() => "undefined" != typeof GM_getValue ? GM_getValue : void 0)(), R = (() => "undefined" != typeof GM_info ? GM_info : void 0)(), F = (() => "undefined" != typeof GM_listValues ? GM_listValues : void 0)(), B = (() => "undefined" != typeof GM_setValue ? GM_setValue : void 0)(), G = (() => "undefined" != typeof GM_xmlhttpRequest ? GM_xmlhttpRequest : void 0)(), K = (() => "undefined" != typeof unsafeWindow ? unsafeWindow : void 0)();
 
   const V = "AiAsk_";
 
@@ -774,11 +774,11 @@
     try {
       if (!e) return "";
       if (t = t.substring(0, 16), n = n.substring(0, 16), !window.crypto || !window.crypto.subtle) {
-        const a = j.enc.Utf8.parse(t), r = j.enc.Utf8.parse(n);
-        return j.AES.encrypt(e, a, {
+        const a = z.enc.Utf8.parse(t), r = z.enc.Utf8.parse(n);
+        return z.AES.encrypt(e, a, {
           iv: r,
-          mode: j.mode.CBC,
-          padding: j.pad.Pkcs7
+          mode: z.mode.CBC,
+          padding: z.pad.Pkcs7
         }).toString();
       }
       const r = new TextEncoder, i = r.encode(e), s = r.encode(t), o = r.encode(n), l = await crypto.subtle.importKey("raw", s, {
@@ -807,12 +807,12 @@
     try {
       if (!e) return "";
       if (t = t.substring(0, 16), n = n.substring(0, 16), !window.crypto || !window.crypto.subtle) {
-        const a = j.enc.Utf8.parse(t), r = j.enc.Utf8.parse(n);
-        return j.AES.decrypt(e, a, {
+        const a = z.enc.Utf8.parse(t), r = z.enc.Utf8.parse(n);
+        return z.AES.decrypt(e, a, {
           iv: r,
-          mode: j.mode.CBC,
-          padding: j.pad.Pkcs7
-        }).toString(j.enc.Utf8);
+          mode: z.mode.CBC,
+          padding: z.pad.Pkcs7
+        }).toString(z.enc.Utf8);
       }
       /^[A-Za-z0-9+/]*={0,2}$/.test(e);
       const r = new TextEncoder, i = r.encode(t), s = r.encode(n);
@@ -840,7 +840,7 @@
   }
 
   function md5(e) {
-    return j.MD5(e).toString();
+    return z.MD5(e).toString();
   }
 
   function somd5(e) {
@@ -999,7 +999,7 @@
   };
 
   function isExist(e) {
-    return z(e).length > 0;
+    return j(e).length > 0;
   }
 
   function getUrl() {
@@ -1360,7 +1360,7 @@
       once: true
     }), () => e.removeEventListener("abort", abortRequest);
     abortRequest();
-  }, isMultimodalContent = e => Array.isArray(e), hasMultimodalMessage = e => e.some((e => isMultimodalContent(e.content))), isLongCatConfig = e => "longcat" === e.providerId, toDataImageUrl = e => "url" === e.source ? e.data : `data:${e.mimeType || "image/png"};base64,${e.data}`, serializeMultimodalContent = (e, t) => e.map((e => isLongCatConfig(t) ? (e => "text" === e.type ? {
+  }, isMultimodalContent = e => Array.isArray(e), hasMultimodalMessage = e => e.some((e => isMultimodalContent(e.content))), isLegacyLongCatOmni = e => "longcat" === e.providerId && /^LongCat-Flash-Omni(?:-|$)/i.test(e.model), toDataImageUrl = e => "url" === e.source ? e.data : `data:${e.mimeType || "image/png"};base64,${e.data}`, serializeMultimodalContent = (e, t) => e.map((e => isLegacyLongCatOmni(t) ? (e => "text" === e.type ? {
     type: "text",
     text: e.text
   } : {
@@ -1378,7 +1378,7 @@
       url: toDataImageUrl(e)
     }
   })(e))), serializeOpenAiMessages = (e, t) => {
-    if (isLongCatConfig(t) && hasMultimodalMessage(e)) {
+    if (isLegacyLongCatOmni(t) && hasMultimodalMessage(e)) {
       const n = e.filter((e => "system" === e.role)).map((e => contentToText(e.content))).filter(Boolean).join("\n"), a = [];
       for (const t of e.filter((e => "system" !== e.role))) "string" == typeof t.content ? a.push({
         type: "text",
@@ -1409,7 +1409,7 @@
       messages: serializeOpenAiMessages(e.messages, e.config),
       stream: e.stream
     };
-    return isLongCatConfig(e.config) && hasMultimodalMessage(e.messages) && (n.output_modalities = [ "text" ]), 
+    return isLegacyLongCatOmni(e.config) && hasMultimodalMessage(e.messages) && (n.output_modalities = [ "text" ]), 
     void 0 !== e.config.temperature && (n.temperature = e.config.temperature), void 0 !== e.config.maxTokens && (n.max_tokens = e.config.maxTokens), 
     n;
   }, ge = [ 400, 422 ], normalizeOpenAiChunk = e => {
@@ -1574,7 +1574,7 @@
         }
       }
     };
-  })(), be = {
+  })(), we = {
     0: '你只作为“JSON 输出机器”工作，回答时仅输出一行 JSON，禁止出现除 JSON 以外的任何符号、说明或空行。\n\n【题型】单选题\n\n【唯一允许的输出格式】\n{"answer":["选项字母"]}\n\n【强制规则】\n1. 选项字母必须大写，数组中只能有 1 个元素。\n2. 不够确定时返回空数组：{"answer":[]}\n3. 输出会被 JSON.parse 直接解析，出现任何非 JSON 内容视为失败。',
     1: '你只作为“JSON 输出机器”工作，回答时仅输出一行 JSON，禁止出现除 JSON 以外的任何符号、说明或空行。\n\n【题型】多选题\n\n【唯一允许的输出格式】\n{"answer":["选项字母"]}\n\n【强制规则】\n1. 选项字母必须大写，并按字母升序排序。\n2. 至少两个选项才算有效，不确定时返回空数组：{"answer":[]}\n3. 输出会被 JSON.parse 直接解析，出现任何非 JSON 内容视为失败。',
     2: '你只作为“JSON 输出机器”工作，回答时仅输出一行 JSON，禁止出现除 JSON 以外的任何符号、说明或空行。\n\n【题型】填空题\n\n【唯一允许的输出格式】\n{"answer":["答案1","答案2"]}\n\n【强制规则】\n1. 答案数量必须匹配题目空格数，不得缺失或多填。\n2. 不够确定时返回空数组：{"answer":[]}\n3. 输出会被 JSON.parse 直接解析，出现任何非 JSON 内容视为失败。',
@@ -1615,7 +1615,7 @@
     };
   }
 
-  const we = 524288, xe = 131072, ke = 524288;
+  const be = 524288, xe = 131072, ke = 524288;
 
   function canonicalImageUrl(e) {
     const t = new URL(e), n = t.pathname.match(/^\/star3\/origin\/([a-f0-9]{32})\.(png|jpg|jpeg)$/i);
@@ -1626,7 +1626,7 @@
   function permittedImageUrl(e, t) {
     try {
       const n = new URL(e);
-      return [ "https:", "http:" ].includes(n.protocol) && !n.username && !n.password && !n.hash && (n.origin === t || "https:" === n.protocol && "p.ananas.chaoxing.com" === n.hostname && !n.port);
+      return [ "https:", "http:" ].includes(n.protocol) && !n.username && !n.password && !n.hash && (n.origin === t || "https://degree.qingshuxuetang.com" === t && "https://assets.qingshuxuetang.com" === n.origin && /^\/uploadFile\/questionImage\/\d{8}\/[a-f0-9]{32}\.(png|jpe?g)$/i.test(n.pathname) || "https:" === n.protocol && "p.ananas.chaoxing.com" === n.hostname && !n.port);
     } catch {
       return false;
     }
@@ -1675,7 +1675,7 @@
 
   async function normalizeQuestionImage(e, t) {
     const n = rasterDimensions(e);
-    if (e.byteLength > we || !n || n[0] <= 0 || n[1] <= 0 || n[0] > 4096 || n[1] > 4096 || n[0] * n[1] > 4194304) throw new Error("图片格式或尺寸不支持");
+    if (e.byteLength > be || !n || n[0] <= 0 || n[1] <= 0 || n[0] > 4096 || n[1] > 4096 || n[0] * n[1] > 4194304) throw new Error("图片格式或尺寸不支持");
     const a = URL.createObjectURL(new Blob([ e ])), r = new Image, i = document.createElement("canvas");
     try {
       if (await new Promise(((e, n) => {
@@ -1923,7 +1923,7 @@
         } ];
       }(a.imageProbe) : ((e, t, n = "4") => [ {
         role: "system",
-        content: "ask" === e ? be[n] || be[4] : "repair" === e ? "你是一个专业的答题助手，请修复答案中缺失、格式错误或表述不清的内容。输出应以修复答案为主，保持准确、简洁，并避免无关解释。" : "你是一个专业的答题助手，请根据用户提供的题目进行解答。回答应准确、简洁，必要时给出简要理由。"
+        content: "ask" === e ? we[n] || we[4] : "repair" === e ? "你是一个专业的答题助手，请修复答案中缺失、格式错误或表述不清的内容。输出应以修复答案为主，保持准确、简洁，并避免无关解释。" : "你是一个专业的答题助手，请根据用户提供的题目进行解答。回答应准确、简洁，必要时给出简要理由。"
       }, {
         role: "user",
         content: t
@@ -2333,148 +2333,97 @@
       if (t[1].split(/\s+/).filter(Boolean).some((e => "MathJax" === e || e.startsWith("MathJax_") || "katex" === e || e.startsWith("katex-") || e.startsWith("mjx-")))) return true;
     }
     return false;
-  }, $e = /（[^\S\r\n]*）|\([^\S\r\n]*\)|\[[^\S\r\n]*\]|[_＿]{2,}|[-－]{2,}|[—―─━]+|\t+/g, countBlankPlaceholders = e => Array.from(e.matchAll($e)).length, normalizeQuestionWhitespace = e => e.replace(/[^\S\t]+/g, " ").replace(/^ +| +$/g, ""), Le = /^([A-Ha-hＡ-Ｈａ-ｈ])(?:\s*[.．。、)）]\s*|\s+)(.+)$/, Me = /^(答案|解析|提示)\s*[:：]/, Oe = /^((\d+|[一二三四五六七八九十百千万]+)[\s.．。、)）]+)+/, cleanQuestionPrefix = e => normalizeQuestionWhitespace(e.replace(Oe, "")), He = {
+  }, $e = /（[^\S\r\n]*）|\([^\S\r\n]*\)|\[[^\S\r\n]*\]|[_＿]{2,}|[-－]{2,}|[—―─━]+|\t+/g, countBlankPlaceholders = e => Array.from(e.matchAll($e)).length, normalizeQuestionWhitespace = e => e.replace(/[^\S\t]+/g, " ").replace(/^ +| +$/g, ""), Le = /^([A-Ha-hＡ-Ｈａ-ｈ])(?:\s*[.．。、)）]\s*|\s+)(.+)$/, Me = /^(答案|解析|提示)\s*[:：]/, Oe = /^((\d+|[一二三四五六七八九十百千万]+)[\s.．。、)）]+)+/, cleanQuestionPrefix = e => normalizeQuestionWhitespace(e.replace(Oe, "")), group = e => (...t) => t.map((t => [ t, {
+    text: true,
+    image: e
+  } ])), He = group(false), ze = group(true), models = (e, ...t) => ({
+    defaultModel: e,
+    modelCapabilities: Object.fromEntries(t.flat())
+  }), je = {
+    deepseek: models("deepseek-flash", ze("deepseek-flash"), He("deepseek-v4-pro")),
+    "qwen-dashscope": models("qwen3.7-plus", ze("qwen3.7-plus", "qwen3.7-flash", "qwen3.8-max", "qwen3.8-flash", "qwen3.8-omni-flash", "qwen3.8-27b"), He("qwen3.8-2.4t-a95b"), ze("qwen4-max", "qwen4-35b-a3b")),
+    "zhipu-glm": models("glm-4.7", He("glm-4.7", "glm-4.7-flash", "glm-4.7-flashx", "glm-5.2", "glm-5.1", "glm-5", "glm-5-turbo", "glm-4.6", "glm-4.5-flash"), ze("glm-4v-flash", "glm-4.6v", "glm-4.6v-flash", "glm-4.6v-flashx")),
+    "baidu-qianfan": models("ernie-5.0", ze("ernie-5.0"), He("ernie-5.1", "ernie-5.0-thinking-latest", "ernie-x1.1", "ernie-4.5-turbo-128k", "deepseek-v3.2"), ze("deepseek-v4.1-flash"), He("deepseek-v4-pro"), ze("ernie-4.5-turbo-vl-32k", "deepseek-v4.1-flash-1214")),
+    "volc-ark": models("doubao-seed-2-0-pro-260215", ze("doubao-seed-2-0-pro-260215", "doubao-seed-2-0-mini-260428", "doubao-seed-2-0-lite-260428")),
+    "tencent-hunyuan": models("hunyuan-turbos-latest", He("hunyuan-turbos-latest", "hunyuan-a13b", "hunyuan-t1-latest", "hunyuan-translation")),
+    longcat: models("LongCat-2.5", He("LongCat-2.0", "LongCat-2.5-Preview"), ze("LongCat-2.5", "LongCat-2.6-Flash-Preview")),
+    kimi: models("kimi-k3", ze("kimi-k3"), He("kimi-k2.7-code", "kimi-k2.6"), ze("kimi-k3.1-pro")),
+    siliconflow: models("deepseek-ai/DeepSeek-V3.2", He("deepseek-ai/DeepSeek-V3.2", "Pro/deepseek-ai/DeepSeek-V3.2"), ze("deepseek-ai/DeepSeek-V4.1-Flash"), He("zai-org/GLM-5.2"), ze("Qwen/Qwen3.5-35B-A3B"), He("zai-org/GLM-5.3"), ze("zai-org/GLM-5.3-Flash")),
+    openai: models("gpt-5.6", ze("gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna", "gpt-6-astra", "gpt-5.6", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra")),
+    anthropic: models("claude-sonnet-5", ze("claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5", "claude-sonnet-5", "claude-opus-5", "claude-haiku-4-5", "claude-fable-5-1", "claude-fable-5-2")),
+    gemini: models("gemini-3.8-flash", ze("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.1-pro-preview", "gemini-2.5-flash", "gemini-2.5-pro", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-4-argon", "gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen", "gemini-helium")),
+    openrouter: models("openai/gpt-5.6-luna", ze("openai/gpt-6.1-sol", "openai/gpt-6-sol", "openai/gpt-6-luna", "anthropic/claude-sonnet-5.5", "anthropic/claude-opus-5.5", "anthropic/claude-haiku-5.5", "deepseek/deepseek-v4.1-flash", "mistralai/mistral-large-4-0", "z-ai/glm-5.3-flashx", "openai/gpt-5.6-luna", "openai/gpt-5.6-terra", "openai/gpt-6-astra", "google/gemini-3.8-flash", "anthropic/claude-sonnet-5", "google/gemini-3.7-flash"), He("deepseek/deepseek-v4-flash-0731"), ze("moonshotai/kimi-k3", "xiaomi/mimo-v2.6-flash", "xiaomi/mimo-v2.6-pro", "google/gemini-3.5-flash-lite", "qwen/qwen3.8-flash", "qwen/qwen3.8-omni-flash", "deepseek/deepseek-v4.1-flash-1017", "google/gemini-4-argon", "anthropic/claude-fable-5.1"), He("z-ai/glm-5.2", "deepseek/deepseek-v4-pro"), ze("qwen/qwen3.7-plus", "minimax/minimax-m3", "openai/gpt-6.3-astra", "openai/gpt-6.2-astra", "openai/gpt-6.2-sol", "openai/gpt-6.1-terra", "anthropic/claude-fable-5.2", "google/gemini-4-carbon", "google/gemini-4-neon", "google/gemini-4-hydrogen", "google/gemini-helium", "deepseek/deepseek-v4.1-flash-1214", "qwen/qwen4-max", "qwen/qwen4-35b-a3b", "moonshotai/kimi-k3.1-pro", "z-ai/glm-5.4", "minimax/minimax-m4", "mistralai/mistral-5-flash", "mistralai/mistral-5-nano")),
+    groq: models("openai/gpt-oss-120b", He("openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant")),
+    together: models("moonshotai/Kimi-K3", ze("moonshotai/Kimi-K3"), He("zai-org/GLM-5.2", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "zai-org/GLM-5.3", "deepseek-ai/DeepSeek-V4.1-Flash", "zai-org/GLM-5.3-Flash"), ze("moonshotai/Kimi-K3.1-Pro"), He("deepseek-ai/DeepSeek-V4.1-Flash-1214"), ze("Qwen/Qwen3.5-9B"), He("MiniMaxAI/MiniMax-M3.1-Flash"), ze("tencent/Hy4")),
+    mistral: models("mistral-large-4", ze("mistral-large-4"), He("zai-glm-5-3"), ze("mistral-medium-3-5-26-04", "mistral-large-3-25-12", "mistral-small-4-0-26-03", "ministral-3-8b-25-12", "ministral-3-14b-25-12"), He("zai-glm-5-4"), ze("mistral-5-flash", "mistral-5-nano")),
+    mimo: models("mimo-v2.6-flash", ze("mimo-v2.6-flash", "mimo-v2.6-pro"))
+  }, Ne = {
     thinking: {
       type: "disabled"
     }
-  }, withKeyHelp = e => ({
-    ...e,
-    keyHelp: e.keyHelp || `登录 ${e.name} 控制台，在 API Key 页面创建或复制 API Key。`
-  }), je = [ withKeyHelp({
+  }, withKeyHelp = e => {
+    const t = je[e.id];
+    return {
+      providerKind: "openai-compatible",
+      credentialType: "api-key",
+      stream: true,
+      ...e,
+      ...t,
+      models: Object.keys(t.modelCapabilities),
+      keyHelp: e.keyHelp || `登录 ${e.name} 控制台，在 API Key 页面创建或复制 API Key。`
+    };
+  }, De = [ withKeyHelp({
     id: "deepseek",
     name: "DeepSeek",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.deepseek.com",
-    defaultModel: "deepseek-v4-flash",
-    models: [ "deepseek-v4-flash", "deepseek-v4-pro" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://api-docs.deepseek.com/quick_start/pricing",
     keyUrl: "https://platform.deepseek.com/api_keys",
     region: "domestic"
   }), withKeyHelp({
     id: "qwen-dashscope",
     name: "通义千问 / 百炼",
-    providerKind: "openai-compatible",
     baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1",
-    defaultModel: "qwen3.7-plus",
-    models: [ "qwen3.7-plus", "qwen3.7-flash", "qwen3.8-max", "qwen3.5-omni-plus" ],
-    modelCapabilities: {
-      "qwen3.7-plus": {
-        text: true,
-        image: true
-      },
-      "qwen3.7-flash": {
-        text: true,
-        image: true
-      },
-      "qwen3.8-max": {
-        text: true,
-        image: true
-      },
-      "qwen3.5-omni-plus": {
-        text: true,
-        image: true
-      }
-    },
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://help.aliyun.com/zh/model-studio/models",
     keyUrl: "https://help.aliyun.com/zh/model-studio/get-api-key",
     region: "domestic"
   }), withKeyHelp({
     id: "zhipu-glm",
     name: "智谱 GLM",
-    providerKind: "openai-compatible",
     baseUrl: "https://open.bigmodel.cn/api/paas/v4",
-    defaultModel: "glm-4.7",
-    models: [ "glm-4.7", "glm-4.7-flash", "glm-4.7-flashx", "glm-5", "glm-5-turbo", "glm-4.6", "glm-4.5-flash", "glm-4v-flash" ],
-    modelCapabilities: {
-      "glm-4v-flash": {
-        text: true,
-        image: true
-      }
-    },
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://docs.bigmodel.cn/api-reference",
     keyUrl: "https://open.bigmodel.cn/usercenter/proj-mgmt/apikeys",
     region: "domestic",
-    disableThinkingParams: He
+    disableThinkingParams: Ne
   }), withKeyHelp({
     id: "baidu-qianfan",
     name: "百度千帆",
-    providerKind: "openai-compatible",
     baseUrl: "https://qianfan.baidubce.com/v2",
-    defaultModel: "ernie-5.0",
-    models: [ "ernie-5.0", "ernie-5.1", "ernie-5.0-thinking-latest", "ernie-x1.1", "ernie-4.5-turbo-128k", "deepseek-v3.2", "ernie-4.5-turbo-vl-32k" ],
-    modelCapabilities: {
-      "ernie-5.0": {
-        text: true,
-        image: true
-      },
-      "ernie-4.5-turbo-vl-32k": {
-        text: true,
-        image: true
-      }
-    },
     timeout: 6e4,
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://cloud.baidu.com/doc/qianfan-docs/s/7m95lyy43",
     keyUrl: "https://console.bce.baidu.com/qianfan/ais/console/applicationConsole/application",
     region: "domestic",
-    disableThinkingParams: He
+    disableThinkingParams: Ne
   }), withKeyHelp({
     id: "volc-ark",
     name: "火山方舟 / 豆包",
-    providerKind: "openai-compatible",
     baseUrl: "https://ark.cn-beijing.volces.com/api/v3",
-    defaultModel: "doubao-seed-2-0-pro-260215",
-    models: [ "doubao-seed-2-0-pro-260215", "doubao-seed-2-0-mini-260428", "doubao-seed-2-0-lite-260428" ],
-    modelCapabilities: {
-      "doubao-seed-2-0-pro-260215": {
-        text: true,
-        image: true
-      },
-      "doubao-seed-2-0-mini-260428": {
-        text: true,
-        image: true
-      },
-      "doubao-seed-2-0-lite-260428": {
-        text: true,
-        image: true
-      }
-    },
     timeout: 6e4,
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://www.volcengine.com/docs/82379/1330310",
     keyUrl: "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
     keyHelp: "登录火山方舟控制台创建 API Key。若调用报模型不存在，需先在「在线推理」创建推理接入点，并把模型名换成接入点 ID（ep- 开头）。",
     region: "domestic",
-    disableThinkingParams: He
+    disableThinkingParams: Ne
   }), withKeyHelp({
     id: "tencent-hunyuan",
     name: "腾讯混元",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.hunyuan.cloud.tencent.com/v1",
-    defaultModel: "hunyuan-turbos-latest",
-    models: [ "hunyuan-turbos-latest", "hunyuan-a13b", "hunyuan-t1-latest", "hunyuan-translation" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://cloud.tencent.com/document/product/1729/111007",
     keyUrl: "https://console.cloud.tencent.com/hunyuan/api-key",
     region: "domestic"
   }), withKeyHelp({
     id: "longcat",
     name: "LongCat",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.longcat.chat/openai/v1",
-    defaultModel: "LongCat-2.0",
-    models: [ "LongCat-2.0" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://longcat.chat/platform/docs/zh/",
     keyUrl: "https://longcat.chat/platform/api_keys",
     keyHelp: "登录 LongCat API 开放平台，在 API Keys 页面点击“创建 API Key”生成密钥。",
@@ -2482,12 +2431,7 @@
   }), withKeyHelp({
     id: "kimi",
     name: "Kimi / Moonshot",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.moonshot.ai/v1",
-    defaultModel: "kimi-k3",
-    models: [ "kimi-k3", "kimi-k2.7-code", "kimi-k2.6", "kimi-k2.5", "moonshot-v1-128k" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://platform.kimi.ai/docs/api/chat",
     keyUrl: "https://platform.kimi.ai/console/api-keys",
     keyHelp: "登录 platform.kimi.ai 创建 API Key。注意：国内站 platform.moonshot.cn 的 Key 在 api.moonshot.ai 上不可用，两边账号独立。",
@@ -2495,38 +2439,14 @@
   }), withKeyHelp({
     id: "siliconflow",
     name: "SiliconFlow",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.siliconflow.cn/v1",
-    defaultModel: "deepseek-ai/DeepSeek-V3.2",
-    models: [ "deepseek-ai/DeepSeek-V3.2", "Pro/deepseek-ai/DeepSeek-V3.2", "zai-org/GLM-5.2", "Pro/zai-org/GLM-5.1", "Qwen/Qwen3.5-397B-A17B", "Qwen/Qwen3.5-35B-A3B", "zai-org/GLM-4.5V" ],
-    modelCapabilities: {
-      "Qwen/Qwen3.5-397B-A17B": {
-        text: true,
-        image: true
-      },
-      "Qwen/Qwen3.5-35B-A3B": {
-        text: true,
-        image: true
-      },
-      "zai-org/GLM-4.5V": {
-        text: true,
-        image: true
-      }
-    },
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://docs.siliconflow.cn/cn/api-reference/chat-completions/chat-completions",
     keyUrl: "https://cloud.siliconflow.cn/account/ak",
     region: "domestic"
   }), withKeyHelp({
     id: "openai",
     name: "OpenAI",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.openai.com/v1",
-    defaultModel: "gpt-5.6",
-    models: [ "gpt-5.6", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://developers.openai.com/api/docs/models",
     keyUrl: "https://platform.openai.com/api-keys",
     region: "global"
@@ -2535,74 +2455,53 @@
     name: "Anthropic Claude",
     providerKind: "anthropic-messages",
     baseUrl: "https://api.anthropic.com/v1",
-    defaultModel: "claude-sonnet-5",
-    models: [ "claude-sonnet-5", "claude-opus-5", "claude-haiku-4-5-20251001", "claude-fable-5" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://platform.claude.com/docs/en/about-claude/models/overview",
     keyUrl: "https://console.anthropic.com/settings/keys",
     region: "global"
   }), withKeyHelp({
     id: "gemini",
     name: "Google Gemini",
-    providerKind: "openai-compatible",
     baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
-    defaultModel: "gemini-3.7-flash",
-    models: [ "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.1-pro-preview", "gemini-2.5-flash", "gemini-2.5-pro" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://ai.google.dev/gemini-api/docs/models",
     keyUrl: "https://aistudio.google.com/app/apikey",
     region: "global"
   }), withKeyHelp({
     id: "openrouter",
     name: "OpenRouter",
-    providerKind: "openai-compatible",
     baseUrl: "https://openrouter.ai/api/v1",
-    defaultModel: "openai/gpt-5.6-luna",
-    models: [ "openai/gpt-5.6-luna", "openai/gpt-5.6-terra", "anthropic/claude-sonnet-5", "google/gemini-3.7-flash", "deepseek/deepseek-v4-flash-0731", "moonshotai/kimi-k3" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://openrouter.ai/docs/api-reference/chat-completion",
     keyUrl: "https://openrouter.ai/settings/keys",
     region: "global"
   }), withKeyHelp({
     id: "groq",
     name: "Groq",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.groq.com/openai/v1",
-    defaultModel: "openai/gpt-oss-120b",
-    models: [ "openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://console.groq.com/docs/models",
     keyUrl: "https://console.groq.com/keys",
     region: "global"
   }), withKeyHelp({
     id: "together",
     name: "Together AI",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.together.ai/v1",
-    defaultModel: "moonshotai/Kimi-K3",
-    models: [ "moonshotai/Kimi-K3", "zai-org/GLM-5.2", "openai/gpt-oss-120b", "deepseek-ai/DeepSeek-V4-Flash-0731", "Qwen/Qwen3.7-Plus" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://docs.together.ai/docs/serverless-models",
     keyUrl: "https://api.together.ai/settings/api-keys",
     region: "global"
   }), withKeyHelp({
     id: "mistral",
     name: "Mistral AI",
-    providerKind: "openai-compatible",
     baseUrl: "https://api.mistral.ai/v1",
-    defaultModel: "mistral-medium-3-5-26-04",
-    models: [ "mistral-medium-3-5-26-04", "mistral-large-3-25-12", "mistral-small-4-0-26-03", "ministral-3-8b-25-12" ],
-    stream: true,
-    credentialType: "api-key",
     docUrl: "https://docs.mistral.ai/models/overview",
     keyUrl: "https://console.mistral.ai/api-keys/",
     region: "global"
-  }) ], getAiProviderPreset = e => je.find((t => t.id === e)), ze = je.map(((e, t) => ({
+  }), withKeyHelp({
+    id: "mimo",
+    name: "小米 MiMo",
+    baseUrl: "https://api.xiaomimimo.com/v1",
+    timeout: 6e4,
+    docUrl: "https://mimo.mi.com/docs/zh-CN/api/chat/openai-api",
+    keyUrl: "https://platform.xiaomimimo.com",
+    region: "domestic"
+  }) ], getAiProviderPreset = e => De.find((t => t.id === e)), Re = De.map(((e, t) => ({
     id: e.id,
     name: e.name,
     providerKind: e.providerKind,
@@ -2627,9 +2526,12 @@
     signupUrl: e.keyUrl,
     docUrl: e.docUrl,
     keyHelp: e.keyHelp,
-    status: "active",
-    directConnect: true
-  }))), Ne = [ "openai-compatible", "anthropic-messages" ], isRecord$2 = e => "object" == typeof e && null !== e, str = e => "string" == typeof e ? e : "", normalizeModel = e => {
+    status: "tencent-hunyuan" === e.id ? "deprecated" : "active",
+    directConnect: canDirectConnect({
+      baseUrl: e.baseUrl,
+      directConnect: "mimo" !== e.id
+    })
+  }))), Fe = [ "openai-compatible", "anthropic-messages" ], isRecord$2 = e => "object" == typeof e && null !== e, str = e => "string" == typeof e ? e : "", normalizeModel = e => {
     if (!isRecord$2(e) || !str(e.id)) return null;
     const t = isRecord$2(e.capabilities) ? e.capabilities : {};
     return {
@@ -2640,13 +2542,13 @@
         image: "boolean" == typeof t.image && t.image
       }
     };
-  }, De = [ "model", "messages", "stream" ], normalizeRequestParams = e => {
+  }, Be = [ "model", "messages", "stream" ], normalizeRequestParams = e => {
     if (!isRecord$2(e) || Array.isArray(e)) return;
-    const t = Object.entries(e).filter((([e]) => !De.includes(e)));
+    const t = Object.entries(e).filter((([e]) => !Be.includes(e)));
     return t.length ? Object.fromEntries(t) : void 0;
   }, normalizeChannel = e => {
     if (!isRecord$2(e)) return null;
-    const t = str(e.id), n = str(e.baseUrl), a = Ne.includes(e.providerKind) ? e.providerKind : null, r = Array.isArray(e.models) ? e.models.map(normalizeModel).filter((e => null !== e)) : [], i = str(e.defaultModelId);
+    const t = str(e.id), n = str(e.baseUrl), a = Fe.includes(e.providerKind) ? e.providerKind : null, r = Array.isArray(e.models) ? e.models.map(normalizeModel).filter((e => null !== e)) : [], i = str(e.defaultModelId);
     if (!(t && n && a && r.length)) return null;
     if (!r.some((e => e.id === i))) return null;
     const s = "deprecated" === e.status || "hidden" === e.status ? e.status : "active";
@@ -2670,7 +2572,7 @@
       directConnect: true === e.directConnect,
       disableThinkingParams: normalizeRequestParams(e.disableThinkingParams)
     };
-  }, Re = "ai_channel_catalog", Fe = "ai_channel_catalog_last_good", readState = e => {
+  }, Ge = "ai_channel_catalog_v2", Ke = "ai_channel_catalog_last_good", readState = e => {
     if (!isRecord$2(e) || !Array.isArray(e.channels)) return null;
     const t = e.channels.map(normalizeChannel).filter((e => null !== e));
     return t.length ? {
@@ -2678,25 +2580,26 @@
       fetchedAt: "number" == typeof e.fetchedAt ? e.fetchedAt : 0,
       channels: t
     } : null;
-  }, fetchCatalog = async e => {
-    const t = readState(e.cacheGet(Re));
-    if (t && e.now() - t.fetchedAt < 216e5) return t;
+  }, fetchCatalog = async (e, t = false) => {
+    const n = readState(e.cacheGet(Ge));
+    if (!t && n && e.now() - n.fetchedAt < 216e5) return n;
     try {
       const t = await e.request(), n = isRecord$2(t) ? readState({
         ...t,
         fetchedAt: e.now()
       }) : null;
-      if (n) return e.cacheSet(Re, n), e.cacheSet(Fe, n), n;
+      if (n) return e.cacheSet(Ge, n), e.cacheSet(Ke, n), n;
     } catch {}
-    return readState(e.cacheGet(Fe)) || t || {
+    if (t) throw new Error("模型目录刷新失败");
+    return readState(e.cacheGet(Ke)) || n || {
       seq: 0,
       fetchedAt: 0,
-      channels: ze
+      channels: Re
     };
-  }, resolveChannel = (e, t, n) => e.channels.find((e => e.id === n)) || ze.find((e => e.id === n)) || t.find((e => e.id === n)), Be = {
+  }, resolveChannel = (e, t, n) => e.channels.find((e => e.id === n)) || Re.find((e => e.id === n)) || t.find((e => e.id === n)), Ve = {
     text: true,
     image: false
-  }, Ke = [ "openai-compatible", "anthropic-messages" ], Ge = [ "direct", "conservative", "preview" ], isRecord$1 = e => "object" == typeof e && null !== e, normalizeCapabilities = (e, t, n) => {
+  }, We = [ "openai-compatible", "anthropic-messages" ], Qe = [ "direct", "conservative", "preview" ], isRecord$1 = e => "object" == typeof e && null !== e, normalizeCapabilities = (e, t, n) => {
     const a = ((e, t) => {
       const n = e.toLowerCase(), a = t.toLowerCase();
       return "longcat" === n && a.includes("omni") || a.includes("vision") || a.includes("vl");
@@ -2708,7 +2611,7 @@
       text: true,
       image: a
     };
-  }, isRemovedCookieProviderValue = e => "glm-cookie" === e || "spark-cookie" === e || "cookie-glm" === e || "cookie-spark" === e || "legacy-glm" === e || "legacy-spark" === e, isAdoptionStrategy = e => "string" == typeof e && Ge.includes(e), normalizeCredentialValue = e => {
+  }, isRemovedCookieProviderValue = e => "glm-cookie" === e || "spark-cookie" === e || "cookie-glm" === e || "cookie-spark" === e || "legacy-glm" === e || "legacy-spark" === e, isAdoptionStrategy = e => "string" == typeof e && Qe.includes(e), normalizeCredentialValue = e => {
     if ("string" != typeof e) return;
     const t = e.trim();
     return t && !isNonAnswerText(t) ? t : void 0;
@@ -2723,7 +2626,7 @@
   }, normalizeAiConfig = e => {
     if (!isRecord$1(e) || "string" != typeof e.id || !e.id) return null;
     if (isRemovedCookieProviderValue(e.id) || isRemovedCookieProviderValue(e.providerId) || isRemovedCookieProviderValue(e.providerKind)) return null;
-    const t = "string" == typeof e.providerId ? getAiProviderPreset(e.providerId) : getAiProviderPreset(e.id), n = (e => "string" == typeof e && Ke.includes(e))(e.providerKind) ? e.providerKind : (null == t ? void 0 : t.providerKind) || "openai-compatible", a = (null == t ? void 0 : t.id) || "string" == typeof e.providerId && e.providerId || e.id, r = "string" == typeof e.model && e.model ? e.model : (null == t ? void 0 : t.defaultModel) || "", i = "number" == typeof e.timeout && Number.isFinite(e.timeout) && e.timeout > 0 ? e.timeout : 3e4;
+    const t = "string" == typeof e.providerId ? getAiProviderPreset(e.providerId) : getAiProviderPreset(e.id), n = (e => "string" == typeof e && We.includes(e))(e.providerKind) ? e.providerKind : (null == t ? void 0 : t.providerKind) || "openai-compatible", a = (null == t ? void 0 : t.id) || "string" == typeof e.providerId && e.providerId || e.id, r = "string" == typeof e.model && e.model ? e.model : (null == t ? void 0 : t.defaultModel) || "", i = "number" == typeof e.timeout && Number.isFinite(e.timeout) && e.timeout > 0 ? e.timeout : 3e4;
     return {
       id: e.id,
       name: "string" == typeof e.name && e.name ? e.name : (null == t ? void 0 : t.name) || e.id,
@@ -2779,7 +2682,7 @@
           model: t.model || a.defaultModel,
           enabled: t.enabled ?? true,
           stream: t.stream ?? a.stream,
-          capabilities: (r = t.capabilities || (null == (n = a.modelCapabilities) ? void 0 : n[t.model || a.defaultModel]) || Be, 
+          capabilities: (r = t.capabilities || (null == (n = a.modelCapabilities) ? void 0 : n[t.model || a.defaultModel]) || Ve, 
           {
             text: r.text,
             image: r.image
@@ -2821,7 +2724,7 @@
     baseUrl: e.baseUrl || t,
     providerKind: e.providerKind,
     model: e.model
-  }), Ve = "ai_settings", We = "ai_settings_backup_v1", isRecord = e => "object" == typeof e && null !== e, normalizeCredential = e => {
+  }), Je = "ai_settings", Ze = "ai_settings_backup_v1", isRecord = e => "object" == typeof e && null !== e, normalizeCredential = e => {
     if (!isRecord(e)) return;
     const t = "string" == typeof e.value ? e.value.trim() : "";
     return t ? {
@@ -2879,9 +2782,9 @@
       transport: "direct" === e.transport ? "direct" : "auto"
     };
   }, loadAiSettingsFrom = (e, t, n) => {
-    const a = e.get(Ve), r = normalizeAiSettingsV2(a);
+    const a = e.get(Je), r = normalizeAiSettingsV2(a);
     if (r) return r;
-    a && !e.get(We) && e.set(We, a);
+    a && !e.get(Ze) && e.set(Ze, a);
     const i = (e => {
       var t, n;
       if (!isRecord$1(e) || !Array.isArray(e.configs)) return null;
@@ -2965,10 +2868,10 @@
       },
       transport: "auto"
     };
-    return e.set(Ve, s), s;
+    return e.set(Je, s), s;
   }, saveAiSettingsTo = (e, t) => {
     const n = normalizeAiSettingsV2(t) ?? t;
-    return e.set(Ve, n), n;
+    return e.set(Je, n), n;
   }, asChannel = e => (e => !("models" in e))(e) ? {
     id: e.id,
     name: e.name,
@@ -3142,7 +3045,7 @@
     return "string" == typeof (null == t ? void 0 : t.outerHTML) ? t.outerHTML : "string" == typeof (null == t ? void 0 : t.innerHTML) ? t.innerHTML : "";
   }
 
-  const Qe = /<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi, Je = /(?:spacer|blank|transparent)\.(?:gif|png|webp)(?:[?#].*)?$/i, Ze = [ "data-src", "data-original", "data-lazy-src", "data-echo" ], resolveImageSrc = (e, t) => {
+  const Xe = /<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi, Ye = /(?:spacer|blank|transparent)\.(?:gif|png|webp)(?:[?#].*)?$/i, et = [ "data-src", "data-original", "data-lazy-src", "data-echo" ], resolveImageSrc = (e, t) => {
     if (!e) return "";
     const n = e.trim().replace(/&amp;/g, "&");
     if (/^(?:data:|blob:)/i.test(n)) return n;
@@ -3156,13 +3059,13 @@
     } catch {
       return n;
     }
-  }, shouldUseImageSrc = e => !!e && (!Je.test(e) && (!!/^(?:https?:|blob:)/i.test(e) || (/^data:/i.test(e) ? /^data:image\//i.test(e) : !/^[a-z][a-z0-9+.-]*:/i.test(e)))), getAttr = (e, t) => {
+  }, shouldUseImageSrc = e => !!e && (!Ye.test(e) && (!!/^(?:https?:|blob:)/i.test(e) || (/^data:/i.test(e) ? /^data:image\//i.test(e) : !/^[a-z][a-z0-9+.-]*:/i.test(e)))), getAttr = (e, t) => {
     const n = "function" == typeof (null == e ? void 0 : e.getAttribute) ? e.getAttribute(t) : null;
     return "string" == typeof n ? n : "";
   }, pickElementSrc = e => {
     const t = (null == e ? void 0 : e.currentSrc) || (null == e ? void 0 : e.src) || getAttr(e, "src");
     if (Number(null == e ? void 0 : e.naturalWidth) > 0) return t;
-    for (const r of Ze) {
+    for (const r of et) {
       const t = getAttr(e, r);
       if (t) return t;
     }
@@ -3176,7 +3079,7 @@
     var n, a;
   }, extractRefsFromString = (e, t) => {
     const n = [];
-    for (const a of e.matchAll(Qe)) {
+    for (const a of e.matchAll(Xe)) {
       const e = resolveImageSrc(a[1], t);
       shouldUseImageSrc(e) && n.push({
         src: e
@@ -3262,7 +3165,7 @@
       ...decodeDataUrl(l),
       url: e.src
     };
-  }, Xe = 2e4, withTimeout = async (e, t, n) => {
+  }, tt = 2e4, withTimeout = async (e, t, n) => {
     const a = createAiOperation({
       signal: n,
       timeoutMs: t
@@ -3290,7 +3193,7 @@
         return buildImagePart(e, o, (null == (i = null == (r = s.headers) ? void 0 : r.get) ? void 0 : i.call(r, "content-type")) || "", {
           maxBytes: t.maxBytes
         });
-      }), t.timeout || Xe, t.signal);
+      }), t.timeout || tt, t.signal);
     })(e, t)), i = t.fromGm || (e => (async (e, t = {}) => {
       const n = t.transport || createAiTransportRequest;
       return withTimeout((async a => {
@@ -3298,7 +3201,7 @@
           method: "GET",
           url: e,
           responseType: "arraybuffer",
-          timeout: t.timeout || Xe
+          timeout: t.timeout || tt
         });
         a.addEventListener("abort", r.abort, {
           once: true
@@ -3315,7 +3218,7 @@
         } finally {
           a.removeEventListener("abort", r.abort);
         }
-      }), t.timeout || Xe, t.signal);
+      }), t.timeout || tt, t.signal);
     })(e, t)), s = [];
     e.el && s.push([ "canvas", () => a(e) ]), s.push([ "同源请求", () => r(e.src) ]), s.push([ "GM 请求", () => i(e.src) ]);
     const o = [];
@@ -3473,7 +3376,7 @@
         redirect: "error",
         responseType: "arraybuffer",
         timeout: 8e3,
-        maxResponseBytes: we,
+        maxResponseBytes: be,
         ..."p.ananas.chaoxing.com" === new URL(e).hostname ? {
           headers: {
             Referer: `${new URL(n).origin}/`
@@ -3485,7 +3388,7 @@
       });
       try {
         const t = await a.wait(r.promise);
-        if (200 !== t.status || t.finalUrl && t.finalUrl !== e || "[object ArrayBuffer]" !== Object.prototype.toString.call(t.response) || t.response.byteLength > we) throw new Error("图片读取失败");
+        if (200 !== t.status || t.finalUrl && t.finalUrl !== e || "[object ArrayBuffer]" !== Object.prototype.toString.call(t.response) || t.response.byteLength > be) throw new Error("图片读取失败");
         return t.response;
       } catch {
         throw new Error(a.signal.aborted ? "图片读取已停止或超时" : "图片读取失败，请检查来源和访问权限");
@@ -3520,7 +3423,7 @@
     }
   }
 
-  const Ye = new Set([ "2", "4", "5", "6", "7", "9", "14" ]), answerAsTextArray = e => {
+  const nt = new Set([ "2", "4", "5", "6", "7", "9", "14" ]), answerAsTextArray = e => {
     const t = (e => Array.isArray(e) ? e : "string" == typeof e && e.trim() ? [ e.trim() ] : [])(e);
     return t.some((e => null != e && "object" == typeof e)) ? [] : t.map((e => "string" == typeof e ? e.trim() : "number" == typeof e && Number.isFinite(e) ? String(e) : "")).filter(Boolean);
   }, getLength = e => {
@@ -3597,7 +3500,7 @@
       values: n
     };
   }, findPlan = (e, t) => {
-    if (e.valid) return "0" === t.type || "1" === t.type ? matchChoiceCandidate(e, t) : "3" === t.type ? matchJudgeCandidate(e, t) : Ye.has(t.type) || "8" === t.type && getTextareaCount(t) > 0 ? matchBlankCandidate(e, t) : "11" === t.type ? (e => {
+    if (e.valid) return "0" === t.type || "1" === t.type ? matchChoiceCandidate(e, t) : "3" === t.type ? matchJudgeCandidate(e, t) : nt.has(t.type) || "8" === t.type && getTextareaCount(t) > 0 ? matchBlankCandidate(e, t) : "11" === t.type ? (e => {
       if (e.answer && "object" == typeof e.answer && !Array.isArray(e.answer)) return {
         kind: "link",
         value: e.answer
@@ -3619,7 +3522,7 @@
         const s = {
           ...e,
           answer: e.answer[r]
-        }, o = "3" === i.type ? matchJudgeCandidate(s, i) : Ye.has(i.type) ? matchBlankCandidate(s, i) : matchChoiceCandidate(s, i);
+        }, o = "3" === i.type ? matchJudgeCandidate(s, i) : nt.has(i.type) ? matchBlankCandidate(s, i) : matchChoiceCandidate(s, i);
         o ? (a++, n.push(o)) : n.push({
           kind: "unsupported",
           reason: "子题无答案"
@@ -3683,18 +3586,18 @@
     };
   }));
 
-  let et = {};
+  let at = {};
 
   function getAppStore() {
-    return et.app;
+    return at.app;
   }
 
   function getAskStore() {
-    return et.ask;
+    return at.ask;
   }
 
   function getAiStore() {
-    return et.ai;
+    return at.ai;
   }
 
   function readCheckboxState(e) {
@@ -3703,7 +3606,7 @@
 
   W = getAppStore;
 
-  const isCheckableInput = e => Boolean(e && "INPUT" === e.tagName && ("checkbox" === e.type || "radio" === e.type)), tt = "ul, ol, .el-checkbox-group, .el-radio-group, .subject_node, .optionList, .opts-list";
+  const isCheckableInput = e => Boolean(e && "INPUT" === e.tagName && ("checkbox" === e.type || "radio" === e.type)), rt = "ul, ol, .el-checkbox-group, .el-radio-group, .subject_node, .optionList, .opts-list";
 
   function readOptionChecked(e) {
     if (!e || 1 !== e.length) return false;
@@ -3718,12 +3621,12 @@
     if (e.hasClass("is-checked") || e.hasClass("checked") || e.hasClass("active")) return true;
     if (e.find(".is-checked, .checked").length > 0) return true;
     const a = e.parent();
-    if (1 === a.length && !a.is(tt)) {
+    if (1 === a.length && !a.is(rt)) {
       const e = a.children('input[type="checkbox"], input[type="radio"]');
       if (1 === e.length) return true === e.prop("checked");
       if (a.hasClass("is-checked") || a.hasClass("checked") || a.hasClass("active")) return true;
       const t = a.parent();
-      if (1 === t.length && !t.is(tt) && t.is("label, .el-checkbox, .el-radio, .ant-checkbox-wrapper, .ant-radio-wrapper, .nodeLab")) {
+      if (1 === t.length && !t.is(rt) && t.is("label, .el-checkbox, .el-radio, .ant-checkbox-wrapper, .ant-radio-wrapper, .nodeLab")) {
         const e = t.find('input[type="checkbox"], input[type="radio"]');
         if (1 === e.length) return true === e.prop("checked");
         if (t.hasClass("is-checked") || t.hasClass("checked") || t.hasClass("active") || t.find(".is-checked, .checked").length > 0) return true;
@@ -3733,42 +3636,42 @@
   }
 
   function qc(e) {
-    z(e).find(".answerBg, .textDIV, .eidtDiv").each((function() {
-      (z(this).find(".check_answer").length || z(this).find(".check_answer_dx").length) && z(this).click();
-    })), z(e).find(".answerBg, .textDIV, .eidtDiv").find("textarea").each((function() {
-      G.UE.getEditor(z(this).attr("name")).ready((function() {
+    j(e).find(".answerBg, .textDIV, .eidtDiv").each((function() {
+      (j(this).find(".check_answer").length || j(this).find(".check_answer_dx").length) && j(this).click();
+    })), j(e).find(".answerBg, .textDIV, .eidtDiv").find("textarea").each((function() {
+      K.UE.getEditor(j(this).attr("name")).ready((function() {
         this.setContent("");
       }));
-    })), z(e).find(":radio, :checkbox").prop("checked", false), z(e).find("textarea").each((function() {
-      G.UE.getEditor(z(this).attr("name")).ready((function() {
+    })), j(e).find(":radio, :checkbox").prop("checked", false), j(e).find("textarea").each((function() {
+      K.UE.getEditor(j(this).attr("name")).ready((function() {
         this.setContent("");
       }));
     }));
   }
 
   function qc1(e) {
-    z(e).find(".before-after,.before-after-checkbox, .textDIV, .eidtDiv").each((function() {
-      (z(this).find(".check_answer").length || z(this).find(".check_answer_dx").length) && z(this).click();
-    })), z(e).find(".before-after, .textDIV, .eidtDiv").find("textarea").each((function() {
-      G.UE.getEditor(z(this).attr("name")).ready((function() {
+    j(e).find(".before-after,.before-after-checkbox, .textDIV, .eidtDiv").each((function() {
+      (j(this).find(".check_answer").length || j(this).find(".check_answer_dx").length) && j(this).click();
+    })), j(e).find(".before-after, .textDIV, .eidtDiv").find("textarea").each((function() {
+      K.UE.getEditor(j(this).attr("name")).ready((function() {
         this.setContent("");
       }));
-    })), z(e).find(":radio, :checkbox").prop("checked", false), z(e).find("textarea").each((function() {
-      G.UE.getEditor(z(this).attr("name")).ready((function() {
+    })), j(e).find(":radio, :checkbox").prop("checked", false), j(e).find("textarea").each((function() {
+      K.UE.getEditor(j(this).attr("name")).ready((function() {
         this.setContent("");
       }));
     }));
   }
 
-  const nt = [ {
+  const it = [ {
     type: "hook",
     name: "云幕学苑hook",
     match: location.host.includes("w-ling.cn"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => z("#app")[0].__vue__.$route.path), {
+      observeVuePageChange(j("#app")[0], (() => j("#app")[0].__vue__.$route.path), {
         beforeChange: async e => {
           "homework-detail-container" === e && await waitUntil((function() {
-            return 0 !== z(".selectDan").length;
+            return 0 !== j(".selectDan").length;
           }));
         }
       });
@@ -3791,10 +3694,10 @@
       }));
     },
     answerHook: e => {
-      const t = z(e.html).parent().find("h3").text().split("、")[1];
+      const t = j(e.html).parent().find("h3").text().split("、")[1];
       e.question = e.question.replace(/^\d+、/, ""), e.question = e.question.replace(/\(\d+分\)$/, "");
-      let n = z(e.html).find(".anaylize > span:eq(0)").text().replace("作答正确：", "");
-      switch ("" === n && (n = z(e.html).find(".falsanaly > span:eq(1)").text().replace("正确答案：", "")), 
+      let n = j(e.html).find(".anaylize > span:eq(0)").text().replace("作答正确：", "");
+      switch ("" === n && (n = j(e.html).find(".falsanaly > span:eq(1)").text().replace("正确答案：", "")), 
       t) {
        case "单选题":
        case "多选题":
@@ -3808,7 +3711,7 @@
         break;
 
        case "填空题":
-        e.answer = z(e.html).find(".riganswer > span").first().nextAll("span").map(((e, t) => removeHtml(z(t).text()))).get(), 
+        e.answer = j(e.html).find(".riganswer > span").first().nextAll("span").map(((e, t) => removeHtml(j(t).text()))).get(), 
         e.type = "2";
       }
       return e;
@@ -3829,13 +3732,13 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".selectDan >div >div").length;
+        return 0 !== j(".selectDan >div >div").length;
       }));
     },
     ischecked: readOptionChecked,
     questionHook: e => {
       e.question = e.question.replace(/^\d+、/, ""), e.question = e.question.replace(/\(\d+分\)$/, "");
-      switch (z(e.html).parent().find("h4").text().split("、")[1]) {
+      switch (j(e.html).parent().find("h4").text().split("、")[1]) {
        case "单选题":
         e.type = "0";
         break;
@@ -3845,7 +3748,7 @@
         break;
 
        case "判断题":
-        e.type = "3", e.$options = z(e.html).find(".selectItem label"), e.options = e.$options.map(((e, t) => removeHtml(z(t).text()))).get(), 
+        e.type = "3", e.$options = j(e.html).find(".selectItem label"), e.options = e.$options.map(((e, t) => removeHtml(j(t).text()))).get(), 
         e.$options;
         break;
 
@@ -3860,17 +3763,17 @@
         break;
 
        case "2":
-        return z(e.html).find(".tiankong input").each(((t, n) => {
-          let a = z(n).parent()[0].__vue__;
-          z(n).val(e.answer[t]);
+        return j(e.html).find(".tiankong input").each(((t, n) => {
+          let a = j(n).parent()[0].__vue__;
+          j(n).val(e.answer[t]);
           const r = new Event("input");
           n.dispatchEvent(r), a.$emit("change", e.answer[t]);
         })), false;
       }
       return true;
     }
-  } ], at = "答题已取消", assertFillShouldContinue = e => {
-    if ((null == e ? void 0 : e.shouldContinue) && !e.shouldContinue()) throw new Error(at);
+  } ], st = "答题已取消", assertFillShouldContinue = e => {
+    if ((null == e ? void 0 : e.shouldContinue) && !e.shouldContinue()) throw new Error(st);
   }, fillPlanToLegacyAnswerData = e => "choice" === e.kind ? [ "xx", e.indexes ] : "judge" === e.kind ? [ "pd", e.value ] : "blank" === e.kind ? [ "jd", e.values ] : "link" === e.kind ? [ "lx", e.value ] : "reading" === e.kind ? [ "ydlj", e.subPlans.map((e => "choice" === e.kind ? e.indexes : "judge" === e.kind ? [ e.value ] : "blank" === e.kind ? e.values : [])) ] : [ "", [] ], rawFormForLegacyMatch = e => {
     if (!e || "object" != typeof e) return {};
     const t = {
@@ -3923,9 +3826,9 @@
         success: !0
       };
     } catch (l) {
-      if ((e => e instanceof Error && e.message === at)(l)) return {
+      if ((e => e instanceof Error && e.message === st)(l)) return {
         success: false,
-        reason: at
+        reason: st
       };
       throw l;
     }
@@ -4058,7 +3961,7 @@
     })), a;
   };
 
-  const rt = {
+  const ot = {
     "单选题": "0",
     "多选题": "1",
     "填空题": "2",
@@ -4093,9 +3996,9 @@
     t.substring(0, e);
   })(9);
 
-  const it = R;
+  const lt = R;
 
-  md5(it.script.author + it.script.name.replace(/server:/, "").trim());
+  md5(lt.script.author + lt.script.name.replace(/server:/, "").trim());
 
   class AnonymousIdentityOptimized {
     static generateShortId() {
@@ -4204,7 +4107,7 @@
   __publicField(AnonymousIdentityOptimized, "FP_VERSION", "v2"), __publicField(AnonymousIdentityOptimized, "cachedAnonymousId", null), 
   __publicField(AnonymousIdentityOptimized, "cachedFingerprint", null);
 
-  const st = new Set([ "authorization", "api_key", "password", "new_password", "old_password", "email", "mobile", "x-anonymous-id", "x-device-fp", "anonymous_id", "device_fingerprint", "x-ai-credential" ]), redactValue = (e, t) => st.has(e.toLowerCase()) ? "***" : "string" == typeof t && /bearer\s+/i.test(t) ? "Bearer ***" : t, redactRequestLog = e => {
+  const ct = new Set([ "authorization", "api_key", "password", "new_password", "old_password", "email", "mobile", "x-anonymous-id", "x-device-fp", "anonymous_id", "device_fingerprint", "x-ai-credential" ]), redactValue = (e, t) => ct.has(e.toLowerCase()) ? "***" : "string" == typeof t && /bearer\s+/i.test(t) ? "Bearer ***" : t, redactRequestLog = e => {
     if (Array.isArray(e)) return e.map((e => redactRequestLog(e)));
     if (!e || "object" != typeof e) return e;
     const t = {};
@@ -4216,7 +4119,7 @@
       }
       t[e] = redactValue(e, redactRequestLog(n));
     })), t;
-  }, ot = "https://www.aiask.site", apiUrl = e => `${ot}/v1/${e}`;
+  }, ut = "https://www.aiask.site", apiUrl = e => `${ut}/v1/${e}`;
 
   function channelOf(e) {
     if (e.length > 2048) return "unknown";
@@ -4276,7 +4179,7 @@
             ...n,
             updateChannel: detectCurrentUpdateChannel(r)
           } : n;
-        }(e, t, u, ot, it), encrypt), d = (e => {
+        }(e, t, u, ut, lt), encrypt), d = (e => {
           const t = {
             "User-Agent": e.userAgent,
             "Content-Type": "application/json",
@@ -4289,9 +4192,9 @@
           t["X-Device-FP"] = e.identity.device_fingerprint), t;
         })({
           headers: a,
-          userAgent: G.navigator.userAgent,
+          userAgent: K.navigator.userAgent,
           referer: location.href,
-          version: it.script.version,
+          version: lt.script.version,
           aka: p.aka,
           userCache: o,
           identity: c
@@ -4301,7 +4204,7 @@
           method: t,
           data: JSON.stringify(u),
           headers: d
-        }), K({
+        }), G({
           method: t,
           url: e,
           headers: d,
@@ -4346,14 +4249,14 @@
       ...a
     });
     const i = {
-      "User-Agent": G.navigator.userAgent,
+      "User-Agent": K.navigator.userAgent,
       "Content-Type": "application/json",
       referer: location.href,
       ...a
     };
     return new Promise(((a, s) => {
       const o = Date.now();
-      K({
+      G({
         method: t,
         url: e,
         headers: i,
@@ -4638,7 +4541,7 @@
     if (n && "number" == typeof n.length && 0 === n.length) return null;
     const a = (null == n ? void 0 : n[0]) ?? e[t];
     return a || n ? {
-      item: n ?? z(a),
+      item: n ?? j(a),
       el: a ?? n
     } : null;
   }, readReliableSingleChecked = (e, t, n) => {
@@ -4811,7 +4714,7 @@
       }
       return t;
     };
-    let d = collectMatchedIndexes(((e, n) => p ? String(t.options[e] ?? "") : removeHtml(z(n).html())));
+    let d = collectMatchedIndexes(((e, n) => p ? String(t.options[e] ?? "") : removeHtml(j(n).html())));
     if (0 === d.length && !p && Array.isArray(t.judgeOptions) && t.judgeOptions.length === c && (d = collectMatchedIndexes((e => String(t.judgeOptions[e] ?? "")))), 
     1 !== d.length) throw new Error("判断题的选项与卷面无法对应");
     const h = d[0], m = u[h];
@@ -4867,12 +4770,12 @@
         if (0 === e.length) throw new Error("填空或简答未找到有效答案，请手动填写");
         const c = e.map((e => "string" == typeof e || "number" == typeof e && Number.isFinite(e) ? String(e).replace(/^\s*第(?:\d+|[一二三四五六七八九十百千万两]+)空[:：]\s*/, "") : ""));
         if (c.some((e => "" === e.trim()))) throw new Error("填空或简答存在空答案，请手动填写");
-        const u = z(n.html).find("textarea").toArray();
+        const u = j(n.html).find("textarea").toArray();
         if (u.length !== c.length) throw new Error("填空或简答未找到匹配的富文本编辑器，请手动填写");
         const p = [], d = new Set;
         for (const t of u) {
           assertFillShouldContinue(r);
-          const e = z(t).attr("name"), n = e && (null == (s = null == (i = G.UE) ? void 0 : i.getEditor) ? void 0 : s.call(i, e));
+          const e = j(t).attr("name"), n = e && (null == (s = null == (i = K.UE) ? void 0 : i.getEditor) ? void 0 : s.call(i, e));
           if ("function" != typeof (null == n ? void 0 : n.ready) || d.has(n)) throw new Error("填空或简答未找到可回填的富文本编辑器，请手动填写");
           d.add(n), p.push(n);
         }
@@ -4948,7 +4851,7 @@
           }
           throw l;
         }
-        null == (o = z(n.html).find(".savebtndiv>a")) || o.click();
+        null == (o = j(n.html).find(".savebtndiv>a")) || o.click();
         break;
       }
 
@@ -4989,7 +4892,7 @@
       shouldContinue: s
     })), assertFillShouldContinue(r), i && ("xx" === e && "1" !== (null == n ? void 0 : n.type) && validateSingleChoiceControls(t, n, a, r, true), 
     await defaultSetAnswer(e, t, n, a, r));
-  }, lt = class _Paper {
+  }, pt = class _Paper {
     static getPaper(e) {
       return Cache.get(`${_Paper.prefix}_${e}`);
     }
@@ -5101,19 +5004,19 @@
     }
   };
 
-  __publicField(lt, "prefix", "paper_"), __publicField(lt, "lastSyncedPrefix", "paper_last_synced_");
+  __publicField(pt, "prefix", "paper_"), __publicField(pt, "lastSyncedPrefix", "paper_last_synced_");
 
-  let ct = lt;
+  let dt = pt;
 
   function getDefaultExportFromCjs(e) {
     return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
   }
 
-  var ut, pt;
+  var ht, mt;
 
-  const dt = getDefaultExportFromCjs(function() {
-    if (pt) return ut;
-    pt = 1;
+  const ft = getDefaultExportFromCjs(function() {
+    if (mt) return ht;
+    mt = 1;
     var e = {
       parse: function(t) {
         var n = e._bin, a = new Uint8Array(t), r = 0;
@@ -5582,17 +5485,17 @@
             p2: -1
           };
           if (s.parts.push(y), y.glyphIndex = a.readUshort(r, i), i += 2, 1 & v) {
-            var b = a.readShort(r, i);
-            i += 2;
             var w = a.readShort(r, i);
             i += 2;
+            var b = a.readShort(r, i);
+            i += 2;
           } else {
-            b = a.readInt8(r, i);
-            i++;
             w = a.readInt8(r, i);
             i++;
+            b = a.readInt8(r, i);
+            i++;
           }
-          2 & v ? (y.m.tx = b, y.m.ty = w) : (y.p1 = b, y.p2 = w), 8 & v ? (y.m.a = y.m.d = a.readF2dot14(r, i), 
+          2 & v ? (y.m.tx = w, y.m.ty = b) : (y.p1 = w, y.p2 = b), 8 & v ? (y.m.a = y.m.d = a.readF2dot14(r, i), 
           i += 2) : 64 & v ? (y.m.a = a.readF2dot14(r, i), i += 2, y.m.d = a.readF2dot14(r, i), 
           i += 2) : 128 & v && (y.m.a = a.readF2dot14(r, i), i += 2, y.m.b = a.readF2dot14(r, i), 
           i += 2, y.m.c = a.readF2dot14(r, i), i += 2, y.m.d = a.readF2dot14(r, i), i += 2);
@@ -5640,14 +5543,14 @@
         a += 2;
         var y = r.readUshort(t, a);
         a += 2;
-        var b = r.readUshort(t, a);
-        a += 2;
         var w = r.readUshort(t, a);
+        a += 2;
+        var b = r.readUshort(t, a);
         a += 2, s.classDef1 = e._lctf.readClassDef(t, i + v), s.classDef2 = e._lctf.readClassDef(t, i + y), 
         s.matrix = [];
-        for (p = 0; p < b; p++) {
+        for (p = 0; p < w; p++) {
           var x = [];
-          for (f = 0; f < w; f++) {
+          for (f = 0; f < b; f++) {
             var k = null, q = null;
             0 != s.valFmt1 && (k = e._lctf.readValueRecord(t, a, s.valFmt1), a += 2 * l), 0 != s.valFmt2 && (q = e._lctf.readValueRecord(t, a, s.valFmt2), 
             a += 2 * c), x.push({
@@ -5861,11 +5764,11 @@
         }
         i[f][v] = g, i[f]._lang = d;
       }
-      for (var b in i) if (null != i[b].postScriptName && 1033 == i[b]._lang) return i[b];
-      for (var b in i) if (null != i[b].postScriptName && 3084 == i[b]._lang) return i[b];
-      for (var b in i) if (null != i[b].postScriptName) return i[b];
-      for (var b in i) {
-        o = b;
+      for (var w in i) if (null != i[w].postScriptName && 1033 == i[w]._lang) return i[w];
+      for (var w in i) if (null != i[w].postScriptName && 3084 == i[w]._lang) return i[w];
+      for (var w in i) if (null != i[w].postScriptName) return i[w];
+      for (var w in i) {
+        o = w;
         break;
       }
       return console.log("returning name table with languageID " + i[o]._lang), i[o];
@@ -5983,13 +5886,13 @@
           u.push(r, i), s = r, o = i; else if ("L" == d) r = g + t[a++], i = v + t[a++], c.push("L"), 
           u.push(r, i); else if ("H" == d) r = g + t[a++], c.push("L"), u.push(r, i); else if ("V" == d) i = v + t[a++], 
           c.push("L"), u.push(r, i); else if ("C" == d) {
-            var y = g + t[a++], b = v + t[a++], w = g + t[a++], x = v + t[a++], k = g + t[a++], q = v + t[a++];
-            c.push("C"), u.push(y, b, w, x, k, q), r = k, i = q;
+            var y = g + t[a++], w = v + t[a++], b = g + t[a++], x = v + t[a++], k = g + t[a++], q = v + t[a++];
+            c.push("C"), u.push(y, w, b, x, k, q), r = k, i = q;
           } else if ("S" == d) {
             var A = Math.max(u.length - 4, 0);
-            y = r + r - u[A], b = i + i - u[A + 1], w = g + t[a++], x = v + t[a++], k = g + t[a++], 
+            y = r + r - u[A], w = i + i - u[A + 1], b = g + t[a++], x = v + t[a++], k = g + t[a++], 
             q = v + t[a++];
-            c.push("C"), u.push(y, b, w, x, k, q), r = k, i = q;
+            c.push("C"), u.push(y, w, b, x, k, q), r = k, i = q;
           } else console.log("Unknown SVG command " + p);
         }
       }
@@ -6123,14 +6026,14 @@
       var y = [ "rlig", "liga", "mset" ];
       for (p = 0; p < a.length; p++) {
         d = a[p];
-        var b = Math.min(3, a.length - p - 1);
+        var w = Math.min(3, a.length - p - 1);
         for (g = 0; g < l.length; g++) {
-          var w = l[g];
-          if (-1 != y.indexOf(w.tag)) for (v = 0; v < w.tab.length; v++) for (var x = o[w.tab[v]], k = 0; k < x.tabs.length; k++) if (null != x.tabs[k]) {
+          var b = l[g];
+          if (-1 != y.indexOf(b.tag)) for (v = 0; v < b.tab.length; v++) for (var x = o[b.tab[v]], k = 0; k < x.tabs.length; k++) if (null != x.tabs[k]) {
             var q = e._lctf.coverageIndex(x.tabs[k].coverage, d);
             if (-1 != q) if (4 == x.ltype) for (var A = x.tabs[k].vals[q], _ = 0; _ < A.length; _++) {
               var C = A[_], S = C.chain.length;
-              if (!(S > b)) {
+              if (!(S > w)) {
                 for (var T = true, I = 0; I < S; I++) C.chain[I] != a[p + (1 + I)] && (T = false);
                 if (T) {
                   a[p] = C.nglyph;
@@ -6143,7 +6046,7 @@
               var U = e._lctf.getInterval(E.cDef, d), P = E.cDef[U + 2], $ = E.scset[P];
               for (r = 0; r < $.length; r++) {
                 var L = $[r], M = L.input;
-                if (!(M.length > b)) {
+                if (!(M.length > w)) {
                   for (T = true, I = 0; I < M.length; I++) {
                     var O = e._lctf.getInterval(E.cDef, a[p + 1 + I]);
                     if (-1 == U && E.cDef[O + 2] != M[I]) {
@@ -6216,7 +6119,7 @@
     }, e.U.P.closePath = function(e) {
       e.cmds.push("Z");
     }, e.U._drawCFF = function(t, n, a, r) {
-      for (var i = n.stack, s = n.nStems, o = n.haveWidth, l = n.width, c = n.open, u = 0, p = n.x, d = n.y, h = 0, m = 0, f = 0, g = 0, v = 0, y = 0, b = 0, w = 0, x = 0, k = 0, q = {
+      for (var i = n.stack, s = n.nStems, o = n.haveWidth, l = n.width, c = n.open, u = 0, p = n.x, d = n.y, h = 0, m = 0, f = 0, g = 0, v = 0, y = 0, w = 0, b = 0, x = 0, k = 0, q = {
         val: 0,
         size: 0
       }; u < t.length; ) {
@@ -6240,18 +6143,18 @@
         } else {
           if ("o11" == A) break;
           if ("o1234" == A || "o1235" == A || "o1236" == A || "o1237" == A) "o1234" == A && (m = d, 
-          f = (h = p + i.shift()) + i.shift(), k = g = m + i.shift(), y = g, w = d, p = (b = (v = (x = f + i.shift()) + i.shift()) + i.shift()) + i.shift(), 
-          e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, b, w, p, d)), "o1235" == A && (h = p + i.shift(), 
+          f = (h = p + i.shift()) + i.shift(), k = g = m + i.shift(), y = g, b = d, p = (w = (v = (x = f + i.shift()) + i.shift()) + i.shift()) + i.shift(), 
+          e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, w, b, p, d)), "o1235" == A && (h = p + i.shift(), 
           m = d + i.shift(), f = h + i.shift(), g = m + i.shift(), x = f + i.shift(), k = g + i.shift(), 
-          v = x + i.shift(), y = k + i.shift(), b = v + i.shift(), w = y + i.shift(), p = b + i.shift(), 
-          d = w + i.shift(), i.shift(), e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, b, w, p, d)), 
+          v = x + i.shift(), y = k + i.shift(), w = v + i.shift(), b = y + i.shift(), p = w + i.shift(), 
+          d = b + i.shift(), i.shift(), e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, w, b, p, d)), 
           "o1236" == A && (h = p + i.shift(), m = d + i.shift(), f = h + i.shift(), k = g = m + i.shift(), 
-          y = g, b = (v = (x = f + i.shift()) + i.shift()) + i.shift(), w = y + i.shift(), 
-          p = b + i.shift(), e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, b, w, p, d)), 
+          y = g, w = (v = (x = f + i.shift()) + i.shift()) + i.shift(), b = y + i.shift(), 
+          p = w + i.shift(), e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, w, b, p, d)), 
           "o1237" == A && (h = p + i.shift(), m = d + i.shift(), f = h + i.shift(), g = m + i.shift(), 
-          x = f + i.shift(), k = g + i.shift(), v = x + i.shift(), y = k + i.shift(), b = v + i.shift(), 
-          w = y + i.shift(), Math.abs(b - p) > Math.abs(w - d) ? p = b + i.shift() : d = w + i.shift(), 
-          e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, b, w, p, d)); else if ("o14" == A) {
+          x = f + i.shift(), k = g + i.shift(), v = x + i.shift(), y = k + i.shift(), w = v + i.shift(), 
+          b = y + i.shift(), Math.abs(w - p) > Math.abs(b - d) ? p = w + i.shift() : d = b + i.shift(), 
+          e.U.P.curveTo(r, h, m, f, g, x, k), e.U.P.curveTo(r, v, y, w, b, p, d)); else if ("o14" == A) {
             if (i.length > 0 && !o && (l = i.shift() + a.nominalWidthX, o = true), 4 == i.length) {
               var E = i.shift(), U = i.shift(), P = i.shift(), $ = i.shift(), L = e.CFF.glyphBySE(a, P), M = e.CFF.glyphBySE(a, $);
               e.U._drawCFF(a.CharStrings[L], n, a, r), n.x = E, n.y = U, e.U._drawCFF(a.CharStrings[M], n, a, r);
@@ -6273,13 +6176,13 @@
           e.U.P.curveTo(r, h, m, f, g, p, d); else if ("o10" == A || "o29" == A) {
             var O = "o10" == A ? a.Private : a;
             if (0 == i.length) console.log("error: empty stack"); else {
-              var H = i.pop(), j = O.Subrs[H + O.Bias];
-              n.x = p, n.y = d, n.nStems = s, n.haveWidth = o, n.width = l, n.open = c, e.U._drawCFF(j, n, a, r), 
+              var H = i.pop(), z = O.Subrs[H + O.Bias];
+              n.x = p, n.y = d, n.nStems = s, n.haveWidth = o, n.width = l, n.open = c, e.U._drawCFF(z, n, a, r), 
               p = n.x, d = n.y, s = n.nStems, o = n.haveWidth, l = n.width, c = n.open;
             }
           } else if ("o30" == A || "o31" == A) {
-            var z = i.length, N = (I = 0, "o31" == A);
-            for (I += z - (_ = -3 & z); I < _; ) N ? (m = d, f = (h = p + i.shift()) + i.shift(), 
+            var j = i.length, N = (I = 0, "o31" == A);
+            for (I += j - (_ = -3 & j); I < _; ) N ? (m = d, f = (h = p + i.shift()) + i.shift(), 
             d = (g = m + i.shift()) + i.shift(), _ - I == 5 ? (p = f + i.shift(), I++) : p = f, 
             N = false) : (h = p, m = d + i.shift(), f = h + i.shift(), g = m + i.shift(), p = f + i.shift(), 
             _ - I == 5 ? (d = g + i.shift(), I++) : d = g, N = true), e.U.P.curveTo(r, h, m, f, g, p, d), 
@@ -6292,10 +6195,10 @@
         }
       }
       n.x = p, n.y = d, n.nStems = s, n.haveWidth = o, n.width = l, n.open = c;
-    }, ut = e;
+    }, ht = e;
   }()), decode = async () => {
     var e;
-    const t = G.document.querySelectorAll("style");
+    const t = K.document.querySelectorAll("style");
     let n = null;
     if (t.forEach((e => {
       var t;
@@ -6303,14 +6206,14 @@
     })), !n) return true;
     const a = null == (e = n.textContent) ? void 0 : e.match(/base64,([\w\W]+?)'/);
     if (!a) return;
-    const r = base64ToUint8Array(a[1]), i = dt.parse(r), s = await ttfDownloadJson([ "https://www.forestpolice.org/ttf/2.0/table.json", "https://jsd.vxo.im/gh/chengbianruan/staticfile/c.json", "https://cdn.jsdelivr.net/gh/chengbianruan/staticfile/c.json" ], /^[0-9a-f]{8}$/, (e => "number" == typeof e && Number.isInteger(e) && e > 0 && e <= 65535));
+    const r = base64ToUint8Array(a[1]), i = ft.parse(r), s = await ttfDownloadJson([ "https://www.forestpolice.org/ttf/2.0/table.json", "https://jsd.vxo.im/gh/chengbianruan/staticfile/c.json", "https://cdn.jsdelivr.net/gh/chengbianruan/staticfile/c.json" ], /^[0-9a-f]{8}$/, (e => "number" == typeof e && Number.isInteger(e) && e > 0 && e <= 65535));
     if (!s) return false;
     let o = {};
     for (let l = 19968; l < 40870; l++) {
-      let e = dt.U.codeToGlyph(i, l);
-      e && (e = dt.U.glyphToPath(i, e), e = somd5(JSON.stringify(e)).slice(24), o[l] = s[e]);
+      let e = ft.U.codeToGlyph(i, l);
+      e && (e = ft.U.glyphToPath(i, e), e = somd5(JSON.stringify(e)).slice(24), o[l] = s[e]);
     }
-    return G.document.querySelectorAll(".font-cxsecret").forEach((e => {
+    return K.document.querySelectorAll(".font-cxsecret").forEach((e => {
       let t = e.innerHTML;
       Object.keys(o).forEach((e => {
         const n = new RegExp(String.fromCharCode(e), "g");
@@ -6321,7 +6224,7 @@
     const t = atob(e), n = new Uint8Array(t.length);
     for (let a = 0; a < t.length; a++) n[a] = t.charCodeAt(a);
     return n;
-  }, ht = {
+  }, gt = {
     "单选": "0",
     "单选题": "0",
     "单项选择题": "0",
@@ -6356,7 +6259,7 @@
     const t = e.trim();
     if (!t) return null;
     const n = t.match(/^[(\[（【]\s*([^,，)\]）】]+?)(?:\s*[,，]\s*\d+(?:\.\d+)?\s*分?)?\s*[)\]）】]$/), a = n ? n[1].trim() : t;
-    return ht[a] ?? null;
+    return gt[a] ?? null;
   }, resolveChaoxingAskQuestionType = (e, t = "") => {
     const n = "string" == typeof e || "number" == typeof e ? String(e).trim() : "";
     if (/^\d+$/.test(n) && "8" !== n) return n;
@@ -6408,7 +6311,7 @@
       const n = getChaoxingExamOutLinkTarget(e);
       !!n && t(n);
     })(location.href, (e => {
-      G.location.href = e;
+      K.location.href = e;
     }));
   };
 
@@ -6420,14 +6323,17 @@
     }));
   }
 
-  const isModernMultipleChecked = e => e.hasClass("answerBg") ? e.find(".check_answer_dx").length > 0 : null, isClassicMultipleChecked = e => {
+  const isModernSingleChecked = e => e.hasClass("answerBg") ? e.find(".check_answer").length > 0 : null, isModernMultipleChecked = e => e.hasClass("answerBg") ? e.find(".check_answer_dx").length > 0 : null, getModernChoiceTexts = e => j(e).find(".answerBg").map(((e, t) => {
+    const n = j(t).find(".answer_p").first(), a = j(t).find(".after").first();
+    return removeHtml((n.length ? n : a).html() || "").trim();
+  })).get(), isClassicMultipleChecked = e => {
     const t = e.hasClass("answerBg") ? e : e.closest(".answerBg");
     if (1 === t.length) return t.find(".check_answer_dx").length > 0;
     const n = e.closest("li");
     if (!n.length) return null;
     const a = n.find('input[type="checkbox"]');
     return a.length > 1 ? null : 1 === a.length ? true === a.prop("checked") : n.find(".check_answer_dx").length > 0;
-  }, mt = [ {
+  }, vt = [ {
     type: "hook",
     name: "学习通考试外链跳转",
     match: () => "" !== getChaoxingExamOutLinkTarget(location.href),
@@ -6450,7 +6356,7 @@
     },
     init: async () => {},
     ischecked: readOptionChecked,
-    questionHook: e => (e.options = removeStartChar(e.options), e.type = typeMatch(z(e.html).find(".grey-text").text()), 
+    questionHook: e => (e.options = removeStartChar(e.options), e.type = typeMatch(j(e.html).find(".grey-text").text()), 
     e)
   }, {
     type: "save",
@@ -6465,14 +6371,14 @@
       pageType: "cx"
     },
     answerHook: e => {
-      let t = removeHtml(z(e.html).find('span[class="colorShallow"]').html());
+      let t = removeHtml(j(e.html).find('span[class="colorShallow"]').html());
       if ("" === t) return null;
       let n = t.match(/^\((.+?)\)/);
       if (null === n) return null;
       e.type = n[1].split(",")[0], e.question = titleClean(e.question.split(t)[1].trim()).trim(), 
       e.options = removeStartChar(e.options);
-      const a = z(e.html).find(".mark_score>.totalScore>i").text(), r = t.match(/(\d+(\.\d+)?)/);
-      let i, s = z(e.html).find(".marking_dui").length > 0 || Number(a) == ((null == r ? void 0 : r[0]) || 0) && 0 != Number(a), o = typeMatch(t);
+      const a = j(e.html).find(".mark_score>.totalScore>i").text(), r = t.match(/(\d+(\.\d+)?)/);
+      let i, s = j(e.html).find(".marking_dui").length > 0 || Number(a) == ((null == r ? void 0 : r[0]) || 0) && 0 != Number(a), o = typeMatch(t);
       if (!s) switch (o) {
        case "0":
        case "1":
@@ -6482,14 +6388,14 @@
       switch (o) {
        case "0":
        case "1":
-        e.type = o, e.answer = mapChaoxingChoiceLettersToOptions(z(e.html).find(".mark_answer>div>span.colorGreen:eq(0)").text().replace("正确答案:", ""), e.options), 
-        0 === e.answer.length && s && (e.answer = mapChaoxingChoiceLettersToOptions(z(e.html).find(".mark_answer>div>span.colorDeep:eq(0)").text().replace("我的答案:", ""), e.options));
+        e.type = o, e.answer = mapChaoxingChoiceLettersToOptions(j(e.html).find(".mark_answer>div>span.colorGreen:eq(0)").text().replace("正确答案:", ""), e.options), 
+        0 === e.answer.length && s && (e.answer = mapChaoxingChoiceLettersToOptions(j(e.html).find(".mark_answer>div>span.colorDeep:eq(0)").text().replace("我的答案:", ""), e.options));
         break;
 
        case "3":
-        if (e.type = "3", e.options = [], e.answer = judgeAnswer(z(e.html).find(".mark_answer>div>span.colorGreen:eq(0)").text().replace("正确答案", "")), 
+        if (e.type = "3", e.options = [], e.answer = judgeAnswer(j(e.html).find(".mark_answer>div>span.colorGreen:eq(0)").text().replace("正确答案", "")), 
         e.answer, 0 === e.answer.length) {
-          if (i = removeHtml(z(e.html).find(".mark_answer>div>span.colorDeep:eq(0)").html()), 
+          if (i = removeHtml(j(e.html).find(".mark_answer>div>span.colorDeep:eq(0)").html()), 
           e.answer = judgeAnswer(i), 0 === e.answer.length) return null;
           if (0 == Number(a) && !s && "3" == o) return null;
           s || (e.answer = "正确" === e.answer[0] ? [ "错误" ] : [ "正确" ]);
@@ -6497,30 +6403,30 @@
         break;
 
        case "4":
-        if (e.type = "4", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(z(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
+        if (e.type = "4", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(j(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
         null == e.answer) return null;
         break;
 
        case "5":
-        if (e.type = "5", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(z(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
+        if (e.type = "5", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(j(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
         null == e.answer) return null;
         break;
 
        case "7":
-        if (e.type = "7", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(z(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
+        if (e.type = "7", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(j(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
         null == e.answer) return null;
         break;
 
        case "6":
-        if (e.type = "6", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(z(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
+        if (e.type = "6", e.answer = normalizeChaoxingSubjectiveAnswer(removeHtml(j(e.html).find(".mark_answer>div>.colorGreen:eq(0)").html())), 
         null == e.answer) return null;
         break;
 
        case "2":
-        if (e.type = "2", e.answer = z(e.html).find(".mark_answer>div>.colorGreen:eq(0)>dd").map(((e, t) => removeHtml(z(t).html()).replace(`(${e + 1})`, "").trim())).get(), 
+        if (e.type = "2", e.answer = j(e.html).find(".mark_answer>div>.colorGreen:eq(0)>dd").map(((e, t) => removeHtml(j(t).html()).replace(`(${e + 1})`, "").trim())).get(), 
         0 == e.answer.length) {
-          const t = z(e.html).find(".mark_answer>div>.colorDeep:eq(0)>dd").map(((e, t) => removeHtml(z(t).html()).replace(`(${e + 1})`, "").trim())).get();
-          z(e.html).find(".mark_answer>div>.colorDeep:eq(0)>dd>.marking_dui").length == t.length && (e.answer = t);
+          const t = j(e.html).find(".mark_answer>div>.colorDeep:eq(0)>dd").map(((e, t) => removeHtml(j(t).html()).replace(`(${e + 1})`, "").trim())).get();
+          j(e.html).find(".mark_answer>div>.colorDeep:eq(0)>dd>.marking_dui").length == t.length && (e.answer = t);
         }
         break;
 
@@ -6532,15 +6438,15 @@
     paper: async e => {
       const t = {
         platform: "cx"
-      }, n = z("#courseId").val(), a = (G.document.body.innerHTML.match(/(?:examId|relationId)=(\d+)/) || [])[1] || "", r = `https://mobilelearn.chaoxing.com/v2/apis/class/getClassDetail?courseId=${n}&classId=${z("#classId").val()}`;
+      }, n = j("#courseId").val(), a = (K.document.body.innerHTML.match(/(?:examId|relationId)=(\d+)/) || [])[1] || "", r = `https://mobilelearn.chaoxing.com/v2/apis/class/getClassDetail?courseId=${n}&classId=${j("#classId").val()}`;
       await request(r, "GET").then((e => {
         const n = JSON.parse(e[0].responseText).data.course.data[0];
         t.name = n.name, t.info = {}, t.info.imageurl = n.imageurl;
       })), t.hash = n, t.info = {}, t.chapter = [ {
         hash: `${a}`,
-        name: z(".mark_title").text().trim(),
+        name: j(".mark_title").text().trim(),
         question: e
-      } ], ct.setPaper(t.hash, t);
+      } ], dt.setPaper(t.hash, t);
     }
   }, {
     type: "save",
@@ -6620,19 +6526,19 @@
           v.push(a), y.set(e, a);
         }
         if (!/^[A-Z](?:[\s,，、;；]*[A-Z])*$/.test(f)) return null;
-        const b = f.replace(/[\s,，、;；]/g, "").split("");
-        if ("单选题" === p && 1 !== b.length || new Set(b).size !== b.length) return null;
-        const w = [];
-        for (const x of b) {
+        const w = f.replace(/[\s,，、;；]/g, "").split("");
+        if ("单选题" === p && 1 !== w.length || new Set(w).size !== w.length) return null;
+        const b = [];
+        for (const x of w) {
           const e = y.get(x);
           if (!e) return null;
-          w.push(e);
+          b.push(e);
         }
         return {
           question: h,
           options: v,
           type: "单选题" === p ? "0" : "1",
-          answer: w
+          answer: b
         };
       })(e.html, removeHtml);
       return t ? {
@@ -6645,7 +6551,7 @@
     name: "hook",
     match: () => location.href.includes("work/selectWorkQuestionYiPiYue") && location.href.includes("mooc2=0") && "classic" !== getChaoxingReviewLayout(document),
     main: e => {
-      location.href.includes("mooc2=0") ? G.location.href = location.href.replace("mooc2=0", "mooc2=1") : G.location.href = location.href + "&mooc2=1";
+      location.href.includes("mooc2=0") ? K.location.href = location.href.replace("mooc2=0", "mooc2=1") : K.location.href = location.href + "&mooc2=1";
     }
   }, {
     type: "save",
@@ -6660,24 +6566,24 @@
       pageType: "cx"
     },
     answerHook: e => {
-      e.type = z(e.html).find(".newZy_TItle").text().replace(/【|】/g, "").trim();
-      let t, n = z(e.html).find(".marking_dui").length > 0;
-      switch (removeHtml(z(e.html).find(".Py_addpy:eq(0)").html()), e.question = titleClean(e.question).trim(), 
+      e.type = j(e.html).find(".newZy_TItle").text().replace(/【|】/g, "").trim();
+      let t, n = j(e.html).find(".marking_dui").length > 0;
+      switch (removeHtml(j(e.html).find(".Py_addpy:eq(0)").html()), e.question = titleClean(e.question).trim(), 
       e.type) {
        case "单选题":
        case "多选题":
-        e.type = "单选题" === e.type ? "0" : "1", e.options = z(e.html).find("ul.Zy_ulTop li").map(((e, t) => {
-          let n = z(t).find("i.fl").text().trim(), a = removeHtml(z(t).html());
+        e.type = "单选题" === e.type ? "0" : "1", e.options = j(e.html).find("ul.Zy_ulTop li").map(((e, t) => {
+          let n = j(t).find("i.fl").text().trim(), a = removeHtml(j(t).html());
           return "" === n ? a.trim() : removeKnownOptionPrefix(a, n);
-        })).get(), e.answer = mapChaoxingChoiceLettersToOptions(z(e.html).find(".correctAnswer >.fl.answerCon").text(), e.options), 
-        0 === e.answer.length && n && (e.answer = mapChaoxingChoiceLettersToOptions(z(e.html).find(".myAnswer > .fl.answerCon").text(), e.options));
+        })).get(), e.answer = mapChaoxingChoiceLettersToOptions(j(e.html).find(".correctAnswer >.fl.answerCon").text(), e.options), 
+        0 === e.answer.length && n && (e.answer = mapChaoxingChoiceLettersToOptions(j(e.html).find(".myAnswer > .fl.answerCon").text(), e.options));
         break;
 
        case "判断题":
-        if (e.type = "3", e.answer = z(e.html).find(".correctAnswer > .fl.answerCon").text().trim().split("").map((e => e.includes("正确") || e.includes("对") || e.includes("√") ? "正确" : e.includes("错误") || e.includes("错") || e.includes("×") ? "错误" : null)).filter((e => null !== e)), 
+        if (e.type = "3", e.answer = j(e.html).find(".correctAnswer > .fl.answerCon").text().trim().split("").map((e => e.includes("正确") || e.includes("对") || e.includes("√") ? "正确" : e.includes("错误") || e.includes("错") || e.includes("×") ? "错误" : null)).filter((e => null !== e)), 
         0 === e.answer.length) {
-          t = removeHtml(z(e.html).find(".fl.answerCon").html());
-          let [n, a] = [ ".marking_dui", ".marking_cuo" ].map((t => z(e.html).find(t).length));
+          t = removeHtml(j(e.html).find(".fl.answerCon").html());
+          let [n, a] = [ ".marking_dui", ".marking_cuo" ].map((t => j(e.html).find(t).length));
           if (n + a === 0) return null;
           if (t.includes("正确") || t.includes("对") || t.includes("√")) e.answer = [ "正确" ]; else {
             if (!(t.includes("错误") || t.includes("错") || t.includes("×"))) return null;
@@ -6688,31 +6594,31 @@
         break;
 
        case "填空题":
-        e.type = "2", e.answer = z(e.html).find(".correctAnswerBx>.correctAnswer>p:not(.clear)").map(((e, t) => removeHtml(z(t).html()).replace(`(${e + 1})`, "").trim())).get().filter((e => "" !== e)), 
-        0 == e.answer.length && (e.answer = z(e.html).find(".myAllAnswerBx>.myAnswerBx>.myAnswer").map(((e, t) => removeHtml(z(t).html()).replace(/第[一二三四五六七八九]+空：/, "").trim())).get(), 
-        e.answer.length !== z(e.html).find(".marking_dui").length && (e.answer = []));
+        e.type = "2", e.answer = j(e.html).find(".correctAnswerBx>.correctAnswer>p:not(.clear)").map(((e, t) => removeHtml(j(t).html()).replace(`(${e + 1})`, "").trim())).get().filter((e => "" !== e)), 
+        0 == e.answer.length && (e.answer = j(e.html).find(".myAllAnswerBx>.myAnswerBx>.myAnswer").map(((e, t) => removeHtml(j(t).html()).replace(/第[一二三四五六七八九]+空：/, "").trim())).get(), 
+        e.answer.length !== j(e.html).find(".marking_dui").length && (e.answer = []));
         break;
 
        case "分录题":
-        if (e.type = "9", e.answer = z(e.html).find(".correctAnswerBx>.correctAnswer>p:not(.clear)").map(((e, t) => removeHtml(z(t).html()))).get().filter((e => "" !== e)), 
-        e.answer.length != z(e.html).find(".CorrectOrNot").length) {
-          if (z(e.html).find(".marking_cuo").length > 0) return null;
-          if (e.answer = z(e.html).find(".myAnswerBx>.myAnswer>p:not(.clear)").map(((e, t) => removeHtml(z(t).html()))).get().filter((e => "" !== e)), 
-          e.answer.length != z(e.html).find(".CorrectOrNot").length) return null;
+        if (e.type = "9", e.answer = j(e.html).find(".correctAnswerBx>.correctAnswer>p:not(.clear)").map(((e, t) => removeHtml(j(t).html()))).get().filter((e => "" !== e)), 
+        e.answer.length != j(e.html).find(".CorrectOrNot").length) {
+          if (j(e.html).find(".marking_cuo").length > 0) return null;
+          if (e.answer = j(e.html).find(".myAnswerBx>.myAnswer>p:not(.clear)").map(((e, t) => removeHtml(j(t).html()))).get().filter((e => "" !== e)), 
+          e.answer.length != j(e.html).find(".CorrectOrNot").length) return null;
         }
         e.answer;
         break;
 
        case "连线题":
         e.type = "11";
-        let a = z(e.html).find("ul.firstUlList>li:not(.groupTitile)").map(((e, t) => {
-          let n = z(t).clone();
+        let a = j(e.html).find("ul.firstUlList>li:not(.groupTitile)").map(((e, t) => {
+          let n = j(t).clone();
           return n.find(".fl").remove(), removeHtml(n.html());
-        })).get(), r = z(e.html).find("ul.secondUlList>li:not(.groupTitile)").map(((e, t) => {
-          let n = z(t).clone();
+        })).get(), r = j(e.html).find("ul.secondUlList>li:not(.groupTitile)").map(((e, t) => {
+          let n = j(t).clone();
           return n.find(".fl").remove(), removeHtml(n.html());
         })).get();
-        t = z(e.html).find(".correctAnswer >.fl.answerCon >.collectAnswer").map(((e, t) => removeHtml(z(t).text()))).get(), 
+        t = j(e.html).find(".correctAnswer >.fl.answerCon >.collectAnswer").map(((e, t) => removeHtml(j(t).text()))).get(), 
         e.options = [ a, r ];
         let i = {};
         t.forEach((e => {
@@ -6724,15 +6630,15 @@
 
        case "选择题":
         {
-          const t = z(e.html).find("ul.Zy_ulTop > li");
+          const t = j(e.html).find("ul.Zy_ulTop > li");
           if (0 === t.length) return null;
-          const n = z(e.html).find(".correctAnswerBx .correctAnswer .answerCon").text(), a = {};
+          const n = j(e.html).find(".correctAnswerBx .correctAnswer .answerCon").text(), a = {};
           for (const e of n.matchAll(/\((\d+)\)\s*([A-Z]+)/g)) a[parseInt(e[1], 10)] = e[2];
           const r = [];
           let i = false;
           if (t.each(((e, t) => {
             if (i) return;
-            const n = z(t).find("label.selectLabel span.selectItem > p").map(((e, t) => removeHtml(z(t).html()))).get(), s = a[e + 1], o = n.length && s ? mapChaoxingChoiceLettersToOptions(s, n) : [];
+            const n = j(t).find("label.selectLabel span.selectItem > p").map(((e, t) => removeHtml(j(t).html()))).get(), s = a[e + 1], o = n.length && s ? mapChaoxingChoiceLettersToOptions(s, n) : [];
             0 !== o.length ? r.push({
               type: "0",
               question: `第${e + 1}空`,
@@ -6746,10 +6652,10 @@
         }
 
        case "阅读理解":
-        const s = z(e.html).find(".readCompreHensionItem").map(((e, t) => {
-          let n = typeMatch(z(t).find("i.index").text()), a = removeHtml(z(t).find(".clearfix").html()), r = z(t).find("ul.Zy_ulTop>li").map(((e, t) => removeHtml(z(t).html()))).get();
+        const s = j(e.html).find(".readCompreHensionItem").map(((e, t) => {
+          let n = typeMatch(j(t).find("i.index").text()), a = removeHtml(j(t).find(".clearfix").html()), r = j(t).find("ul.Zy_ulTop>li").map(((e, t) => removeHtml(j(t).html()))).get();
           r = removeOptionsStartChar(r);
-          let i = removeHtml(z(t).find(".correctAnswerBx>.correctAnswer>.answerCon").text()), s = [];
+          let i = removeHtml(j(t).find(".correctAnswerBx>.correctAnswer>.answerCon").text()), s = [];
           switch (n) {
            case "0":
            case "1":
@@ -6779,15 +6685,15 @@
     paper: async e => {
       const t = {
         platform: "cx"
-      }, n = G.courseId, a = G.jobid, r = `https://mobilelearn.chaoxing.com/v2/apis/class/getClassDetail?courseId=${n}&classId=${G.classId}`;
+      }, n = K.courseId, a = K.jobid, r = `https://mobilelearn.chaoxing.com/v2/apis/class/getClassDetail?courseId=${n}&classId=${K.classId}`;
       await request(r, "GET").then((e => {
         const n = JSON.parse(e[0].responseText).data.course.data[0];
         t.name = n.name, t.info = {}, t.info.imageurl = n.imageurl;
       })), t.hash = n, t.info = {}, t.chapter = [ {
         hash: `${a}`,
-        name: z(".ceyan_name>h3").text().trim(),
+        name: j(".ceyan_name>h3").text().trim(),
         question: e
-      } ], ct.setPaper(t.hash, t);
+      } ], dt.setPaper(t.hash, t);
     }
   }, {
     type: "ask",
@@ -6803,10 +6709,12 @@
       pageType: "cx"
     },
     questionHook: e => {
-      const t = removeHtml(z(e.html).find(".colorShallow").html());
+      const t = removeHtml(j(e.html).find(".colorShallow").html());
       return e.type = resolveChaoxingAskQuestionType(e.type, t), e.question = cleanChaoxingQuestionLiTitle(e.question, t, titleClean), 
-      e.$options = z(e.html).find(".answerBg"), e;
+      e.$options = j(e.html).find(".answerBg"), e.$options.length > 0 && (e.options = getModernChoiceTexts(e.html)), 
+      e;
     },
+    isSingleChecked: isModernSingleChecked,
     isMultipleChecked: isModernMultipleChecked,
     setAnswerHook: e => {
       "1" !== e.type && (qc(e.html), qc1(e.html));
@@ -6825,19 +6733,20 @@
       pageType: "cx"
     },
     questionHook: e => {
-      const t = removeHtml(z(e.html).find(".colorShallow").html());
+      const t = removeHtml(j(e.html).find(".colorShallow").html());
       if (e.type = resolveChaoxingAskQuestionType(e.type, t), e.question = cleanChaoxingQuestionLiTitle(e.question, t, titleClean), 
       "0" !== e.type && "3" !== e.type || (e.findMediaDecorations = findExamMediaDecorations), 
-      e.$options = z(e.html).find(".answerBg"), "3" === e.type) e.options = [];
+      e.$options = j(e.html).find(".answerBg"), e.$options.length > 0 && (e.options = getModernChoiceTexts(e.html)), 
+      "3" === e.type) e.options = [];
       return e;
     },
-    isSingleChecked: e => e.hasClass("answerBg") ? e.find(".check_answer").length > 0 : null,
+    isSingleChecked: isModernSingleChecked,
     isMultipleChecked: isModernMultipleChecked,
     setAnswerHook: e => {
       "0" !== e.type && "1" !== e.type && "3" !== e.type && (qc(e.html), qc1(e.html));
     },
     next: () => {
-      z('.nextDiv .jb_btn:contains("下一题")').click();
+      j('.nextDiv .jb_btn:contains("下一题")').click();
     }
   }, {
     type: "ask",
@@ -6856,23 +6765,23 @@
       pageType: "cx"
     },
     questionHook: e => {
-      const t = removeHtml(z(e.html).find(".newZy_TItle, .colorShallow").first().html() || "");
+      const t = removeHtml(j(e.html).find(".newZy_TItle, .colorShallow").first().html() || "");
       switch (e.type = resolveChaoxingAskQuestionType(e.type, t), e.question = titleClean(e.question).trim(), 
-      e.$options = z(e.html).find(".fl.before"), e.type) {
+      e.$options = j(e.html).find(".fl.before"), e.type) {
        case "3":
-        e.options = z(e.html).find("ul:eq(0) li").map(((e, t) => z(t).find(".ri").length > 0 ? "正确" : z(t).find(".wr").length > 0 ? "错误" : isTrue(z(t).attr("aria-label") || "") ? "正确" : isFalse(z(t).attr("aria-label") || "") ? "错误" : void 0)).get(), 
-        e.$options = z(e.html).find("ul>li");
+        e.options = j(e.html).find("ul:eq(0) li").map(((e, t) => j(t).find(".ri").length > 0 ? "正确" : j(t).find(".wr").length > 0 ? "错误" : isTrue(j(t).attr("aria-label") || "") ? "正确" : isFalse(j(t).attr("aria-label") || "") ? "错误" : void 0)).get(), 
+        e.$options = j(e.html).find("ul>li");
         break;
 
        case "11":
-        let t = z(e.html).find("ul.firstUlList>li:not(.groupTitile)").map(((e, t) => {
-          let n = z(t).clone();
+        let t = j(e.html).find("ul.firstUlList>li:not(.groupTitile)").map(((e, t) => {
+          let n = j(t).clone();
           return n.find(".fl").remove(), removeHtml(n.html());
-        })).get(), n = z(e.html).find("ul.secondUlList>li:not(.groupTitile)").map(((e, t) => {
-          let n = z(t).clone();
+        })).get(), n = j(e.html).find("ul.secondUlList>li:not(.groupTitile)").map(((e, t) => {
+          let n = j(t).clone();
           return n.find(".fl").remove(), removeHtml(n.html());
         })).get();
-        e.options = [ t, n ], e.$options = z(e.html).find("ul.thirdUlList>li:not(.groupTitile)");
+        e.options = [ t, n ], e.$options = j(e.html).find("ul.thirdUlList>li:not(.groupTitile)");
       }
       return e;
     },
@@ -6887,17 +6796,17 @@
           var a, r, i;
           const s = null == (a = e.ques.options) ? void 0 : a[0], o = null == (r = e.ques.options) ? void 0 : r[1], l = null == (i = e.answer) ? void 0 : i[null == s ? void 0 : s[t]], c = Array.isArray(o) ? o.indexOf(l) : -1;
           if (c < 0) return void (null == s || s[t]);
-          const u = String.fromCharCode(c + 65), p = z(n).find("select");
+          const u = String.fromCharCode(c + 65), p = j(n).find("select");
           p.find("option").each(((e, t) => {
-            z(t).prop("selected", z(t).val() == u);
+            j(t).prop("selected", j(t).val() == u);
           })), p.val(u).trigger("change");
         })), e.answer, false;
 
        case "3":
         let t = e.answer;
         return e.ques.$options.each(((e, n) => {
-          isTrue(t) && (isTrue(removeHtml(z(n).html())) || z(n).find(".ri").length > 0) && z(n).find("input").click(), 
-          isFalse(t) && (isFalse(removeHtml(z(n).html())) || z(n).find(".wr").length > 0) && z(n).find("input").click();
+          isTrue(t) && (isTrue(removeHtml(j(n).html())) || j(n).find(".ri").length > 0) && j(n).find("input").click(), 
+          isFalse(t) && (isFalse(removeHtml(j(n).html())) || j(n).find(".wr").length > 0) && j(n).find("input").click();
         })), false;
 
        default:
@@ -6921,43 +6830,50 @@
       pageType: "cx"
     },
     questionHook: e => {
-      const t = removeHtml(z(e.html).find(".newZy_TItle, .colorShallow").first().html() || "");
+      const t = removeHtml(j(e.html).find(".newZy_TItle, .colorShallow").first().html() || "");
       switch (e.type = resolveChaoxingAskQuestionType(e.type, t), e.question = titleClean(e.question).trim(), 
       e.type) {
+       case "0":
+        {
+          const t = j(e.html).find(".answerBg");
+          t.length > 0 && (e.$options = t, e.options = getModernChoiceTexts(e.html));
+          break;
+        }
+
        case "1":
         {
-          const t = z(e.html).find("ul").first().children("li");
+          const t = j(e.html).find("ul").first().children("li");
           if (t.length > 0) e.$options = t.map(((e, t) => t.querySelector("label") || t)); else {
-            const t = z(e.html).find(".answerBg");
+            const t = j(e.html).find(".answerBg");
             t.length > 0 && (e.$options = t);
           }
           break;
         }
 
        case "3":
-        e.options = z(e.html).find("ul:eq(0) li").map(((e, t) => "true" === z(t).find(".num_option").attr("data") ? "正确" : "false" === z(t).find(".num_option").attr("data") ? "错误" : void 0)).get(), 
+        e.options = j(e.html).find("ul:eq(0) li").map(((e, t) => "true" === j(t).find(".num_option").attr("data") ? "正确" : "false" === j(t).find(".num_option").attr("data") ? "错误" : void 0)).get(), 
         e.options = [];
         break;
 
        case "11":
-        let t = z(e.html).find("ul.firstUlList>li:not(.groupTitile)").map(((e, t) => {
-          let n = z(t).clone();
+        let t = j(e.html).find("ul.firstUlList>li:not(.groupTitile)").map(((e, t) => {
+          let n = j(t).clone();
           return n.find(".fl").remove(), removeHtml(n.html());
-        })).get(), n = z(e.html).find("ul.secondUlList>li:not(.groupTitile)").map(((e, t) => {
-          let n = z(t).clone();
+        })).get(), n = j(e.html).find("ul.secondUlList>li:not(.groupTitile)").map(((e, t) => {
+          let n = j(t).clone();
           return n.find(".fl").remove(), removeHtml(n.html());
         })).get();
-        e.options = [ t, n ], e.$options = z(e.html).find("ul.thirdUlList>li:not(.groupTitile)");
+        e.options = [ t, n ], e.$options = j(e.html).find("ul.thirdUlList>li:not(.groupTitile)");
         break;
 
        case "15":
-        const a = z(e.html).find(".readCompreHensionItem").map(((e, t) => {
-          let n = typeMatch(z(t).find("i.index").text()), a = removeHtml(z(t).find(".clearfix").html()), r = z(t).find("ul.Zy_ulTop>li").map(((e, t) => removeHtml(z(t).html()))).get();
+        const a = j(e.html).find(".readCompreHensionItem").map(((e, t) => {
+          let n = typeMatch(j(t).find("i.index").text()), a = removeHtml(j(t).find(".clearfix").html()), r = j(t).find("ul.Zy_ulTop>li").map(((e, t) => removeHtml(j(t).html()))).get();
           return r = removeOptionsStartChar(r), {
             type: n,
             question: a,
             options: r,
-            $options: z(t).find("ul.Zy_ulTop>li")
+            $options: j(t).find("ul.Zy_ulTop>li")
           };
         })).get();
         if (null == a || 0 == a.length) return null;
@@ -6965,14 +6881,14 @@
         break;
 
        case "14":
-        const r = z(e.html).find("ul.Zy_ulTop").map(((e, t) => {
-          const n = z(t).children("li");
+        const r = j(e.html).find("ul.Zy_ulTop").map(((e, t) => {
+          const n = j(t).children("li");
           return {
             type: "0",
             question: `第${e + 1}空`,
             options: n.map(((e, t) => {
-              const n = z(t).find(".after").html();
-              return removeHtml(null != n ? n : z(t).html());
+              const n = j(t).find(".after").html();
+              return removeHtml(null != n ? n : j(t).html());
             })).get(),
             $options: n
           };
@@ -6986,6 +6902,7 @@
       }
       return e;
     },
+    isSingleChecked: isModernSingleChecked,
     isMultipleChecked: isClassicMultipleChecked,
     setAnswerHook: e => {
       "1" !== e.type && (qc(e.html), qc1(e.html));
@@ -6995,7 +6912,7 @@
       const s = null == (a = e.ques.options) ? void 0 : a[0], o = null == (r = e.ques.options) ? void 0 : r[1], l = null == (i = e.answer) ? void 0 : i[null == s ? void 0 : s[t]], c = Array.isArray(o) ? o.indexOf(l) : -1;
       if (c < 0) return void (null == s || s[t]);
       const u = String.fromCharCode(c + 65);
-      let p = G.$(n).find(".dept_select");
+      let p = K.$(n).find(".dept_select");
       p.val(u).trigger("change"), p.chosen().val(u).trigger("chosen:updated");
     })), e.answer, false))
   } ], isZhihuishuSmartCourseUrl = e => {
@@ -7008,14 +6925,14 @@
   }, extractZhihuishuExamQuestions = e => (e => {
     var t, n, a;
     return (null == (n = null == (t = null == e ? void 0 : e.rt) ? void 0 : t.examBase) ? void 0 : n.workExamParts) || (null == (a = null == e ? void 0 : e.examBase) ? void 0 : a.workExamParts) || (null == e ? void 0 : e.workExamParts) || [];
-  })(e).flatMap((e => e.questionDtos || [])).filter((e => Boolean(e))), ft = ".radio-view li.clearfix, .checkbox-views label.el-checkbox", isSmartCourseAnsweringPage = () => {
+  })(e).flatMap((e => e.questionDtos || [])).filter((e => Boolean(e))), yt = ".radio-view li.clearfix, .checkbox-views label.el-checkbox", isSmartCourseAnsweringPage = () => {
     var e;
-    if (z(".lookAnswer").length > 0) return false;
-    if (0 === z(".reviewDone").length) return false;
-    const t = null == (e = z(".reviewTestOrExam")[0]) ? void 0 : e.__vue__;
+    if (j(".lookAnswer").length > 0) return false;
+    if (0 === j(".reviewDone").length) return false;
+    const t = null == (e = j(".reviewTestOrExam")[0]) ? void 0 : e.__vue__;
     return true !== (null == t ? void 0 : t.hasSubmit) && !("number" == typeof (null == t ? void 0 : t.examState) && t.examState > 3);
   }, readSmartCourseSignature = () => {
-    const e = isSmartCourseAnsweringPage(), t = z(".questionContent").first(), n = t.find(ft), a = n.first(), r = a.find(".preStyle");
+    const e = isSmartCourseAnsweringPage(), t = j(".questionContent").first(), n = t.find(yt), a = n.first(), r = a.find(".preStyle");
     return (e => {
       if (!e.answering) return "non-answering";
       const t = e.titleText.trim(), n = e.stemText.trim();
@@ -7027,7 +6944,7 @@
       optionCount: n.length,
       firstOptionText: r.length > 0 ? r.text() : a.text()
     });
-  }, gt = [ {
+  }, wt = [ {
     type: "ask",
     name: "智慧树智慧课程",
     tips: "智慧树智慧课程为逐题加载，请保持开启自动跳转以逐题保存；最后一题点击提交作业时会自动保存。",
@@ -7037,15 +6954,15 @@
     question: {
       html: ".questionContent",
       question: ".questionName .centent-pre",
-      options: ft,
+      options: yt,
       type: ".questionName .letterSortNum",
       workType: "zhs",
       pageType: "zhs"
     },
     init: async () => {
       if (await waitUntil((() => {
-        if (z(".lookAnswer").length > 0) return !0;
-        const e = z(".questionContent").first(), t = Boolean(e.find(".questionName .letterSortNum").text().trim()), n = Boolean(e.find(".questionName .centent-pre").text().trim());
+        if (j(".lookAnswer").length > 0) return !0;
+        const e = j(".questionContent").first(), t = Boolean(e.find(".questionName .letterSortNum").text().trim()), n = Boolean(e.find(".questionName .centent-pre").text().trim());
         return t && n;
       }), {
         timeout: 15e3
@@ -7058,8 +6975,8 @@
       return 1 !== t.length ? null : t.hasClass("is-checked");
     },
     questionHook: e => {
-      const t = z(e.html), n = t.find(ft), a = n.length > 0 && n.toArray().every((e => z(e).find(".preStyle").length > 0)), r = n.map(((e, t) => {
-        const n = z(t);
+      const t = j(e.html), n = t.find(yt), a = n.length > 0 && n.toArray().every((e => j(e).find(".preStyle").length > 0)), r = n.map(((e, t) => {
+        const n = j(t);
         return a ? n.find(".preStyle").html() || "" : n.html() || "";
       })).get(), i = (e => {
         const t = typeMatch(e.typeText || ""), n = removeHtml(e.stemHtml || ""), a = e.optionHtmlList.map((e => removeHtml(e || "")));
@@ -7082,12 +6999,12 @@
       if ("3" !== e.type) return false;
       const t = String(e.answer ?? "");
       return e.ques.$options.each(((e, n) => {
-        const a = z(n), r = removeHtml(a.find(".preStyle").html() || a.html() || "");
+        const a = j(n), r = removeHtml(a.find(".preStyle").html() || a.html() || "");
         (isTrue(t) && isTrue(r) || isFalse(t) && isFalse(r)) && !a.find("i.iconfont").hasClass("checkedIcon") && a.click();
       })), false;
     },
     finish: () => {
-      const e = z(".next-topic.next-t");
+      const e = j(".next-topic.next-t");
       e.length > 0 && !e.hasClass("noNext") && e[0].click();
     }
   }, {
@@ -7126,7 +7043,7 @@
     },
     init: async () => {
       try {
-        await waitUntil((() => z(".exam-item ul.question-item").length > 0 && z(".exam-item ul.question-item .analysis .answer-title").length > 0), {
+        await waitUntil((() => j(".exam-item ul.question-item").length > 0 && j(".exam-item ul.question-item .analysis .answer-title").length > 0), {
           timeout: 15e3
         });
       } catch {
@@ -7134,7 +7051,7 @@
       }
     },
     answerHook: e => {
-      const t = z(e.html), n = t.find("label.el-radio .preStyle, label.el-checkbox .preStyle").map(((e, t) => z(t).html() || "")).get(), a = (e => {
+      const t = j(e.html), n = t.find("label.el-radio .preStyle, label.el-checkbox .preStyle").map(((e, t) => j(t).html() || "")).get(), a = (e => {
         const t = typeMatch(e.typeText || "");
         if ("0" !== t && "1" !== t && "3" !== t) return null;
         const n = removeHtml(e.stemHtml || "");
@@ -7185,7 +7102,7 @@
       }
     })(location.href),
     main: () => {
-      observeVuePageChange(document.querySelector("#app"), (() => `${location.pathname}:${z(".exam-item ul.question-item .analysis .answer-title").length}`), {
+      observeVuePageChange(document.querySelector("#app"), (() => `${location.pathname}:${j(".exam-item ul.question-item .analysis .answer-title").length}`), {
         beforeChange: async () => {
           await sleep(150);
         }
@@ -7207,11 +7124,11 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return !z(".yidun_popup").hasClass("yidun_popup--light") && extractZhihuishuExamQuestions(G.zhsques).length > 0;
+        return !j(".yidun_popup").hasClass("yidun_popup--light") && extractZhihuishuExamQuestions(K.zhsques).length > 0;
       }));
     },
     next: () => {
-      z(".switch-btn-box button:eq(1)").click();
+      j(".switch-btn-box button:eq(1)").click();
     },
     ischecked: readOptionChecked,
     isMultipleChecked: e => {
@@ -7221,7 +7138,7 @@
       return n.length > 1 ? null : 1 === n.length ? true === n.prop("checked") : t.hasClass("is-checked") || t.hasClass("checked") || t.hasClass("active") || t.find(".is-checked, .checked").length > 0;
     },
     questionHook: (e, t) => {
-      const n = extractZhihuishuExamQuestions(G.zhsques)[t];
+      const n = extractZhihuishuExamQuestions(K.zhsques)[t];
       if (!n) return e;
       const a = (e => {
         var t;
@@ -7248,11 +7165,11 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return z(".questionType").length > 0 && z(".questionType:eq(0)")[0].__vue__.answerImgMap;
+        return j(".questionType").length > 0 && j(".questionType:eq(0)")[0].__vue__.answerImgMap;
       }));
     },
     answerHook: e => {
-      const t = z(e.html)[0].__vue__, n = t.answerData[t.data.id], a = "1" === n.isCurrent ? n.answer.split(",") : [], r = t.data, i = t.answerImgMap[t.data.id] || "";
+      const t = j(e.html)[0].__vue__, n = t.answerData[t.data.id], a = "1" === n.isCurrent ? n.answer.split(",") : [], r = t.data, i = t.answerImgMap[t.data.id] || "";
       t.answerImgMap, t.data.id, somd5(i), e.type = typeMatch(r.questionType.name);
       const s = [];
       if (e.options = r.questionOptions.map((e => (a.includes(String(e.id)) && s.push(removeHtml(e.content)), 
@@ -7277,26 +7194,26 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return z(".subjecttype-div.clearfloat").length > 0;
+        return j(".subjecttype-div.clearfloat").length > 0;
       }));
     },
     answerHook: e => {
-      const t = z(e.html).find(".Referenceanswer-div.clearFloat>.Referenceanswer-r.fl").text();
+      const t = j(e.html).find(".Referenceanswer-div.clearFloat>.Referenceanswer-r.fl").text();
       return e.question = removeHtml(e.question), e.options = removeStartChar(e.options), 
-      e.type = typeMatch(z(e.html).find(".subjecttopic-div").text()), e.answer = t.split("").map((t => e.options[t.charCodeAt(0) - 65])), 
+      e.type = typeMatch(j(e.html).find(".subjecttopic-div").text()), e.answer = t.split("").map((t => e.options[t.charCodeAt(0) - 65])), 
       "3" == e.type && (e.options = [], e.answer = isTrue(e.answer[0]) ? [ "正确" ] : isFalse(e.answer[0]) ? [ "错误" ] : []), 
       e;
     }
-  } ], vt = [ {
+  } ], bt = [ {
     type: "hook",
     name: "芯位教育hook",
     match: "www.beeline-ai.com" === location.host,
     main: async e => {
-      const getPageIdentifier = () => z(".el-main > div:eq(0)").attr("class");
-      G.mainClass = getPageIdentifier();
+      const getPageIdentifier = () => j(".el-main > div:eq(0)").attr("class");
+      K.mainClass = getPageIdentifier();
       const t = new MutationObserver((async e => {
         const n = getPageIdentifier();
-        G.mainClass !== n && (G.mainClass = n, "homework-detail-container" === n && await waitUntil((() => 0 === z(".el-loading-mask").length)), 
+        K.mainClass !== n && (K.mainClass = n, "homework-detail-container" === n && await waitUntil((() => 0 === j(".el-loading-mask").length)), 
         vuePageChange(), t.disconnect());
         for (const a of e) if ("attributes" === a.type && "class" === a.attributeName) {
           const e = a.target.textContent;
@@ -7306,7 +7223,7 @@
           }
         }
       }));
-      z("body").length >= 1 && t.observe(z("body")[0], {
+      j("body").length >= 1 && t.observe(j("body")[0], {
         subtree: true,
         attributes: true,
         childList: true
@@ -7328,14 +7245,14 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".question-box").length;
+        return 0 !== j(".question-box").length;
       }));
     },
     next: () => {
-      z('.toggle-box > button:contains("下一题")').click();
+      j('.toggle-box > button:contains("下一题")').click();
     },
     ischecked: readOptionChecked,
-    questionHook: e => (e.type = typeMatch(z(e.html).find(".question-box>.tag").text()), 
+    questionHook: e => (e.type = typeMatch(j(e.html).find(".question-box>.tag").text()), 
     e)
   }, {
     type: "save",
@@ -7351,12 +7268,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".question-content-body").length;
+        return 0 !== j(".question-content-body").length;
       }));
     },
     answerHook: e => {
-      e.type = typeMatch(z(e.html).find(".question-box>.tag").text());
-      let t = z(e.html).find(".answer-area > span:eq(1)").text();
+      e.type = typeMatch(j(e.html).find(".question-box>.tag").text());
+      let t = j(e.html).find(".answer-area > span:eq(1)").text();
       switch (e.type) {
        case "0":
        case "1":
@@ -7372,7 +7289,7 @@
   } ], mergeMoodleReviewQuestionContext = (e, t) => {
     const n = e.trim(), a = t.trim();
     return n && /^[（(]\d+(?:\.\d+)*[)）]/.test(a) ? `${n}\n${a}` : a;
-  }, yt = {
+  }, xt = {
     single_selection: "单选题",
     multiple_selection: "多选题",
     true_or_false: "判断题",
@@ -7383,7 +7300,13 @@
     matching: "匹配题",
     random: "随机题",
     cloze: "完形填空题"
-  }, buildAnalysisSubQuestion = e => {
+  }, getMoodleChoiceText = e => {
+    const t = j(e).find(".answernumber").text().trim(), n = removeHtml(j(e).html());
+    return "" === t ? n.trim() : removeKnownOptionPrefix(n, t);
+  }, getMoodleChoiceRows = (e, t = "input[type=radio], input[type=checkbox]") => j(e).find(".answer > div").filter(((e, n) => {
+    const a = j(n);
+    return !(a.hasClass("qtype_multichoice_clearchoice") || a.find(".qtype_multichoice_clearchoice").length > 0) && 1 === a.find(t).length && "" !== getMoodleChoiceText(n).trim();
+  })), getMoodleChoiceInputs = (e, t) => e.map(((e, n) => j(n).find(t).get(0))).get(), buildAnalysisSubQuestion = e => {
     if (!e || "text" === e.type || "analysis" === e.type) return null;
     const t = parseFloat(e.point), n = parseFloat(e.score), a = 0 !== t && t === n;
     let r = false, i = [];
@@ -7397,26 +7320,26 @@
       if ("fill_in_blank" !== e.type) return null;
       if (i = (e.answers || []).map((e => e.content)), 0 === i.length) return null;
     }
-    const s = z(`<div>${e.description || ""}</div>`).clone();
+    const s = j(`<div>${e.description || ""}</div>`).clone();
     s.find("span.__blank__").remove();
     const o = removeHtml(s.html());
     let l = (e.options || []).map((e => removeHtml(e.content)));
-    const c = typeConvert(yt[e.type]);
+    const c = typeConvert(xt[e.type]);
     return "true_or_false" === e.type && (i = judgeAnswer(i[0]), l = [], 0 === i.length) ? null : {
       type: c,
       question: o,
       options: l,
       answer: i
     };
-  }, bt = [ {
+  }, kt = [ {
     type: "hook",
     name: "国开hook",
     match: location.host.includes("ouchn.cn"),
     main: e => {
-      observeVuePageChange(z("body")[0], getUrl, {
+      observeVuePageChange(j("body")[0], getUrl, {
         beforeChange: async e => {
           "homework-detail-container" === e && await waitUntil((function() {
-            return 0 !== z(".selectDan").length;
+            return 0 !== j(".selectDan").length;
           }));
         }
       });
@@ -7435,16 +7358,16 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return z(".loading-gif").hasClass("ng-hide");
+        return j(".loading-gif").hasClass("ng-hide");
       }));
     },
     answerHook: e => {
-      const t = G.angular.element(e.html).scope().subject;
+      const t = K.angular.element(e.html).scope().subject;
       if ("text" === t.type) return;
       if ("analysis" === t.type) {
         const n = (t.sub_subjects || []).map(buildAnalysisSubQuestion).filter(Boolean);
         if (0 === n.length) return;
-        const a = z(`<div>${t.description || ""}</div>`).clone();
+        const a = j(`<div>${t.description || ""}</div>`).clone();
         return a.find("span.__blank__").remove(), e.question = removeHtml(a.html()), e.type = "15", 
         e.options = n.map((e => ({
           type: e.type,
@@ -7454,9 +7377,9 @@
       }
       let n = false;
       const a = parseFloat(t.point), r = parseFloat(t.score), i = 0 !== a && a === r;
-      let s = z(`<div>${t.description}</div>`).clone();
+      let s = j(`<div>${t.description}</div>`).clone();
       if (s.find("span.__blank__").remove(), e.question = removeHtml(s.html()), e.options = t.options.map((e => removeHtml(e.content))), 
-      e.type = typeConvert(yt[t.type]), t.correctOptions && t.correctOptions.length > 0 && (e.answer = t.correctOptions.map((e => removeHtml(e.content))), 
+      e.type = typeConvert(xt[t.type]), t.correctOptions && t.correctOptions.length > 0 && (e.answer = t.correctOptions.map((e => removeHtml(e.content))), 
       n = true), t.correct_answers && t.correct_answers.length > 0 && (e.answer = t.correct_answers.map((e => e.content)), 
       n = true), n || i) {
         switch (t.type) {
@@ -7484,7 +7407,7 @@
       }
     },
     paper: e => {
-      const t = G.globalData.course, n = G.angular.element(z("body")).scope(), a = G.angular.element(z(".hd")).scope().exam, r = n.submissionData.id;
+      const t = K.globalData.course, n = K.angular.element(j("body")).scope(), a = K.angular.element(j(".hd")).scope().exam, r = n.submissionData.id;
       if (!n.examSubmissions.find((e => (e.id, String(e.id) === String(r))))) return;
       const i = {
         platform: "guokai"
@@ -7493,7 +7416,7 @@
         hash: `${a.id}`,
         name: a.title,
         question: e
-      } ], ct.setPaper(i.hash, i);
+      } ], dt.setPaper(i.hash, i);
     }
   }, {
     type: "save",
@@ -7509,29 +7432,31 @@
       pageType: "ougd"
     },
     init: async () => {
-      z(".specificfeedback").remove();
+      j(".specificfeedback").remove();
     },
     next: async () => {
-      !z(".qn_buttons > a").last().hasClass("thispage") && z(".arrow_text").click();
+      !j(".qn_buttons > a").last().hasClass("thispage") && j(".arrow_text").click();
     },
     answerHook: e => {
       e.preserveImageHtml = true;
-      const t = z(e.html).find(".info .state").text();
-      e.type = (z(e.html).attr("class") || "").split(" ")[1], z(e.html).find(".qtext .accesshide").remove(), 
-      e.question = removeHtml(z(e.html).find(".qtext").html());
-      const n = removeHtml(z(e.html).prevAll(".que.description").first().find(".qtext").html() || "");
+      const t = j(e.html).find(".info .state").text();
+      e.type = (j(e.html).attr("class") || "").split(" ")[1], j(e.html).find(".qtext .accesshide").remove(), 
+      e.question = removeHtml(j(e.html).find(".qtext").html());
+      const n = removeHtml(j(e.html).prevAll(".que.description").first().find(".qtext").html() || "");
       if (e.question = mergeMoodleReviewQuestionContext(n, e.question), e.question.includes("egg")) {
-        let t = z(e.html).clone();
+        let t = j(e.html).clone();
         t.find("img").each((function() {
           var e;
-          (null == (e = z(this).attr("src")) ? void 0 : e.includes("egg")) && z(this).remove();
+          (null == (e = j(this).attr("src")) ? void 0 : e.includes("egg")) && j(this).remove();
         })), e.question = removeHtml(t.find(".qtext").html()), e.question = mergeMoodleReviewQuestionContext(n, e.question);
       }
       switch (e.type, e.type) {
        case "truefalse":
-        e.type = "3", e.$options = z(e.html).find("input[type=radio]"), e.options = z(e.html).find(".answer > div").map(((e, t) => removeHtml(z(t).html()).trim())).get(), 
-        e.answer = [], e.answer = z(e.html).find(".answer > div").map(((t, n) => e.$options.eq(t).prop("checked") ? e.options[t] : "")).get(), 
-        e.answer = e.answer.filter((e => "" !== e)), 0 === e.answer.length ? (e.temp = removeHtml(z(e.html).find(".rightanswer").html()).replace("正确答案是", "").trim(), 
+        e.type = "3";
+        const n = getMoodleChoiceRows(e.html, "input[type=radio]");
+        e.$options = j(getMoodleChoiceInputs(n, "input[type=radio]")), e.options = n.map(((e, t) => removeHtml(j(t).html()).trim())).get(), 
+        e.answer = [], e.answer = n.map(((t, n) => e.$options.eq(t).prop("checked") ? e.options[t] : "")).get(), 
+        e.answer = e.answer.filter((e => "" !== e)), 0 === e.answer.length ? (e.temp = removeHtml(j(e.html).find(".rightanswer").html()).replace("正确答案是", "").trim(), 
         e.answer = [ e.temp ]) : t.includes("正确") || (e.answer = e.options.filter((t => !t.includes(e.answer[0])))), 
         isTrue(e.answer[0]) ? e.answer = [ "正确" ] : isFalse(e.answer[0]) ? e.answer = [ "错误" ] : e.answer = [], 
         e.options = [];
@@ -7539,15 +7464,14 @@
 
        case "multichoice":
        case "multichoiceset":
-        if (e.type = "1", e.$options = z(e.html).find("input[type=checkbox]"), 0 === e.$options.length && (e.type = "0", 
-        e.$options = z(e.html).find("input[type=radio]")), e.options = z(e.html).find(".answer > div").map(((e, t) => {
-          let n = z(t).find(".answernumber").text().trim(), a = removeHtml(z(t).html());
-          return "" === n ? a.trim() : removeKnownOptionPrefix(a, n);
-        })).get(), t.includes("正确") && !t.includes("部分正确")) e.answer = [], e.answer = z(e.html).find(".answer > div").map(((t, n) => {
-          let a = z(n).find(".answernumber").text().trim(), r = removeHtml(z(n).html());
-          return e.$options.eq(t).prop("checked") && z(n).find(".text-success").length > 0 ? "" === a ? r.trim() : removeKnownOptionPrefix(r, a) : "";
+        let a = "input[type=checkbox]", r = getMoodleChoiceRows(e.html, a);
+        if (0 === r.length ? (e.type = "0", a = "input[type=radio]", r = getMoodleChoiceRows(e.html, a)) : e.type = "1", 
+        e.$options = j(getMoodleChoiceInputs(r, a)), e.options = r.map(((e, t) => getMoodleChoiceText(t))).get(), 
+        t.includes("正确") && !t.includes("部分正确")) e.answer = [], e.answer = r.map(((t, n) => {
+          let a = j(n).find(".answernumber").text().trim(), r = removeHtml(j(n).html());
+          return e.$options.eq(t).prop("checked") && j(n).find(".text-success").length > 0 ? "" === a ? r.trim() : removeKnownOptionPrefix(r, a) : "";
         })).get(), e.answer = e.answer.filter((e => "" !== e)); else {
-          e.temp = removeHtml(z(e.html).find(".rightanswer").html(), false).replace("正确答案是：", "").trim();
+          e.temp = removeHtml(j(e.html).find(".rightanswer").html(), false).replace("正确答案是：", "").trim();
           const t = e.options.slice(0);
           t.sort(((e, t) => t.length - e.length)), e.answer = t.map((t => e.temp.includes(t) ? (e.temp = e.temp.replace(t, ""), 
           t) : "")), e.answer = e.answer.filter((e => "" !== e)), e.answer.length;
@@ -7555,29 +7479,29 @@
         break;
 
        case "shortanswer":
-        e.type = "4", e.$options = z(e.html).find("input[type=text]"), e.answer = removeHtml(z(e.html).find(".rightanswer").html()).replace("正确答案：", "").trim();
+        e.type = "4", e.$options = j(e.html).find("input[type=text]"), e.answer = removeHtml(j(e.html).find(".rightanswer").html()).replace("正确答案：", "").trim();
         break;
 
        case "match":
-        e.type = "24", e.match = z(".answer tr td.text").map(((e, t) => removeHtml(z(t).html()))).get(), 
-        e.$options = z(".answer tr td.control select"), e.selects = z(".answer tr td.control select").map(((e, t) => [ z(t).find("option").map(((e, t) => ({
-          value: z(t).val(),
-          text: z(t).text()
+        e.type = "24", e.match = j(".answer tr td.text").map(((e, t) => removeHtml(j(t).html()))).get(), 
+        e.$options = j(".answer tr td.control select"), e.selects = j(".answer tr td.control select").map(((e, t) => [ j(t).find("option").map(((e, t) => ({
+          value: j(t).val(),
+          text: j(t).text()
         }))).get() ])).get();
         break;
 
        case "multianswer":
         e.type = "14";
-        let n = z(e.html).find(".formulation").clone();
-        n.find(".subquestion").remove(), n.find(".accesshide").remove(), e.question = removeHtml(n.html());
-        let a = [], r = [];
-        z(e.html).find(".subquestion").map(((e, t) => {
-          let n = z(t).find("select>option").map(((e, t) => removeHtml(z(t).html()))).get();
-          n = n.filter((e => "" !== e)), a.push(n);
-          let i = z(t).find("select>option:selected").map(((e, t) => removeHtml(z(t).html()))).get();
-          r.push(i[0]);
-        })), e.options = a;
-        z(e.html).find(".text-success").length == e.options.length && (e.answer = r);
+        let i = j(e.html).find(".formulation").clone();
+        i.find(".subquestion").remove(), i.find(".accesshide").remove(), e.question = removeHtml(i.html());
+        let s = [], o = [];
+        j(e.html).find(".subquestion").map(((e, t) => {
+          let n = j(t).find("select>option").map(((e, t) => removeHtml(j(t).html()))).get();
+          n = n.filter((e => "" !== e)), s.push(n);
+          let a = j(t).find("select>option:selected").map(((e, t) => removeHtml(j(t).html()))).get();
+          o.push(a[0]);
+        })), e.options = s;
+        j(e.html).find(".text-success").length == e.options.length && (e.answer = o);
         break;
 
        case "description":
@@ -7589,25 +7513,25 @@
       var t;
       const n = {
         platform: "ougd"
-      }, a = G.document.body.outerHTML, r = ((e, t = {}) => {
+      }, a = K.document.body.outerHTML, r = ((e, t = {}) => {
         const n = String(t.courseId ?? t.courseid ?? "").trim();
         return (/^\d+$/.test(n) ? n : "") || (e.match(new RegExp("(?:[\"']courseId[\"']|(?<![A-Za-z_])courseId)\\s*:\\s*[\"']?(\\d+)", "i")) || [])[1] || (e.match(/\bdata-courseid\s*=\s*["']?(\d+)/i) || [])[1] || (e.match(/[?&]courseid=(\d+)/i) || [])[1] || (e.match(/\/course\/view\.php\?id=(\d+)/i) || [])[1] || "";
-      })(a, (null == (t = G.M) ? void 0 : t.cfg) || {}), i = ((e, t) => {
+      })(a, (null == (t = K.M) ? void 0 : t.cfg) || {}), i = ((e, t) => {
         try {
           const e = new URL(t).searchParams.get("cmid");
           if (e) return e;
         } catch (n) {}
         return (e.match(/[?&]cmid=(\d+)/i) || [])[1] || (e.match(/\/mod\/quiz\/view\.php\?id=(\d+)/i) || [])[1] || "";
-      })(a, G.location.href);
+      })(a, K.location.href);
       n.hash = r.trim(), "" !== n.hash && "" !== i && (n.info = {}, n.name = ((e, t) => {
         if (!t) return "";
         const n = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), a = new RegExp(`<a\\b[^>]*href=["'][^"']*/course/view\\.php\\?id=${n}(?:[&#][^"']*)?["'][^>]*>([\\s\\S]*?)</a>`, "i");
         return (e => e.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim())((e.match(a) || [])[1] || "");
-      })(a, r) || z("h1").text().trim() || G.document.title.trim(), n.chapter = [ {
+      })(a, r) || j("h1").text().trim() || K.document.title.trim(), n.chapter = [ {
         hash: `${i}`,
-        name: G.document.title.trim(),
+        name: K.document.title.trim(),
         question: e
-      } ], ct.setPaper(n.hash, n, {
+      } ], dt.setPaper(n.hash, n, {
         replaceQuestions: true
       }));
     }
@@ -7627,55 +7551,55 @@
     },
     ischecked: e => Boolean(e.prop("checked")),
     questionHook: e => {
-      e.preserveImageHtml = true, e.type = (z(e.html).attr("class") || "").split(" ")[1], 
-      z(e.html).find(".qtext .accesshide").remove(), e.question = removeHtml(z(e.html).find(".qtext").html());
-      const t = removeHtml(z(e.html).prevAll(".que.description").first().find(".qtext").html() || "");
+      e.preserveImageHtml = true, e.type = (j(e.html).attr("class") || "").split(" ")[1], 
+      j(e.html).find(".qtext .accesshide").remove(), e.question = removeHtml(j(e.html).find(".qtext").html());
+      const t = removeHtml(j(e.html).prevAll(".que.description").first().find(".qtext").html() || "");
       if (e.question = mergeMoodleReviewQuestionContext(t, e.question), e.question.includes("egg")) {
-        let n = z(e.html).clone();
+        let n = j(e.html).clone();
         n.find("img").each((function() {
           var e;
-          (null == (e = z(this).attr("src")) ? void 0 : e.includes("egg")) && z(this).remove();
+          (null == (e = j(this).attr("src")) ? void 0 : e.includes("egg")) && j(this).remove();
         })), e.question = removeHtml(n.find(".qtext").html()), e.question = mergeMoodleReviewQuestionContext(t, e.question);
       }
       switch (e.type) {
        case "truefalse":
-        e.type = "3", e.$options = z(e.html).find("input[type=radio]"), e.options = [];
+        e.type = "3";
+        const t = getMoodleChoiceRows(e.html, "input[type=radio]");
+        e.$options = j(getMoodleChoiceInputs(t, "input[type=radio]")), e.options = [];
         break;
 
        case "multichoice":
        case "multichoiceset":
-        e.type = "1", e.$options = z(e.html).find("input[type=checkbox]"), 0 === e.$options.length && (e.type = "0", 
-        e.$options = z(e.html).find("input[type=radio]")), e.options = z(e.html).find(".answer > div").map(((e, t) => {
-          let n = z(t).find(".answernumber").text().trim(), a = removeHtml(z(t).html());
-          return "" === n ? a.trim() : removeKnownOptionPrefix(a, n);
-        })).get();
+        let n = "input[type=checkbox]", a = getMoodleChoiceRows(e.html, n);
+        0 === a.length ? (e.type = "0", n = "input[type=radio]", a = getMoodleChoiceRows(e.html, n)) : e.type = "1", 
+        e.$options = j(getMoodleChoiceInputs(a, n)), e.options = a.map(((e, t) => getMoodleChoiceText(t))).get();
         break;
 
        case "shortanswer":
-        e.type = "4", e.$options = z(e.html).find("input[type=text]");
+        e.type = "4", e.$options = j(e.html).find("input[type=text]");
         break;
 
        case "match":
-        e.type = "24", e.match = z(".answer tr td.text").map(((e, t) => removeHtml(z(t).html()))).get(), 
-        e.$options = z(".answer tr td.control select"), e.selects = z(".answer tr td.control select").map(((e, t) => [ z(t).find("option").map(((e, t) => ({
-          value: z(t).val(),
-          text: z(t).text()
+        e.type = "24", e.match = j(".answer tr td.text").map(((e, t) => removeHtml(j(t).html()))).get(), 
+        e.$options = j(".answer tr td.control select"), e.selects = j(".answer tr td.control select").map(((e, t) => [ j(t).find("option").map(((e, t) => ({
+          value: j(t).val(),
+          text: j(t).text()
         }))).get() ])).get();
         break;
 
        case "essay":
-        e.type = "4", e.$options = z(e.html).find("iframe");
+        e.type = "4", e.$options = j(e.html).find("iframe");
         break;
 
        case "multianswer":
         e.type = "14";
-        let t = z(e.html).find(".formulation").clone();
-        t.find(".subquestion").remove(), t.find(".accesshide").remove(), e.question = removeHtml(t.html());
-        let n = [];
-        z(e.html).find(".subquestion").map(((e, t) => {
-          let a = z(t).find("select>option").map(((e, t) => removeHtml(z(t).html()))).get();
-          a = a.filter((e => "" !== e)), n.push(a), z(t).find("select>option:selected").map(((e, t) => removeHtml(z(t).html()))).get();
-        })), e.$options = z(e.html).find("select"), e.options = n;
+        let r = j(e.html).find(".formulation").clone();
+        r.find(".subquestion").remove(), r.find(".accesshide").remove(), e.question = removeHtml(r.html());
+        let i = [];
+        j(e.html).find(".subquestion").map(((e, t) => {
+          let n = j(t).find("select>option").map(((e, t) => removeHtml(j(t).html()))).get();
+          n = n.filter((e => "" !== e)), i.push(n), j(t).find("select>option:selected").map(((e, t) => removeHtml(j(t).html()))).get();
+        })), e.$options = j(e.html).find("select"), e.options = i;
         break;
 
        case "description":
@@ -7686,21 +7610,21 @@
     setAnswer: e => {
       switch (e.type) {
        case "4":
-        return z(e.html).find("input.form-control").each((function(t, n) {
-          z(n).val(e.answer[t]);
-        })), z(e.html).find("iframe:eq(0)").contents().find("body").html(e.answer[0]), false;
+        return j(e.html).find("input.form-control").each((function(t, n) {
+          j(n).val(e.answer[t]);
+        })), j(e.html).find("iframe:eq(0)").contents().find("body").html(e.answer[0]), false;
 
        case "3":
         return e.ques.$options.each(((t, n) => {
-          const a = z(n).parent().find("label").text();
-          return "object" == typeof e.answer && (e.answer = e.answer[0]), isTrue(e.answer) && isTrue(a) ? (z(n).click(), 
-          false) : !isFalse(e.answer) || !isFalse(a) || (z(n).click(), false);
+          const a = j(n).parent().find("label").text();
+          return "object" == typeof e.answer && (e.answer = e.answer[0]), isTrue(e.answer) && isTrue(a) ? (j(n).click(), 
+          false) : !isFalse(e.answer) || !isFalse(a) || (j(n).click(), false);
         })), false;
 
        case "14":
-        return z(e.html).find("select").each(((t, n) => {
+        return j(e.html).find("select").each(((t, n) => {
           const a = e.answer[t];
-          z(n).find(`option:contains("${a}")`).prop("selected", true);
+          j(n).find(`option:contains("${a}")`).prop("selected", true);
         })), false;
 
        default:
@@ -7708,7 +7632,7 @@
       }
     },
     finish: e => {
-      z(".submitbtns .btn-primary").click();
+      j(".submitbtns .btn-primary").click();
     }
   }, {
     type: "ask",
@@ -7725,20 +7649,20 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return z(".loading-gif").hasClass("ng-hide") && "" === z(".hd .examinee .submit-label").eq(0).text();
+        return j(".loading-gif").hasClass("ng-hide") && "" === j(".hd .examinee .submit-label").eq(0).text();
       })), await waitUntil((function() {
-        return 0 !== z("li.subject").length;
+        return 0 !== j("li.subject").length;
       }));
     },
     ischecked: e => Boolean(e.parent().find("input").eq(-1).prop("checked")),
     questionHook: e => {
-      const t = G.angular.element(e.html).scope(), n = t.subject;
+      const t = K.angular.element(e.html).scope(), n = t.subject;
       if ("text" === n.type) return;
       if ("analysis" === n.type) {
-        const a = z(`<div>${n.description || ""}</div>`).clone();
+        const a = j(`<div>${n.description || ""}</div>`).clone();
         return a.find("span.__blank__").remove(), e.question = removeHtml(a.html()), e.type = "15", 
         e.options = (n.sub_subjects || []).map((e => {
-          const t = typeConvert(yt[e.type]), n = (e.options || []).map((e => removeHtml(e.content))), a = z(`<div>${e.description || ""}</div>`).clone();
+          const t = typeConvert(xt[e.type]), n = (e.options || []).map((e => removeHtml(e.content))), a = j(`<div>${e.description || ""}</div>`).clone();
           return a.find("span.__blank__").remove(), {
             type: t,
             question: removeHtml(a.html()),
@@ -7746,13 +7670,13 @@
           };
         })), e.$options = null, e.subject = n, e.scope = t, e;
       }
-      e.type = typeConvert(yt[n.type]);
-      let a = z(`<div>${n.description}</div>`).clone();
+      e.type = typeConvert(xt[n.type]);
+      let a = j(`<div>${n.description}</div>`).clone();
       switch (a.find("span.__blank__").remove(), e.question = removeHtml(a.html()), n.options = n.options.sort(((e, t) => e.sort - t.sort)), 
       e.options = n.options.map((e => removeHtml(e.content))), e.type, n.type, n.type) {
        case "cloze":
         e.options = n.sub_subjects.map((e => e.options.map((e => removeHtml(e.content))))), 
-        e.$options = z(e.html).find("select");
+        e.$options = j(e.html).find("select");
         break;
 
        case "true_or_false":
@@ -7763,13 +7687,13 @@
     setAnswer: async e => {
       switch (e.ques, e.type) {
        case "2":
-        return z(e.html).find(".___answer"), z(e.html).find(".___answer").each(((t, n) => {
-          z(n).html(e.answer[t]), e.ques.scope.subject.answers[t].content = e.answer[t], e.ques.scope.onChangeSubmission(e.ques.subject);
+        return j(e.html).find(".___answer"), j(e.html).find(".___answer").each(((t, n) => {
+          j(n).html(e.answer[t]), e.ques.scope.subject.answers[t].content = e.answer[t], e.ques.scope.onChangeSubmission(e.ques.subject);
         })), false;
 
        case "4":
-        return z(e.html).find(".simditor-body.needsclick>p").each((function(t, n) {
-          z(n).html(e.answer[t]), e.ques.subject.answered_content = e.answer[t];
+        return j(e.html).find(".simditor-body.needsclick>p").each((function(t, n) {
+          j(n).html(e.answer[t]), e.ques.subject.answered_content = e.answer[t];
         })), e.ques.scope.onChangeSubmission(e.ques.subject), false;
 
        case "14":
@@ -7777,15 +7701,15 @@
           let a = e.answer[n];
           t.options.forEach(((r, i) => {
             r.content === a && (t.answeredOption = String(r.id), e.ques.scope.onChangeSubmission(t), 
-            z(e.html).find(`input[value="${r.id}"]`).click(), z(e.html).find(`button:eq(${n})>span:eq(1)`).text(a));
+            j(e.html).find(`input[value="${r.id}"]`).click(), j(e.html).find(`button:eq(${n})>span:eq(1)`).text(a));
           }));
         })), false;
 
        case "15":
         {
-          const t = z(e.html)[0], n = e.ques.subject.sub_subjects, a = e.answer, failed = () => new Error("国开综合题的选项与卷面无法对应，或回填后勾选不一致");
+          const t = j(e.html)[0], n = e.ques.subject.sub_subjects, a = e.answer, failed = () => new Error("国开综合题的选项与卷面无法对应，或回填后勾选不一致");
           if (!(t && Array.isArray(n) && Array.isArray(a) && n.length && n.length === a.length)) throw failed();
-          const {angular: r} = G, inputFor = (e, n, a) => {
+          const {angular: r} = K, inputFor = (e, n, a) => {
             const i = a ? 'input[type="checkbox"]' : 'input[type="radio"]', s = Array.from(t.querySelectorAll(i)).filter((t => {
               const a = t.closest(".subject-options > li.option"), i = a && (null == r ? void 0 : r.element(a).scope());
               return (null == i ? void 0 : i.option) ? i.option === n && i.subject === e : t.getAttribute("value") === String(n.id);
@@ -7851,15 +7775,15 @@
     },
     init: async () => {},
     answerHook: e => {
-      e.$options = z(e.html).find("ul>li");
-      let t = z(e.html).find("ul>li.checked").map(((e, t) => removeHtml(z(t).find(".ErichText").html() || z(t).html()))).get();
-      const n = z(e.html).find(".e-q-right").length > 0;
+      e.$options = j(e.html).find("ul>li");
+      let t = j(e.html).find("ul>li.checked").map(((e, t) => removeHtml(j(t).find(".ErichText").html() || j(t).html()))).get();
+      const n = j(e.html).find(".e-q-right").length > 0;
       e.answer = t.filter((e => "" !== e));
-      let a = z(e.html).find(".e-ans-ref .e-ans-r").map(((e, t) => removeHtml(z(t).html()))).get().map((t => {
+      let a = j(e.html).find(".e-ans-ref .e-ans-r").map(((e, t) => removeHtml(j(t).html()))).get().map((t => {
         let n = t.charCodeAt() - 65;
         return e.options[n];
       })).filter((e => "" !== e && void 0 !== e));
-      switch (e.options = removeStartChar(e.options), z(e.html).attr("data-questiontype")) {
+      switch (e.options = removeStartChar(e.options), j(e.html).attr("data-questiontype")) {
        case "2":
         e.type = "1";
         break;
@@ -7869,16 +7793,16 @@
         break;
 
        case "3":
-        e.type = "3", e.answer = z(e.html).find("ul>li.checked").map(((e, t) => removeHtml(z(t).html()))).get(), 
+        e.type = "3", e.answer = j(e.html).find("ul>li.checked").map(((e, t) => removeHtml(j(t).html()))).get(), 
         e.options = [], isTrue(e.answer[0]) ? e.answer = [ "正确" ] : isFalse(e.answer[0]) ? e.answer = [ "错误" ] : e.answer = [];
         break;
 
        case "8":
         e.type = "15";
-        const t = z(e.html).find(".e-q-quest form").map(((e, t) => {
-          let n = removeHtml(z(t).find(".e-q-q .ErichText").html()), a = z(t).find("ul>li").map(((e, t) => removeHtml(z(t).find(".ErichText").html() || z(t).html()))).get(), r = "0";
+        const t = j(e.html).find(".e-q-quest form").map(((e, t) => {
+          let n = removeHtml(j(t).find(".e-q-q .ErichText").html()), a = j(t).find("ul>li").map(((e, t) => removeHtml(j(t).find(".ErichText").html() || j(t).html()))).get(), r = "0";
           a = removeStartChar(a);
-          const i = z(t).find(".e-a-right").length > 0, s = z(t).find(".e-ans-ref .e-ans-r").map(((e, t) => removeHtml(z(t).html()))).get();
+          const i = j(t).find(".e-a-right").length > 0, s = j(t).find(".e-ans-ref .e-ans-r").map(((e, t) => removeHtml(j(t).html()))).get();
           let o = s.map((e => {
             let t = e.charCodeAt() - 65;
             return a[t];
@@ -7905,31 +7829,31 @@
 
        case "11":
         e.type = "19";
-        const n = z(e.html).find("form").map(((e, t) => ({
+        const n = j(e.html).find("form").map(((e, t) => ({
           type: "0",
-          question: removeHtml(z(t).find(".e-q-q .ErichText").html()),
-          options: z(t).find("ul li .ErichText").map(((e, t) => removeHtml(z(t).html()))).get()
+          question: removeHtml(j(t).find(".e-q-q .ErichText").html()),
+          options: j(t).find("ul li .ErichText").map(((e, t) => removeHtml(j(t).html()))).get()
         }))).get();
         a = a.length > 0 ? judgeAnswer(a[0]) : [], e.options = n;
         break;
 
        default:
-        return void z(e.html).attr("data-questiontype");
+        return void j(e.html).attr("data-questiontype");
       }
       return a.length > 0 ? (e.answer = a, e) : !n && "3" === e.type && e.answer.length > 0 || !n ? void 0 : e;
     },
     paper: async e => {
       const t = {
         platform: "shou"
-      }, n = z("input[name=CourseOpenId]").val(), a = z("input[name=WorkId]").val();
+      }, n = j("input[name=CourseOpenId]").val(), a = j("input[name=WorkId]").val();
       await request("https://l.shou.org.cn/student/CourseScoreNew-inside.aspx", "GET").then((e => {
-        const a = z(e[0].responseText);
+        const a = j(e[0].responseText);
         t.name = a.find(`#courseSelect>option[data-xid="${n}"]`).text().trim(), t.info = {};
       })), t.hash = n, t.info = {}, t.chapter = [ {
         hash: `${a}`,
-        name: z(".mark_title").text().trim(),
+        name: j(".mark_title").text().trim(),
         question: e
-      } ], ct.setPaper(t.hash, t);
+      } ], dt.setPaper(t.hash, t);
     }
   }, {
     type: "ask",
@@ -7947,7 +7871,7 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".e-q-body").length;
+        return 0 !== j(".e-q-body").length;
       }));
     },
     ischecked: readOptionChecked,
@@ -7956,7 +7880,7 @@
       return 1 === t.length ? t.hasClass("checked") : null;
     },
     questionHook: e => {
-      switch (z(e.html).attr("data-questiontype")) {
+      switch (j(e.html).attr("data-questiontype")) {
        case "2":
         e.type = "1";
         break;
@@ -7966,23 +7890,23 @@
         break;
 
        case "3":
-        e.type = "3", e.$options = z(e.html).find("ul>li");
+        e.type = "3", e.$options = j(e.html).find("ul>li");
         break;
 
        case "8":
-        e.type = "15", e.quesList = z(e.html).find("form").map(((e, t) => ({
+        e.type = "15", e.quesList = j(e.html).find("form").map(((e, t) => ({
           type: "0",
-          question: removeHtml(z(t).find(".e-q-q .ErichText").html()),
-          options: z(t).find("ul li .ErichText").map(((e, t) => removeHtml(z(t).html()))).get()
+          question: removeHtml(j(t).find(".e-q-q .ErichText").html()),
+          options: j(t).find("ul li .ErichText").map(((e, t) => removeHtml(j(t).html()))).get()
         }))).get();
         break;
 
        default:
-        return void z(e.html).attr("data-questiontype");
+        return void j(e.html).attr("data-questiontype");
       }
       return e;
     }
-  } ], wt = [ {
+  } ], qt = [ {
     type: "ask",
     name: "成教云考试",
     tips: "",
@@ -7999,26 +7923,26 @@
     init: async () => {
       if (await waitUntil((function() {
         return isExist(".ui-question");
-      })), !G.top.location.href.includes("student/exam2/doexam")) return false;
+      })), !K.top.location.href.includes("student/exam2/doexam")) return false;
     },
     toquestion: async e => {
-      z(G.top.document).find(".ui-card-questions ul li:eq(" + e + ")").click();
+      j(K.top.document).find(".ui-card-questions ul li:eq(" + e + ")").click();
     },
     next: async () => {
-      z("#next-btn").click();
+      j("#next-btn").click();
     },
     ischecked: e => e.hasClass("ui-option-selected"),
     isMultipleChecked: e => e.is("li.ui-option-selected > span, span.ui-option-selected"),
     questionHook: e => {
-      if (e.type = typeMatch(z(e.html).parent().find(".ui-question-group-title").text()), 
-      e.$options = z(e.html).find(".ui-question-options li>span"), "3" === e.type) e.options = [];
+      if (e.type = typeMatch(j(e.html).parent().find(".ui-question-group-title").text()), 
+      e.$options = j(e.html).find(".ui-question-options li>span"), "3" === e.type) e.options = [];
       return e;
     },
     setAnswer: e => {
       if ("3" === e.type) {
         let t = e.answer;
         return e.ques.$options.each(((e, n) => {
-          isTrue(t) && isTrue(removeHtml(z(n).parent().html())) && z(n).click(), isFalse(t) && isFalse(removeHtml(z(n).parent().html())) && z(n).click();
+          isTrue(t) && isTrue(removeHtml(j(n).parent().html())) && j(n).click(), isFalse(t) && isFalse(removeHtml(j(n).parent().html())) && j(n).click();
         })), false;
       }
       return true;
@@ -8038,27 +7962,27 @@
     init: async () => {
       if (await waitUntil((function() {
         return isExist(".ui-question");
-      })), G.top.location.href.includes("student/exam2/doexam")) return false;
+      })), K.top.location.href.includes("student/exam2/doexam")) return false;
     },
     answerHook: e => {
-      if (e.type = typeMatch(z(e.html).parent().find(".ui-question-group-title").text()), 
-      e.$options = z(e.html).find(".ui-question-options li>span"), e.answer = z(e.html).find(".ui-question-options li.ui-correct-answer .ui-question-content-wrapper").map(((e, t) => removeHtml(z(t).html()))).get(), 
+      if (e.type = typeMatch(j(e.html).parent().find(".ui-question-group-title").text()), 
+      e.$options = j(e.html).find(".ui-question-options li>span"), e.answer = j(e.html).find(".ui-question-options li.ui-correct-answer .ui-question-content-wrapper").map(((e, t) => removeHtml(j(t).html()))).get(), 
       "3" === e.type) e.options = [], e.answer = isTrue(e.answer[0]) ? [ "正确" ] : isFalse(e.answer[0]) ? [ "错误" ] : [];
       return e;
     }
   } ];
 
-  const isHomeworkRoute$1 = () => "xuexi.jsou.cn" === location.host && location.pathname.endsWith("/showHomeworkByStatus"), xt = "/newHomework/showHomeworkByStatus", kt = [ '.insert .questionId-option li > .numberCover[onclick="chooseOption(this)"]', ".insert .questionTitle input.tiankong:not(:disabled):not([readonly])", ".insert .jianda-answer .edui-editor-iframeholder iframe" ].join(", ");
+  const isHomeworkRoute$1 = () => "xuexi.jsou.cn" === location.host && location.pathname.endsWith("/showHomeworkByStatus"), At = "/newHomework/showHomeworkByStatus", _t = [ '.insert .questionId-option li > .numberCover[onclick="chooseOption(this)"]', ".insert .questionTitle input.tiankong:not(:disabled):not([readonly])", ".insert .jianda-answer .edui-editor-iframeholder iframe" ].join(", ");
 
   function homeworkMode() {
     if (!isHomeworkRoute$1()) return null;
     const e = new URLSearchParams(location.search).getAll("checked");
     if (e.length > 1) return null;
     const t = document.querySelector('#myForm .formBtn input[type="button"][onclick="saveDraft()"]');
-    if ("true" === e[0]) return location.pathname.endsWith(xt) && "已评分的作业" === document.title.trim() && !t && document.querySelector(".stu_detail") && document.querySelector(".insert .window-title") ? "save" : null;
-    if (0 === e.length && !location.pathname.endsWith("/student" + xt)) return null;
+    if ("true" === e[0]) return location.pathname.endsWith(At) && "已评分的作业" === document.title.trim() && !t && document.querySelector(".stu_detail") && document.querySelector(".insert .window-title") ? "save" : null;
+    if (0 === e.length && !location.pathname.endsWith("/student" + At)) return null;
     if (1 === e.length && "false" !== e[0]) return null;
-    if ("做在线作业" !== document.title.trim() || !t || t.matches(":disabled") || document.querySelector(".stu_detail, .insert .answer") || !document.querySelector(kt)) return null;
+    if ("做在线作业" !== document.title.trim() || !t || t.matches(":disabled") || document.querySelector(".stu_detail, .insert .answer") || !document.querySelector(_t)) return null;
     return Array.from(document.getElementsByClassName("insert")).every((e => {
       var t;
       const n = e.querySelector(".questionTitle .window-title");
@@ -8066,23 +7990,23 @@
     })) ? "ask" : null;
   }
 
-  let qt, At;
+  let Ct, St;
 
-  const _t = [ {
+  const Tt = [ {
     type: "hook",
     name: "江苏开放大学作业状态",
     match: isHomeworkRoute$1,
     main: () => {
-      null == qt || qt.disconnect(), null == At || At.abort();
+      null == Ct || Ct.disconnect(), null == St || St.abort();
       const e = homeworkMode(), activeHistory = () => {
         var e;
         return null == (e = document.querySelector("#homeworkHistory .active")) ? void 0 : e.id;
       }, t = activeHistory(), n = document.getElementsByClassName("insert"), a = "ask" === e ? Array.from(n) : null;
-      qt = new MutationObserver((async r => {
+      Ct = new MutationObserver((async r => {
         const i = "save" === e && t !== activeHistory(), s = "save" === e && r.some((e => "class" === e.attributeName && /下一题|上一题/.test(e.target.textContent || ""))), o = a && (n.length !== a.length || a.some(((e, t) => e !== n[t])));
-        (homeworkMode() !== e || o || i || s) && (null == qt || qt.disconnect(), null == At || At.abort(), 
-        i && await waitUntil((() => 0 === z(".layui-layer-shade").length)), await vuePageChange());
-      })), qt.observe(document.documentElement, {
+        (homeworkMode() !== e || o || i || s) && (null == Ct || Ct.disconnect(), null == St || St.abort(), 
+        i && await waitUntil((() => 0 === j(".layui-layer-shade").length)), await vuePageChange());
+      })), Ct.observe(document.documentElement, {
         subtree: true,
         childList: true,
         characterData: true,
@@ -8106,12 +8030,12 @@
     },
     init: async () => {
       if ("ask" !== homeworkMode()) return false;
-      At = new AbortController, document.addEventListener("copy", (function(e) {
+      St = new AbortController, document.addEventListener("copy", (function(e) {
         e.stopImmediatePropagation(), layer.msg("复制成功", {
           icon: 4
         }), e.clipboardData.setData("text/plain", window.getSelection().toString());
       }), {
-        signal: At.signal
+        signal: St.signal
       }), document.addEventListener("paste", (e => {
         e.stopImmediatePropagation();
         let t = (e.clipboardData || window.clipboardData).getData("text");
@@ -8119,7 +8043,7 @@
           icon: 4
         }), document.execCommand("insertText", false, t);
       }), {
-        signal: At.signal
+        signal: St.signal
       });
     },
     ischecked: function(e) {
@@ -8130,28 +8054,28 @@
       const t = "function" == typeof e.parent ? e.parent() : null;
       return !!hasSelectedClass(t) || hasSelectedClass("function" == typeof (null == t ? void 0 : t.parent) ? t.parent() : null);
     },
-    questionHook: e => (e.type = z(e.html).find(".questionDiv >div:eq(1)").text().trim(), 
-    e.type = typeConvert(e.type), e.$options = z(e.html).find(".questionId-option li .numberCover"), 
+    questionHook: e => (e.type = j(e.html).find(".questionDiv >div:eq(1)").text().trim(), 
+    e.type = typeConvert(e.type), e.$options = j(e.html).find(".questionId-option li .numberCover"), 
     "3" == e.type && (e.options = []), e),
     setAnswer: e => {
-      if ("ask" !== homeworkMode() || !document.contains(e.html) || !e.html.querySelector(kt)) throw new Error("作业状态已变化，请重新识别后答题");
+      if ("ask" !== homeworkMode() || !document.contains(e.html) || !e.html.querySelector(_t)) throw new Error("作业状态已变化，请重新识别后答题");
       switch (e.type) {
        case "2":
-        if (e.$options = z(e.html).find(".questionTitle input"), e.$options.length == e.answer.length) return e.$options.each(((t, n) => {
-          z(n).val(e.answer[t]);
+        if (e.$options = j(e.html).find(".questionTitle input"), e.$options.length == e.answer.length) return e.$options.each(((t, n) => {
+          j(n).val(e.answer[t]);
         })), false;
         break;
 
        case "3":
         let t = e.answer;
-        return z(e.html).find(".questionId-option>.default-option").each(((e, n) => {
-          isTrue(t) && isTrue(removeHtml(z(n).find(".option-title>div:eq(1)").html())) && z(n).find("div.numberCover").click(), 
-          isFalse(t) && isFalse(removeHtml(z(n).find(".option-title>div:eq(1)").html())) && z(n).find("div.numberCover").click();
+        return j(e.html).find(".questionId-option>.default-option").each(((e, n) => {
+          isTrue(t) && isTrue(removeHtml(j(n).find(".option-title>div:eq(1)").html())) && j(n).find("div.numberCover").click(), 
+          isFalse(t) && isFalse(removeHtml(j(n).find(".option-title>div:eq(1)").html())) && j(n).find("div.numberCover").click();
         })), false;
 
        case "4":
-        const n = z(e.html).find(".jianda-answer>div").attr("id");
-        return G.UE.getEditor(`${n}`).setContent(e.answer), false;
+        const n = j(e.html).find(".jianda-answer>div").attr("id");
+        return K.UE.getEditor(`${n}`).setContent(e.answer), false;
       }
       return true;
     }
@@ -8169,16 +8093,16 @@
     },
     init: async () => {},
     answerHook: e => {
-      const t = z(e.html).find(".questionDiv >div").text(), n = t.match(/分值(\d+)分/), a = t.match(/得分：(\d+)/);
+      const t = j(e.html).find(".questionDiv >div").text(), n = t.match(/分值(\d+)分/), a = t.match(/得分：(\d+)/);
       if (!n || !a) return null;
-      e.type = typeConvert(z(e.html).find(".questionDiv >div:eq(1)").text());
+      e.type = typeConvert(j(e.html).find(".questionDiv >div:eq(1)").text());
       if (!(n[1] === a[1] && "0" !== a[1]) && "3" !== e.type) return null;
       switch (e.type) {
        case "0":
        case "1":
        case "3":
-        if (e.answer = z(e.html).find(".answer .correctAnswer").text().trim().split("；").map((t => e.options[t.charCodeAt(0) - 65])), 
-        e.answer = e.answer.filter((e => e)), 0 == e.answer.length && (e.answer = z(e.html).find(".answer .studentAnswer").text().trim().split("；").map((t => e.options[t.charCodeAt(0) - 65]))), 
+        if (e.answer = j(e.html).find(".answer .correctAnswer").text().trim().split("；").map((t => e.options[t.charCodeAt(0) - 65])), 
+        e.answer = e.answer.filter((e => e)), 0 == e.answer.length && (e.answer = j(e.html).find(".answer .studentAnswer").text().trim().split("；").map((t => e.options[t.charCodeAt(0) - 65]))), 
         e.answer = e.answer.filter((e => e)), 3 == e.type) {
           e.options = [];
           let t = e.answer[0];
@@ -8190,8 +8114,8 @@
         break;
 
        case "2":
-        e.options = [], e.answer = z(e.html).find(".answer .correctAnswer").text().trim().split("；"), 
-        e.answer = e.answer.filter((e => e)), 0 == e.answer.length && (e.answer = z(e.html).find(".answer .studentAnswer").text().trim().split("；")), 
+        e.options = [], e.answer = j(e.html).find(".answer .correctAnswer").text().trim().split("；"), 
+        e.answer = e.answer.filter((e => e)), 0 == e.answer.length && (e.answer = j(e.html).find(".answer .studentAnswer").text().trim().split("；")), 
         e.answer = e.answer.filter((e => e));
         break;
 
@@ -8201,19 +8125,19 @@
       return e;
     },
     paper: e => {
-      const t = G.homework, n = {
+      const t = K.homework, n = {
         platform: "jsou"
       };
       n.hash = t.courseId, n.name = t.courseName, n.info = {}, n.chapter = [ {
         hash: `${t.homeworkId}`,
         name: t.title,
         question: e
-      } ], ct.setPaper(n.hash, n);
+      } ], dt.setPaper(n.hash, n);
     }
   } ], parseZhijiaoyunTypeText = e => {
     const t = String(e ?? "").match(/【(.*)】/);
     return t ? t[1].trim().replace("填空题(客观)", "填空题") : "";
-  }, Ct = [ {
+  }, It = [ {
     Content: "正确",
     order: "1"
   }, {
@@ -8231,21 +8155,21 @@
     } : null;
   }
 
-  const St = [ {
+  const Et = [ {
     type: "hook",
     name: "hook",
     match: "spoc-exam.icve.com.cn" === location.host || location.host.includes("exam.courshare.cn") || location.host.includes("webtrn.cn"),
     main: e => {
-      G.mainClass = z(".q_content").first().attr("id");
+      K.mainClass = j(".q_content").first().attr("id");
       let t = new MutationObserver((async e => {
-        G.mainClass !== z(".q_content").first().attr("id") && (G.mainClass = z(".q_content").first().attr("id"), 
-        "homework-detail-container" === G.mainClass && await waitUntil((function() {
-          return 0 !== z(".q_content").length;
+        K.mainClass !== j(".q_content").first().attr("id") && (K.mainClass = j(".q_content").first().attr("id"), 
+        "homework-detail-container" === K.mainClass && await waitUntil((function() {
+          return 0 !== j(".q_content").length;
         })), vuePageChange(), t.disconnect());
         for (let n of e) "attributes" === n.type && "class" === n.attributeName && n.target.textContent && (n.target.textContent.includes("下一题") || n.target.textContent.includes("上一题")) && (t.disconnect(), 
         vuePageChange());
       }));
-      z("#examPage").length >= 1 && t.observe(z("#examPage")[0], {
+      j("#examPage").length >= 1 && t.observe(j("#examPage")[0], {
         subtree: true,
         attributes: true,
         childList: true
@@ -8256,13 +8180,13 @@
     name: "hook",
     match: "zjy2.icve.com.cn" === location.host || "zyk.icve.com.cn" === location.host || "ai.icve.com.cn" === location.host,
     main: e => {
-      z(".minimized-dialog img").css({
+      j(".minimized-dialog img").css({
         "z-index": "999999"
       });
-      observeVuePageChange(z("#app")[0], (() => z("#app")[0].__vue__.$route.name), {
+      observeVuePageChange(j("#app")[0], (() => j("#app")[0].__vue__.$route.name), {
         beforeChange: async e => {
           "homework-detail-container" === e && await waitUntil((function() {
-            return 0 !== z(".q_content").length;
+            return 0 !== j(".q_content").length;
           }));
         }
       });
@@ -8283,23 +8207,23 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".q_content").length;
+        return 0 !== j(".q_content").length;
       }));
     },
     finish: e => {
-      z('.paging_next:contains("下一页")').click();
+      j('.paging_next:contains("下一页")').click();
     },
     ischecked: e => 0 !== e.parent().find(".checkbox_on").length,
     questionHook: e => {
       var t, n;
-      e.question = removeHtml(z(e.html).find(".divQuestionTitle").html());
-      let a = z(e.html).find("[name='quesId']").attr("id"), r = null == (n = null == (t = document.getElementById(`questionId[${a}]`)) ? void 0 : t.getAttribute("answertype")) ? void 0 : n.trim(), i = z(e.html).find("span[name^='questionIndex']").text().trim() + "、", s = z(e.html).find(".q_score").text().trim();
+      e.question = removeHtml(j(e.html).find(".divQuestionTitle").html());
+      let a = j(e.html).find("[name='quesId']").attr("id"), r = null == (n = null == (t = document.getElementById(`questionId[${a}]`)) ? void 0 : t.getAttribute("answertype")) ? void 0 : n.trim(), i = j(e.html).find("span[name^='questionIndex']").text().trim() + "、", s = j(e.html).find(".q_score").text().trim();
       var o;
       switch (e.question = (o = e.question.replace(i, "").replace(s, "").trim(), titleClean(String(o ?? "").replace(/\s*⚑?\s*(?:标记存疑|取消存疑)\s*$/, "").replace(/\s*（\d+(?:\.\d+)?\s*分）$/, "").trim())), 
-      e.options = z(e.html).find(".questionOptions>div").map(((e, t) => {
-        let n = z(t).find(".option_index").text().trim();
-        return removeHtml(z(t).html()).replace(n, "").trim();
-      })).get(), e.$options = z(e.html).find(".questionOptions>div input"), r) {
+      e.options = j(e.html).find(".questionOptions>div").map(((e, t) => {
+        let n = j(t).find(".option_index").text().trim();
+        return removeHtml(j(t).html()).replace(n, "").trim();
+      })).get(), e.$options = j(e.html).find(".questionOptions>div input"), r) {
        case "单项选择题":
        case "单选题":
        case "singlechoice":
@@ -8318,11 +8242,11 @@
         break;
 
        case "fillblank":
-        e.type = "2", e.question = removeHtml(z(e.html).find("[name='fillblankTitle']").html());
+        e.type = "2", e.question = removeHtml(j(e.html).find("[name='fillblankTitle']").html());
         break;
 
        case "cloze":
-        e.type = "14", e.options = z(e.html).find(".questionOptions>.exam_cloze_choice").map(((e, t) => [ z(t).find(".optionContent").map(((e, t) => removeHtml(z(t).html()))).get() ])).get();
+        e.type = "14", e.options = j(e.html).find(".questionOptions>.exam_cloze_choice").map(((e, t) => [ j(t).find(".optionContent").map(((e, t) => removeHtml(j(t).html()))).get() ])).get();
         break;
 
        case "textarea":
@@ -8334,19 +8258,19 @@
       var t, n, a, r;
       switch (e.type) {
        case "2":
-        return z(e.html).find(".fillblank_input > input").each(((t, n) => {
-          z(n).val(e.answer[t]);
+        return j(e.html).find(".fillblank_input > input").each(((t, n) => {
+          j(n).val(e.answer[t]);
         })), false;
 
        case "3":
         let i = e.answer;
         return e.ques.$options.each(((e, t) => {
-          isTrue(i) && isTrue(removeHtml(z(t).parent().html())) && z(t).click(), isFalse(i) && isFalse(removeHtml(z(t).parent().html())) && z(t).click();
+          isTrue(i) && isTrue(removeHtml(j(t).parent().html())) && j(t).click(), isFalse(i) && isFalse(removeHtml(j(t).parent().html())) && j(t).click();
         })), false;
 
        case "4":
-        let s = z(e.html).find("[name='quesId']").attr("id");
-        return null == (r = null == (a = null == (n = null == (t = G.UE) ? void 0 : t.getEditor) ? void 0 : n.call(t, `_baidu_editor_${s}`)) ? void 0 : a.setContent) || r.call(a, `<p>${e.answer}</p>`), 
+        let s = j(e.html).find("[name='quesId']").attr("id");
+        return null == (r = null == (a = null == (n = null == (t = K.UE) ? void 0 : t.getEditor) ? void 0 : n.call(t, `_baidu_editor_${s}`)) ? void 0 : a.setContent) || r.call(a, `<p>${e.answer}</p>`), 
         false;
 
        case "14":
@@ -8368,14 +8292,14 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".q_content").length;
+        return 0 !== j(".q_content").length;
       }));
     },
     answerHook: e => {
-      const t = z(e.html).find(".exam.icon_examright").length, n = z(e.html).find("input[name='quesId']:not([id='']").attr("id"), a = z(`input#qId${n}`).attr("qtype"), r = z(e.html).find("span[name^='questionIndex']").text().trim() + "、", i = z(e.html).find(".q_score").text().trim();
-      switch (e.question = e.question.replace(r, "").replace(i, "").trim(), e.options = z(e.html).find(".questionOptions>div.q_option_readonly").map(((e, t) => {
-        let n = z(t).find("span[name='optionIndexName']").text().trim();
-        return removeHtml(z(t).html()).replace(n, "").trim();
+      const t = j(e.html).find(".exam.icon_examright").length, n = j(e.html).find("input[name='quesId']:not([id='']").attr("id"), a = j(`input#qId${n}`).attr("qtype"), r = j(e.html).find("span[name^='questionIndex']").text().trim() + "、", i = j(e.html).find(".q_score").text().trim();
+      switch (e.question = e.question.replace(r, "").replace(i, "").trim(), e.options = j(e.html).find(".questionOptions>div.q_option_readonly").map(((e, t) => {
+        let n = j(t).find("span[name='optionIndexName']").text().trim();
+        return removeHtml(j(t).html()).replace(n, "").trim();
       })).get(), a) {
        case "单项选择题":
        case "单选题":
@@ -8397,40 +8321,40 @@
        case "fillblank":
        case "填空题":
         e.type = "2";
-        const t = z(e.html).find(".answerOption>span:eq(0)").clone();
+        const t = j(e.html).find(".answerOption>span:eq(0)").clone();
         t.find(".exam_answers").remove(), e.question = titleClean(removeHtml(t.html())).replace(/（.*?分）/g, "").trim();
         break;
 
        case "cloze":
        case "完形填空":
-        e.type = "14", e.options = z(e.html).find(".questionOptions>.exam_cloze_choice").map(((e, t) => [ z(t).find(".optionContent").map(((e, t) => removeHtml(z(t).html()))).get() ])).get(), 
-        e.answer = z(e.html).find(".exam_rightAnswer .answer_table .one_answer>span").map(((t, n) => {
-          const a = z(n).text().trim();
+        e.type = "14", e.options = j(e.html).find(".questionOptions>.exam_cloze_choice").map(((e, t) => [ j(t).find(".optionContent").map(((e, t) => removeHtml(j(t).html()))).get() ])).get(), 
+        e.answer = j(e.html).find(".exam_rightAnswer .answer_table .one_answer>span").map(((t, n) => {
+          const a = j(n).text().trim();
           return e.options[t][a.charCodeAt(0) - 65];
         })).get();
         break;
 
        case "textarea":
-        e.type = "4", e.options = [], e.answer = removeHtml(z(e.html).find(".exam_rightAnswer .has_standard_answer").html());
+        e.type = "4", e.options = [], e.answer = removeHtml(j(e.html).find(".exam_rightAnswer .has_standard_answer").html());
       }
       switch (e.type) {
        case "0":
        case "1":
-        if (e.answer = z(e.html).find('.exam_rightAnswer .exam_answers_tit>span[name="rightAnswer"]').text().trim().split("").map((t => e.options[t.charCodeAt(0) - 65])), 
+        if (e.answer = j(e.html).find('.exam_rightAnswer .exam_answers_tit>span[name="rightAnswer"]').text().trim().split("").map((t => e.options[t.charCodeAt(0) - 65])), 
         e.answer, 0 == e.answer.length) {
           if (0 == t) return;
-          e.answer = z(e.html).find('.exam_stu_answer span[name="stuAnswer"]').text().trim().split("").map((t => e.options[t.charCodeAt(0) - 65]));
+          e.answer = j(e.html).find('.exam_stu_answer span[name="stuAnswer"]').text().trim().split("").map((t => e.options[t.charCodeAt(0) - 65]));
         }
         break;
 
        case "2":
-        e.answer = 0 == t ? z(e.html).find(".exam_rightAnswer span.fillblank_answer").map(((e, t) => removeHtml(z(t).html()))).get() : z(e.html).find(".exam_stu_answer span.fillblank_answer").map(((e, t) => removeHtml(z(t).html()))).get(), 
+        e.answer = 0 == t ? j(e.html).find(".exam_rightAnswer span.fillblank_answer").map(((e, t) => removeHtml(j(t).html()))).get() : j(e.html).find(".exam_stu_answer span.fillblank_answer").map(((e, t) => removeHtml(j(t).html()))).get(), 
         e.answer;
         break;
 
        case "3":
         e.options = [];
-        let n = z(e.html).find('.exam_stu_answer span[name="stuAnswer"]').text().trim();
+        let n = j(e.html).find('.exam_stu_answer span[name="stuAnswer"]').text().trim();
         [ "正确", "错误" ].includes(n) && t && (e.answer = [ n ]);
       }
       return e;
@@ -8449,30 +8373,30 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".subjectDet").length;
+        return 0 !== j(".subjectDet").length;
       }));
     },
     answerHook: e => {
-      const t = z(e.html).find(".xvhao").text().trim();
+      const t = j(e.html).find(".xvhao").text().trim();
       e.type = typeConvert(parseZhijiaoyunTypeText(t));
-      let n = z(e.html).find(".answer").text().trim();
+      let n = j(e.html).find(".answer").text().trim();
       switch (e.answer = n.split(",").map((t => e.options[t.charCodeAt(0) - 65])), e.type) {
        case "2":
-        e.options = [], e.answer = z(e.html).find(".answer>span").map(((e, t) => removeHtml(z(t).html()))).get();
+        e.options = [], e.answer = j(e.html).find(".answer>span").map(((e, t) => removeHtml(j(t).html()))).get();
         break;
 
        case "3":
-        e.options = z(e.html).find(".optionList>div").map(((e, t) => removeHtml(z(t).html()))).get(), 
+        e.options = j(e.html).find(".optionList>div").map(((e, t) => removeHtml(j(t).html()))).get(), 
         e.answer = n.split(",").map((t => e.options[t.charCodeAt(0) - 65])), e.answer = judgeAnswer(e.answer[0]), 
         e.options = [];
         break;
 
        case "11":
-        const t = z(e.html).find(".optionList .matching>.htmlP.ql-editor").map(((e, t) => removeHtml(z(t).html()))).get(), a = z(e.html).find(".optionList>.text .htmlP.ql-editor").map(((e, t) => removeHtml(z(t).html()))).get();
+        const t = j(e.html).find(".optionList .matching>.htmlP.ql-editor").map(((e, t) => removeHtml(j(t).html()))).get(), a = j(e.html).find(".optionList>.text .htmlP.ql-editor").map(((e, t) => removeHtml(j(t).html()))).get();
         e.options = [ t, a ];
         let r = {};
-        n = z(e.html).find(".answer>span").map(((e, n) => {
-          let [i, s] = z(n).text().trim().split(".");
+        n = j(e.html).find(".answer>span").map(((e, n) => {
+          let [i, s] = j(n).text().trim().split(".");
           i.charCodeAt(0) >= 65 ? i = (i.charCodeAt(0) - 65).toString() : /^\d+$/.test(i) && (i = (parseInt(i) - 1).toString()), 
           s.charCodeAt(0) >= 65 ? s = (s.charCodeAt(0) - 65).toString() : /^\d+$/.test(s) && (s = (parseInt(s) - 1).toString()), 
           r[t[i]] = a[s];
@@ -8499,19 +8423,19 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".subjectDet").length;
+        return 0 !== j(".subjectDet").length;
       }));
     },
     ischecked: e => e.parent().parent().parent().hasClass("is-checked"),
     questionHook: e => {
-      const t = z(e.html).find(".title.titleTwo").text().trim();
+      const t = j(e.html).find(".title.titleTwo").text().trim();
       switch (e.type = typeConvert(parseZhijiaoyunTypeText(t)), e.type) {
        case "2":
-        e.options = [], e.$options = z(e.html).find(".tkInput input");
+        e.options = [], e.$options = j(e.html).find(".tkInput input");
         break;
 
        case "3":
-        e.options = [], e.$options = z(e.html).find(".optionList>div label");
+        e.options = [], e.$options = j(e.html).find(".optionList>div label");
       }
       return e;
     },
@@ -8524,7 +8448,7 @@
           bubbles: true
         })), a++);
       }));
-    })(z(e.html).find(".tkInput input").get(), e.answer), false)
+    })(j(e.html).find(".tkInput input").get(), e.answer), false)
   }, {
     type: "save",
     name: "智慧职教+收录",
@@ -8539,21 +8463,21 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".subjectDet").length;
+        return 0 !== j(".subjectDet").length;
       }));
     },
     answerHook: e => {
       e.options = removeStartChar(e.options);
-      const t = z(e.html).find(".xvhao").text().trim();
+      const t = j(e.html).find(".xvhao").text().trim();
       e.type = typeConvert(parseZhijiaoyunTypeText(t));
-      let n = z(e.html).find(".answer").text().trim();
+      let n = j(e.html).find(".answer").text().trim();
       switch (e.answer = n.split(",").map((t => e.options[t.charCodeAt(0) - 65])), e.type) {
        case "2":
-        e.options = [], e.answer = z(e.html).find(".answer>span").map(((e, t) => removeHtml(z(t).html()))).get();
+        e.options = [], e.answer = j(e.html).find(".answer>span").map(((e, t) => removeHtml(j(t).html()))).get();
         break;
 
        case "3":
-        e.options = z(e.html).find(".optionList>div").map(((e, t) => removeHtml(z(t).html()))).get(), 
+        e.options = j(e.html).find(".optionList>div").map(((e, t) => removeHtml(j(t).html()))).get(), 
         e.answer = n.split(",").map((t => e.options[t.charCodeAt(0) - 65])), e.answer = judgeAnswer(e.answer[0]), 
         e.options = [];
       }
@@ -8565,7 +8489,7 @@
     match: () => "ai.icve.com.cn" === location.host && location.href.includes("/review-exam/"),
     question: {
       html: () => {
-        let e = z(".examination-paper")[0].__vue__.sjAllInfo.questions, t = [];
+        let e = j(".examination-paper")[0].__vue__.sjAllInfo.questions, t = [];
         return e.sort(((e, t) => e.txdm - t.txdm)), e.forEach((e => {
           t.push(e);
         })), t;
@@ -8578,12 +8502,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".examination-paper")[0].__vue__.sjAllInfo.questions.length;
+        return 0 !== j(".examination-paper")[0].__vue__.sjAllInfo.questions.length;
       }));
-      let e = z(".examination-paper")[0].__vue__.sjAllInfo.questions, t = [];
+      let e = j(".examination-paper")[0].__vue__.sjAllInfo.questions, t = [];
       e.sort(((e, t) => e.txdm - t.txdm)), e.forEach((e => {
         t.push(e);
-      })), G.quesList = t;
+      })), K.quesList = t;
     },
     answerHook: (e, t) => {
       const n = e.html;
@@ -8646,7 +8570,7 @@
       if (!n || !t || "string" != typeof t.id && "number" != typeof t.id || !String(t.id).trim() || !Number.isInteger(t.px) || "string" != typeof t.title || !Array.isArray(t.dataArr) || t.dataArr.some((e => "string" != typeof (null == e ? void 0 : e.Content)))) return null;
       const a = String(t.typeId);
       if (e.type = "1" === a ? "0" : "2" === a ? "1" : "3" === a ? "3" : "8", e.question = titleClean(t.title), 
-      e.options = "3" === a ? Ct.map((e => e.Content)) : t.dataArr.map((e => removeHtml(e.Content))), 
+      e.options = "3" === a ? It.map((e => e.Content)) : t.dataArr.map((e => removeHtml(e.Content))), 
       e.html = n.root, "8" !== e.type) {
         const {options: a} = normalizeQuestionForAsk({
           type: e.type,
@@ -8657,7 +8581,7 @@
           const {root: a, view: r} = e, {id: i, px: s, title: o, typeId: l} = t, c = "2" === String(l), u = "3" === String(l), p = c ? "multiple" : u ? "judge" : "single", d = c ? ".multiple-item" : ".sinle-item", h = c ? "checkbox" : "radio", m = t.dataArr.map((({Content: e, SortOrder: t}) => ({
             Content: e,
             order: String(t)
-          }))), f = u ? Ct : m, failure = () => new Error("智慧职教当前题目或选项未确认，已停止回填"), indexOf = () => {
+          }))), f = u ? It : m, failure = () => new Error("智慧职教当前题目或选项未确认，已停止回填"), indexOf = () => {
             var e;
             if (!a.isConnected || (null == (e = readAiExam(a.ownerDocument)) ? void 0 : e.view) !== r) return -1;
             const t = r.tmActivelist.flatMap(((e, t) => e.id === i ? [ t ] : []));
@@ -8681,12 +8605,12 @@
             if (!(null == v ? void 0 : v.startsWith(`${s}、[`))) return null;
             const y = Array.from(c.querySelectorAll(`.${p} ${d} label`));
             if (y.length !== f.length) return null;
-            const b = y.map(((e, t) => {
+            const w = y.map(((e, t) => {
               var n, a;
               const r = g[t], i = e.querySelectorAll(`.${p}-item-xxnr > span`), s = e.querySelectorAll("input"), o = u ? r.xx : r.xxnr, l = u ? r.xx === f[t].Content : (null == (a = null == (n = i[0]) ? void 0 : n.textContent) ? void 0 : a.trim()) === r.xx;
               return r.tmxxid === f[t].order && 2 === i.length && l && "string" == typeof o && removeHtml(i[1].innerHTML) === removeHtml(o) && 1 === s.length && s[0].type === h && !s[0].matches(":disabled") ? s[0] : null;
             }));
-            return b.every((e => null !== e)) ? b : null;
+            return w.every((e => null !== e)) ? w : null;
           };
           return {
             select: select,
@@ -8752,12 +8676,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".test_item").length;
+        return 0 !== j(".test_item").length;
       }));
     },
     ischecked: e => e.is(":checked"),
     questionHook: e => {
-      const t = z(e.html), n = t.find(".test_item_tit").clone();
+      const t = j(e.html), n = t.find(".test_item_tit").clone();
       n.find(".tipNodo").remove();
       let a = removeHtml(n.html() || "").replace(/^\s*\d+\s*[\.、．]\s*/, "").replace(/（\s*[\d.]+\s*分\s*）\s*$/, "").trim();
       e.question = titleClean(a);
@@ -8779,7 +8703,7 @@
 
        default:
         e.options = t.find(".test_item_theme li").map(((e, t) => {
-          const n = z(t), a = n.find(".zdh_op_con");
+          const n = j(t), a = n.find(".zdh_op_con");
           return (a.length ? removeHtml(a.html() || "") : removeHtml(n.html() || "").replace(/^[A-Z][．\.、]?\s*/, "")).trim();
         })).get(), e.$options = t.find(".test_item_theme li input");
       }
@@ -8791,14 +8715,14 @@
         {
           const t = e.answer;
           return e.ques.$options.each(((e, n) => {
-            const a = (z(n).attr("value") || "").toUpperCase(), r = z(n).parent().text();
-            (isTrue(t) && ("T" === a || /对|正确/.test(r)) || isFalse(t) && ("F" === a || /错|错误/.test(r))) && !n.checked && z(n).click();
+            const a = (j(n).attr("value") || "").toUpperCase(), r = j(n).parent().text();
+            (isTrue(t) && ("T" === a || /对|正确/.test(r)) || isFalse(t) && ("F" === a || /错|错误/.test(r))) && !n.checked && j(n).click();
           })), false;
         }
 
        case "2":
         return e.ques.$options.each(((t, n) => {
-          z(n).val(e.answer[t]).trigger("change");
+          j(n).val(e.answer[t]).trigger("change");
         })), false;
 
        case "4":
@@ -8820,11 +8744,11 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".test_item").length;
+        return 0 !== j(".test_item").length;
       }));
     },
     answerHook: e => {
-      const t = z(e.html), n = t.find(".test_item_tit").clone();
+      const t = j(e.html), n = t.find(".test_item_tit").clone();
       n.find(".zdh_t_f, .test_item_key").remove();
       let a = removeHtml(n.html() || "").replace(/^\s*\d+\s*[\.、．]\s*/, "").replace(/（\s*[\d.]+\s*分\s*）\s*$/, "").trim();
       e.question = titleClean(a);
@@ -8835,8 +8759,8 @@
        case "0":
        case "1":
         e.options = t.find(".test_item_theme ul li").map(((e, t) => {
-          const n = z(t).find(".zdh_op_con");
-          return (n.length ? removeHtml(n.html() || "") : removeHtml(z(t).html() || "").replace(/^[A-Z][．\.、]?\s*/, "")).trim();
+          const n = j(t).find(".zdh_op_con");
+          return (n.length ? removeHtml(n.html() || "") : removeHtml(j(t).html() || "").replace(/^[A-Z][．\.、]?\s*/, "")).trim();
         })).get(), e.answer = i.split("").filter((e => /[A-Z]/.test(e))).map((t => e.options[t.charCodeAt(0) - 65])).filter((e => void 0 !== e));
         break;
 
@@ -8853,7 +8777,7 @@
       }
       return e;
     }
-  } ], Tt = [ {
+  } ], Ut = [ {
     type: "ask",
     name: "川农在线答题",
     tips: "",
@@ -8873,20 +8797,20 @@
       return 1 === t.length ? true === t.prop("checked") : null;
     },
     questionHook: e => {
-      const t = z(e.html).find(".wenti > ol > li");
+      const t = j(e.html).find(".wenti > ol > li");
       return e.$options = t.map(((e, t) => {
-        const n = z(t).find("input");
+        const n = j(t).find("input");
         return 1 === n.length ? n[0] : t;
       })), 0 !== e.options.length && (e.type = "radio" === t.find("input").eq(0).attr("type") ? "0" : "1", 
       2 === e.options.length && e.options.includes("正确") && e.options.includes("错误") && (e.type = "3", 
       e.options = [])), e;
     },
-    setAnswer: e => "3" !== e.type || (z(e.html).find(".wenti > ol > li").each(((t, n) => {
-      isTrue(e.answer) && isTrue(removeHtml(z(n).html())) && e.ques.$options.eq(t).click(), 
-      isFalse(e.answer) && isFalse(removeHtml(z(n).html())) && e.ques.$options.eq(t).click();
+    setAnswer: e => "3" !== e.type || (j(e.html).find(".wenti > ol > li").each(((t, n) => {
+      isTrue(e.answer) && isTrue(removeHtml(j(n).html())) && e.ques.$options.eq(t).click(), 
+      isFalse(e.answer) && isFalse(removeHtml(j(n).html())) && e.ques.$options.eq(t).click();
     })), false),
     finish: e => {
-      z("li.paginationjs-next.J-paginationjs-next").click();
+      j("li.paginationjs-next.J-paginationjs-next").click();
     }
   }, {
     type: "save",
@@ -8902,10 +8826,10 @@
     },
     init: async () => {},
     answerHook: e => {
-      z(e.html).text(), e.question = removeHtml(titleClean(removeHtml(z(e.html).html())));
-      let t = z("ul.TiXing>li.DangQianTiXing:eq(0)>a").text(), n = [], a = z(e.html).next();
-      switch (e.options = removeStartChar(a.find("ul li").map(((e, t) => (z(t).hasClass("DaAn1") && n.push(e), 
-      titleClean(removeHtml(z(t).html()))))).get()), e.answer = n.map((t => e.options[t])), 
+      j(e.html).text(), e.question = removeHtml(titleClean(removeHtml(j(e.html).html())));
+      let t = j("ul.TiXing>li.DangQianTiXing:eq(0)>a").text(), n = [], a = j(e.html).next();
+      switch (e.options = removeStartChar(a.find("ul li").map(((e, t) => (j(t).hasClass("DaAn1") && n.push(e), 
+      titleClean(removeHtml(j(t).html()))))).get()), e.answer = n.map((t => e.options[t])), 
       t) {
        case "单选题":
        case "词汇与结构":
@@ -8922,13 +8846,13 @@
       }
       return e;
     }
-  } ], It = new WeakMap;
+  } ], Pt = new WeakMap;
 
   function currentAnhuiMultiple(e) {
     var t;
     const n = e.ownerDocument, a = n.querySelector("micro-app-body>#app>div"), r = null == a ? void 0 : a.__vue__, i = e.parentElement, s = null == (t = null == r ? void 0 : r.topicObjCc) ? void 0 : t.Id;
-    if (!s || true !== (null == r ? void 0 : r.isAlreadyPaper) || !e.isConnected || "LI" !== e.tagName || !(null == i ? void 0 : i.matches('ul.answer-list[data-question-type="2"]')) || i.getAttribute("data-question-id") !== s || 1 !== n.querySelectorAll("ul.answer-list").length) throw new Error("安徽继续教育当前题已变化，请重新识别后重答");
-    const o = It.get(r) ?? {
+    if (!s || true !== (null == r ? void 0 : r.isAlreadyPaper) || !e.isConnected || "LI" !== e.tagName || !(null == i ? void 0 : i.matches('ul.answer-list[data-question-type="2"]')) || String(i.getAttribute("data-question-id") ?? "") !== String(s ?? "") || 1 !== n.querySelectorAll("ul.answer-list").length) throw new Error("安徽继续教育当前题已变化，请重新识别后重答");
+    const o = Pt.get(r) ?? {
       at: 0,
       uncertain: new Set
     };
@@ -8940,7 +8864,7 @@
     };
   }
 
-  const Et = [ {
+  const $t = [ {
     type: "ask",
     name: "安徽继续教育答题(旧版)",
     tips: "",
@@ -8962,7 +8886,7 @@
     ischecked: e => e.parent().hasClass("checked"),
     questionHook: e => {
       var t;
-      const n = z(e.html).parent().parent();
+      const n = j(e.html).parent().parent();
       switch (e.type = n ? null == (t = n.attr("id")) ? void 0 : t.trim() : "", e.type) {
        case "2":
         e.type = "1";
@@ -8973,7 +8897,7 @@
         break;
 
        case "3":
-        e.type = "3", e.$options = z(e.html).find("ul>li");
+        e.type = "3", e.$options = j(e.html).find("ul>li");
         break;
 
        case "4":
@@ -8993,13 +8917,13 @@
       switch (e.type) {
        case "4":
        case "2":
-        return z(e.html).find("textarea.answer-input").focus(), z(e.html).find(" textarea.answer-input"), 
-        z(e.html).find(".answer-input.edui-default").each(((t, n) => {
-          let a = z(n).attr("id"), r = G.UE.getEditor(a);
+        return j(e.html).find("textarea.answer-input").focus(), j(e.html).find(" textarea.answer-input"), 
+        j(e.html).find(".answer-input.edui-default").each(((t, n) => {
+          let a = j(n).attr("id"), r = K.UE.getEditor(a);
           r.ready((function() {
             r.setContent(`<p>${e.answer[t]}</p>`);
           }));
-        })), z(e.html).find(".answer-input").blur(), false;
+        })), j(e.html).find(".answer-input").blur(), false;
       }
       return true;
     }
@@ -9023,12 +8947,12 @@
     },
     answerHook: e => {
       var t;
-      const n = z(e.html).parent().parent();
-      e.type = n ? null == (t = n.attr("id")) ? void 0 : t.trim() : "", e.$options = z(e.html).find("ul>li");
-      let a = z(e.html).find("ul>li.checked").map(((e, t) => removeHtml(z(t).find(".ErichText").html()))).get();
-      const r = z(e.html).find(".e-q-right").length > 0;
+      const n = j(e.html).parent().parent();
+      e.type = n ? null == (t = n.attr("id")) ? void 0 : t.trim() : "", e.$options = j(e.html).find("ul>li");
+      let a = j(e.html).find("ul>li.checked").map(((e, t) => removeHtml(j(t).find(".ErichText").html()))).get();
+      const r = j(e.html).find(".e-q-right").length > 0;
       e.answer = a.filter((e => "" !== e));
-      let i = z(e.html).find(".e-ans-ref .e-ans-r").map(((e, t) => removeHtml(z(t).html()))).get();
+      let i = j(e.html).find(".e-ans-ref .e-ans-r").map(((e, t) => removeHtml(j(t).html()))).get();
       1 === i.length && i[0].length > 1 && (i = i[0].split("、"));
       let s = i.map((t => {
         let n = t.charCodeAt() - 65;
@@ -9044,7 +8968,7 @@
         break;
 
        case "3":
-        e.type = "3", e.answer = z(e.html).find("ul>li.checked").map(((e, t) => removeHtml(z(t).html()))).get(), 
+        e.type = "3", e.answer = j(e.html).find("ul>li.checked").map(((e, t) => removeHtml(j(t).html()))).get(), 
         e.options = [], isTrue(e.answer[0]) ? e.answer = [ "正确" ] : isFalse(e.answer[0]) ? e.answer = [ "错误" ] : e.answer = [];
         break;
 
@@ -9053,16 +8977,16 @@
         break;
 
        case "5":
-        e.type = "4", s = [ removeHtml(z(e.html).find(".e-ans-ref>.e-ans-r").html()) ], 
+        e.type = "4", s = [ removeHtml(j(e.html).find(".e-ans-ref>.e-ans-r").html()) ], 
         e.options = [];
         break;
 
        case "11":
         e.type = "19";
-        const t = z(e.html).find("form").map(((e, t) => ({
+        const t = j(e.html).find("form").map(((e, t) => ({
           type: "0",
-          question: removeHtml(z(t).find(".e-q-q .ErichText").html()),
-          options: z(t).find("ul li .ErichText").map(((e, t) => removeHtml(z(t).html()))).get()
+          question: removeHtml(j(t).find(".e-q-q .ErichText").html()),
+          options: j(t).find("ul li .ErichText").map(((e, t) => removeHtml(j(t).html()))).get()
         }))).get();
         s = s.length > 0 ? judgeAnswer(s[0]) : [], e.options = t;
         break;
@@ -9079,14 +9003,14 @@
       return e;
     },
     paper: e => {
-      const t = G.online, n = {
+      const t = K.online, n = {
         platform: "ahjxjy"
       };
-      n.hash = t.courseOpenId, n.name = G.localStorage.courseNmae, n.info = {}, n.chapter = [ {
+      n.hash = t.courseOpenId, n.name = K.localStorage.courseNmae, n.info = {}, n.chapter = [ {
         hash: `${t.cell.id}`,
         name: t.cell.title,
         question: e
-      } ], ct.setPaper(n.hash, n);
+      } ], dt.setPaper(n.hash, n);
     }
   }, {
     type: "save",
@@ -9106,11 +9030,11 @@
       await waitUntil((function() {
         return isExist(".option>div[id='answer-card-area']");
       }));
-      const t = null == (e = z("micro-app-body>#app>div")[0]) ? void 0 : e.__vue__;
+      const t = null == (e = j("micro-app-body>#app>div")[0]) ? void 0 : e.__vue__;
       if (!(t && t.hierarchyList || []).some((e => (e.CourseQuestionOptionList || []).some((e => e.IsAnswer))))) return false;
     },
     answerHook: (e, t) => {
-      const n = z("micro-app-body>#app>div")[0].__vue__.hierarchyList[t];
+      const n = j("micro-app-body>#app>div")[0].__vue__.hierarchyList[t];
       e.type = typeMatch(n.name), e.question = titleClean(removeHtml(n.Content));
       const {options: a, answer: r} = n.CourseQuestionOptionList.reduce(((e, t) => {
         const n = removeHtml(t.Content);
@@ -9140,7 +9064,7 @@
       n.answerQuestion = function(...e) {
         const t = l.apply(this, e);
         return e[1] === a && (c = t.then((() => true), (() => false))), t;
-      }, r.at = Date.now(), It.set(n, r);
+      }, r.at = Date.now(), Pt.set(n, r);
       try {
         e.click();
       } finally {
@@ -9176,23 +9100,25 @@
     init: async () => {
       if (await waitUntil((function() {
         return isExist(".option>div[id='answer-card-area']");
-      })), !z(".submit-area").text().includes("提交")) return false;
-      const e = z("micro-app-body>#app>div")[0].__vue__, t = e.hierarchyList[0];
+      })), !j(".submit-area").text().includes("提交")) return false;
+      const e = j("micro-app-body>#app>div")[0].__vue__, t = e.hierarchyList[0];
       e.goAnchor(t.Id);
     },
     toquestion: e => {
-      const t = z("micro-app-body>#app>div")[0].__vue__, n = t.hierarchyList[e];
+      const t = j("micro-app-body>#app>div")[0].__vue__, n = t.hierarchyList[e];
       (null == n ? void 0 : n.Id) && t.goAnchor(n.Id);
     },
     ischecked: e => e.hasClass("on"),
     questionHook: (e, t) => {
-      const n = z("micro-app-body>#app>div")[0].__vue__.hierarchyList[t];
+      const n = j("micro-app-body>#app>div")[0].__vue__.hierarchyList[t];
       e.type = typeMatch(n.name), e.question = titleClean(removeHtml(n.Content));
       let a = [];
-      return n.CourseQuestionOptionList.forEach((e => {
+      n.CourseQuestionOptionList.forEach((e => {
         const t = removeHtml(e.Content);
         e.IsAnswer, a.push(t);
-      })), e.options = a, e.html = "body", e.$options = () => z("ul.answer-list").filter(((e, t) => t.getAttribute("data-question-id") === n.Id)).children("li"), 
+      })), e.options = a, e.html = "body";
+      const r = null == n.Id ? null : String(n.Id);
+      return e.$options = () => j("ul.answer-list").filter(((e, t) => null !== r && t.getAttribute("data-question-id") === r)).children("li"), 
       e;
     }
   }, {
@@ -9213,7 +9139,7 @@
       if (await waitUntil((function() {
         return isExist(".exam-paper-wrap");
       })), isExist(".exam-process-area")) return false;
-      const e = z(".exam-paper-wrap")[0].__vue__.topicList.map((e => e.getPaperList)).flat();
+      const e = j(".exam-paper-wrap")[0].__vue__.topicList.map((e => e.getPaperList)).flat();
       window.Zques = e;
     },
     ischecked: readOptionChecked,
@@ -9236,13 +9162,13 @@
       switch (e.type) {
        case "4":
        case "2":
-        return z(e.html).find("textarea.answer-input").focus(), z(e.html).find(" textarea.answer-input"), 
-        z(e.html).find(".answer-input.edui-default").each(((t, n) => {
-          let a = z(n).attr("id"), r = G.UE.getEditor(a);
+        return j(e.html).find("textarea.answer-input").focus(), j(e.html).find(" textarea.answer-input"), 
+        j(e.html).find(".answer-input.edui-default").each(((t, n) => {
+          let a = j(n).attr("id"), r = K.UE.getEditor(a);
           r.ready((function() {
             r.setContent(`<p>${e.answer[t]}</p>`);
           }));
-        })), z(e.html).find(".answer-input").blur(), false;
+        })), j(e.html).find(".answer-input").blur(), false;
       }
       return true;
     }
@@ -9263,7 +9189,7 @@
       if (await waitUntil((function() {
         return isExist(".exam-paper-wrap");
       })), !isExist(".score-describe")) return false;
-      const e = z(".exam-paper-wrap")[0].__vue__.topicList.map((e => e.getPaperList)).flat();
+      const e = j(".exam-paper-wrap")[0].__vue__.topicList.map((e => e.getPaperList)).flat();
       window.Zques = e;
     },
     answerHook: (e, t) => {
@@ -9322,7 +9248,7 @@
     } catch {
       return false;
     }
-  }, Ut = {
+  }, Lt = {
     "单项选择题": "0",
     "多项选择题": "1",
     "是非题": "3"
@@ -9340,7 +9266,7 @@
       const t = e.trim();
       if (!t) return "8";
       const n = typeConvert(t);
-      return "8" !== n ? n : Ut[t] ?? "8";
+      return "8" !== n ? n : Lt[t] ?? "8";
     })(e.typeDesc);
     if ([ "0", "1", "3" ].includes(i) && (a.length < 2 || a.some((e => !e)))) return null;
     const s = buildQingshuAnswer(i, e, r);
@@ -9374,7 +9300,7 @@
     }));
     return s.every((e => !!e)) && new Set(s).size === s.length ? s : null;
   }, getQuestions$2 = () => {
-    const e = G.qsques;
+    const e = K.qsques;
     return Array.isArray(e) && e.length <= 500 ? e : [];
   }, waitForQuestions = async () => {
     try {
@@ -9385,7 +9311,7 @@
     } catch (e) {
       return false;
     }
-  }, Pt = [ {
+  }, Mt = [ {
     type: "save",
     name: "青书作业答案收录",
     match: () => isQingshuPage(location.href),
@@ -9450,15 +9376,15 @@
         ...e,
         ...t,
         qingshu: t,
-        $options: z(n)
+        $options: j(n)
       } : null;
     },
     setAnswerHook: ({ques: e}) => {
       const t = e.qingshu, n = t && findQingshuQuestion(getQuestions$2(), t.id), a = t && n && JSON.stringify([ n.question, n.options, n.labels, n.type ]) === JSON.stringify([ t.question, t.options, t.labels, t.type ]) ? resolveQingshuTargets(document, t) : null;
       if (!a) throw new Error("青书题目或选项已变化，请刷新后重试");
-      e.$options = z(a);
+      e.$options = j(a);
     }
-  } ], $t = [ {
+  } ], Ot = [ {
     type: "save",
     name: "优课在线收录",
     match: () => "cce.org.uooconline.com" === location.host && (location.href.includes("/exam/paper") || location.href.includes("/exam/")),
@@ -9472,16 +9398,16 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".queContainer").length;
+        return 0 !== j(".queContainer").length;
       }));
     },
     answerHook: e => {
-      const t = G.angular.element(e.html).scope().question;
+      const t = K.angular.element(e.html).scope().question;
       if (e.type = typeConvert(t.type_text), e.question = t.question, e.options = t.options_app.map((e => e.value)), 
       e.answer = t.answer.map((e => t.options[e])), "3" === e.type) e.options = [], e.answer = judgeAnswer(e.answer[0]);
       return e;
     }
-  } ], Lt = [ {
+  } ], Ht = [ {
     type: "ask",
     name: "京人平台答题",
     tips: "",
@@ -9497,12 +9423,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".el-main>.all_subject>div.el-row").length;
+        return 0 !== j(".el-main>.all_subject>div.el-row").length;
       }));
     },
     ischecked: readOptionChecked,
     questionHook: e => {
-      switch (z(e.html).prevAll("h1").first().text().trim()) {
+      switch (j(e.html).prevAll("h1").first().text().trim()) {
        case "单选题":
         e.type = "0";
         break;
@@ -9512,7 +9438,7 @@
         break;
 
        case "判断题":
-        e.$options = z(e.html).find("ul li>label"), e.options = [], e.type = "3";
+        e.$options = j(e.html).find("ul li>label"), e.options = [], e.type = "3";
       }
       return e;
     }
@@ -9530,11 +9456,11 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".el-main>.all_subject>div.el-row").length;
+        return 0 !== j(".el-main>.all_subject>div.el-row").length;
       }));
     },
     answerHook: e => {
-      let t = z(e.html).find(".seeStudentAnswer>p.answer").text().replace("参考答案：", "").trim(), n = z(e.html).prevAll("h1").first().text().trim();
+      let t = j(e.html).find(".seeStudentAnswer>p.answer").text().replace("参考答案：", "").trim(), n = j(e.html).prevAll("h1").first().text().trim();
       switch (e.options.length > 0 && (e.answer = t.split(",").map((t => e.options[t.charCodeAt(0) - 65]))), 
       n) {
        case "单选题":
@@ -9550,12 +9476,12 @@
       }
       return e;
     }
-  } ], Mt = [ {
+  } ], zt = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("ytccr.com"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => getUrl()));
+      observeVuePageChange(j("#app")[0], (() => getUrl()));
     }
   }, {
     type: "ask",
@@ -9573,12 +9499,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".border-item").length;
+        return 0 !== j(".border-item").length;
       }));
     },
     ischecked: readOptionChecked,
     questionHook: e => {
-      if (e.type = typeConvert(z(e.html).find(".qtype").text().trim()), "3" === e.type) e.options = [];
+      if (e.type = typeConvert(j(e.html).find(".qtype").text().trim()), "3" === e.type) e.options = [];
       return e;
     }
   }, {
@@ -9595,18 +9521,18 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".border-item").length;
+        return 0 !== j(".border-item").length;
       }));
     },
     answerHook: e => {
-      e.type = typeConvert(z(e.html).find(".qtype").text().trim());
-      let t = z(e.html).find(".u-text-success,.u-text-danger").text().split("，")[0].trim();
+      e.type = typeConvert(j(e.html).find(".qtype").text().trim());
+      let t = j(e.html).find(".u-text-success,.u-text-danger").text().split("，")[0].trim();
       if (t = t.match(/[A-Z]+$/)[0].trim(), e.answer = t.split("").map((t => e.options[t.charCodeAt(0) - 65])), 
       0 === e.answer.length) return e;
       if ("3" === e.type) e.options = [], e.answer = judgeAnswer(e.answer[0]);
       return e;
     }
-  } ], Ot = new Set([ "2", "4", "5", "6", "7", "9" ]), Ht = /[_＿]{2,}|（[^\S\r\n]*）|\([^\S\r\n]*\)/g, resolveXueqiQuestionType = e => "string" == typeof e && e.trim() ? e.includes("阅读理解") ? "15" : e.includes("完形填空") || e.includes("完型填空") ? "14" : e.includes("选词填空") ? "24" : typeMatch(e) : "8", toScalarText = e => "string" == typeof e ? removeHtml(e).trim() : "number" == typeof e && Number.isFinite(e) ? String(e) : null, extractChoiceJoined = e => {
+  } ], jt = new Set([ "2", "4", "5", "6", "7", "9" ]), Nt = /[_＿]{2,}|（[^\S\r\n]*）|\([^\S\r\n]*\)/g, resolveXueqiQuestionType = e => "string" == typeof e && e.trim() ? e.includes("阅读理解") ? "15" : e.includes("完形填空") || e.includes("完型填空") ? "14" : e.includes("选词填空") ? "24" : typeMatch(e) : "8", toScalarText = e => "string" == typeof e ? removeHtml(e).trim() : "number" == typeof e && Number.isFinite(e) ? String(e) : null, extractChoiceJoined = e => {
     const t = toScalarText(e.ans);
     if (t) return t;
     if (!Array.isArray(e.ansL) || 0 === e.ansL.length) return "";
@@ -9635,7 +9561,7 @@
         options: n
       };
     }
-    if (!Ot.has(e)) return {
+    if (!jt.has(e)) return {
       answer: [],
       options: []
     };
@@ -9652,7 +9578,7 @@
       return t ? [ t ] : [];
     })(r);
     if ("2" === e && "string" == typeof a) {
-      const e = a.replace(/<[^>]*>/g, " "), t = Array.from(e.matchAll(Ht)).length;
+      const e = a.replace(/<[^>]*>/g, " "), t = Array.from(e.matchAll(Nt)).length;
       if (t >= 2 && i.length !== t) return {
         answer: [],
         options: []
@@ -9662,7 +9588,7 @@
       answer: i,
       options: []
     };
-  }, jt = [ {
+  }, Dt = [ {
     type: "ask",
     name: "学起考试",
     tips: "",
@@ -9679,19 +9605,19 @@
     init: async () => {
       await waitUntil((function() {
         return isExist(".queItemClass");
-      })), G.document.onkeydown = null, G.oncontextmenu = null;
+      })), K.document.onkeydown = null, K.oncontextmenu = null;
     },
     ischecked: e => e.parent().hasClass("cur"),
     questionHook: e => {
-      const t = z(e.html).parent().find("div .fb:eq(0)").text().split("、")[1] || "";
-      if (e.type = resolveXueqiQuestionType(t), "3" === e.type) e.options = [], e.$options = z(e.html).find("input");
+      const t = j(e.html).parent().find("div .fb:eq(0)").text().split("、")[1] || "";
+      if (e.type = resolveXueqiQuestionType(t), "3" === e.type) e.options = [], e.$options = j(e.html).find("input");
       return e;
     },
     setAnswer: e => {
       if ("3" === e.type) {
         let t = e.answer;
         return e.ques.$options.each(((e, n) => {
-          isTrue(t) && isTrue(removeHtml(z(n).val())) && z(n).click(), isFalse(t) && isFalse(removeHtml(z(n).val())) && z(n).click();
+          isTrue(t) && isTrue(removeHtml(j(n).val())) && j(n).click(), isFalse(t) && isFalse(removeHtml(j(n).val())) && j(n).click();
         })), false;
       }
       return true;
@@ -9715,14 +9641,14 @@
     },
     answerHook: e => {
       var t, n, a, r;
-      const i = z(e.html).attr("queid"), s = null == (a = null == (n = null == (t = e.html) ? void 0 : t._ms_context_) ? void 0 : n.el) ? void 0 : a.questions, o = Array.isArray(s) ? s.find((e => (null == e ? void 0 : e.id) === i)) : void 0;
+      const i = j(e.html).attr("queid"), s = null == (a = null == (n = null == (t = e.html) ? void 0 : t._ms_context_) ? void 0 : n.el) ? void 0 : a.questions, o = Array.isArray(s) ? s.find((e => (null == e ? void 0 : e.id) === i)) : void 0;
       if (!o || "string" != typeof o.questionTypeName) return null;
       if (e.type = resolveXueqiQuestionType(o.questionTypeName), e.question = removeHtml(o.stem ?? ""), 
       l = e.question, !(cleanQuestionTitle(cleanQuestionTitle(cleanQuestionTextWithImageHtml(l))).trim().length > 0)) return null;
       var l;
       const c = Array.isArray(null == (r = o.answerArea) ? void 0 : r.optionList) ? o.answerArea.optionList : [], u = "0" === e.type || "1" === e.type;
       if (u) {
-        const t = z(e.html).find("dd > span").map(((e, t) => z(t).text().trim())).get();
+        const t = j(e.html).find("dd > span").map(((e, t) => j(t).text().trim())).get();
         if (e.options.length < 2 || e.options.length !== c.length || t.length !== e.options.length || t.some(((e, t) => e !== String.fromCharCode(65 + t))) || e.options.some((e => !e.trim()))) return null;
       }
       u || (e.options = c.map((e => removeHtml((null == e ? void 0 : e.content) ?? ""))));
@@ -9739,21 +9665,21 @@
       e);
     },
     paper: e => {
-      const t = z(".dl_list:eq(0)")[0]._ms_context_.loop.category, n = z(".dl_list:eq(0)")[0]._ms_context_.oAnswerDetailInfo, a = {
+      const t = j(".dl_list:eq(0)")[0]._ms_context_.loop.category, n = j(".dl_list:eq(0)")[0]._ms_context_.oAnswerDetailInfo, a = {
         platform: "xueqi"
       };
       a.hash = t.code, a.name = t.value, a.info = {}, a.chapter = [ {
         hash: `${n.arrangementid}`,
         name: n.arrangementname,
         question: e
-      } ], ct.setPaper(a.hash, a);
+      } ], dt.setPaper(a.hash, a);
     }
-  } ], zt = [ {
+  } ], Rt = [ {
     type: "hook",
     name: "hook",
     match: "gdrtvu.exam-cloud.cn" === location.host,
     main: e => {
-      observeVuePageChange(z("#app")[0], getUrl);
+      observeVuePageChange(j("#app")[0], getUrl);
     }
   }, {
     type: "ask",
@@ -9776,26 +9702,26 @@
     },
     ischecked: readOptionChecked,
     questionHook: e => {
-      let t = z(".list .current-question").parent().parent().find(".title").text();
+      let t = j(".list .current-question").parent().parent().find(".title").text();
       if (console.log(t), t = t.split("、")[1], t = t.replace(/\(.*\)/, "").trim(), console.log(t), 
       e.type = typeConvert(t), "8" == e.type ? e.type = typeMatch(t) : e.type, "3" === e.type) e.options = [];
       return e;
     },
     finish: e => {
-      z(".next .qm-primary-button").length && z(".next .qm-primary-button")[0].click();
+      j(".next .qm-primary-button").length && j(".next .qm-primary-button")[0].click();
     }
-  } ], Nt = [ {
+  } ], Ft = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("open.ha.cn"),
     main: e => {
-      const getHash = () => z(".stuHomeworkVersionId.active").attr("id");
-      G.mainClass = getHash();
+      const getHash = () => j(".stuHomeworkVersionId.active").attr("id");
+      K.mainClass = getHash();
       let t = new MutationObserver((async e => {
-        getHash(), G.mainClass !== getHash() && (G.mainClass = getHash(), vuePageChange(), 
+        getHash(), K.mainClass !== getHash() && (K.mainClass = getHash(), vuePageChange(), 
         t.disconnect());
       }));
-      z(".homeworkBody").length >= 1 && t.observe(z(".homeworkBody")[0], {
+      j(".homeworkBody").length >= 1 && t.observe(j(".homeworkBody")[0], {
         subtree: true,
         attributes: true,
         childList: true
@@ -9821,11 +9747,12 @@
       }));
     },
     ischecked: readOptionChecked,
+    isSingleChecked: readOptionChecked,
     questionHook: e => (e.options = e.$options.map(((t, n) => {
-      let a = z(n).find(".numberCover").text().trim();
+      let a = j(n).find(".numberCover").text().trim();
       return removeHtml(e.$options.eq(t).html()).replace(a, "").trim();
-    })).get(), e.type = typeConvert(z(e.html).find(".questionDiv>.float-l:eq(1)").text().trim()), 
-    e.$options = z(e.html).find(".option-title .numberCover"), e)
+    })).get(), e.type = typeConvert(j(e.html).find(".questionDiv>.float-l:eq(1)").text().trim()), 
+    e.$options = j(e.html).find(".option-title .numberCover"), e)
   }, {
     type: "save",
     name: "云上河开收录",
@@ -9845,24 +9772,24 @@
     },
     answerHook: e => {
       let t = [];
-      const n = 0 == z(e.html).find(".option-title.error2").length;
+      const n = 0 == j(e.html).find(".option-title.error2").length;
       if (e.options = e.$options.map(((n, a) => {
-        let r = z(a).find(".numberCover").text().trim(), i = removeHtml(e.$options.eq(n).html()).replace(r, "").trim();
-        return z(a).hasClass("answer-title") && t.push(i), i;
-      })).get(), e.type = typeConvert(z(e.html).find(".questionDiv>.float-l:eq(1)").text().trim()), 
-      n) return e.answer = t, z(e.html).find(".option-title.error2"), e;
+        let r = j(a).find(".numberCover").text().trim(), i = removeHtml(e.$options.eq(n).html()).replace(r, "").trim();
+        return j(a).hasClass("answer-title") && t.push(i), i;
+      })).get(), e.type = typeConvert(j(e.html).find(".questionDiv>.float-l:eq(1)").text().trim()), 
+      n) return e.answer = t, j(e.html).find(".option-title.error2"), e;
     },
     paper: e => {
-      const t = G.homework, n = {
+      const t = K.homework, n = {
         platform: "openha"
       };
       n.hash = t.courseId, n.name = t.courseName, n.info = {}, n.chapter = [ {
         hash: `${t.homeworkId}`,
         name: t.title,
         question: e
-      } ], ct.setPaper(n.hash, n);
+      } ], dt.setPaper(n.hash, n);
     }
-  } ], Dt = [ {
+  } ], Bt = [ {
     type: "ask",
     name: "河南继续教育答题",
     tips: "",
@@ -9883,16 +9810,16 @@
         return isExist(".carousel-inner>.item.changeless-box");
       })), !isExist("#finish")) return false;
       await waitUntil((function() {
-        let e = z(".carousel-inner>article").filter(((e, t) => z(t).hasClass("temporary-box"))).eq(0).index();
-        return e > 0 ? (z(".slide-tihao:eq(" + e + ")")[0].click(), !1) : (z(".slide-tihao:eq(0)")[0].click(), 
+        let e = j(".carousel-inner>article").filter(((e, t) => j(t).hasClass("temporary-box"))).eq(0).index();
+        return e > 0 ? (j(".slide-tihao:eq(" + e + ")")[0].click(), !1) : (j(".slide-tihao:eq(0)")[0].click(), 
         !0);
       }));
     },
     toquestion: e => {
-      z(".slide-tihao:eq(" + e + ")")[0].click();
+      j(".slide-tihao:eq(" + e + ")")[0].click();
     },
     ischecked: e => e.find(".checked").length > 0,
-    questionHook: e => (e.type = typeConvert(z(e.html).attr("data-name") || ""), e.$options = z(e.html).find(".ic-options__wrap label"), 
+    questionHook: e => (e.type = typeConvert(j(e.html).attr("data-name") || ""), e.$options = j(e.html).find(".ic-options__wrap label"), 
     e.question = e.question.replace(/^\(\d+\)/, "").trim(), e.question = e.question.replace(/\(\d+分\)$/, "").trim(), 
     e)
   }, {
@@ -9913,15 +9840,15 @@
       if (await waitUntil((function() {
         return isExist(".trunk-box") && isExist(".ic-ac-checkbox-ol");
       })), await waitUntil((function() {
-        return window.scrollTo(0, document.body.scrollHeight), z(".ic-ac-checkbox-ol li").length == z(".trunk-box").length;
+        return window.scrollTo(0, document.body.scrollHeight), j(".ic-ac-checkbox-ol li").length == j(".trunk-box").length;
       })), !isExist("#submit-btn")) return false;
     },
     next: () => {
-      z("#carousel-professional").carousel("next");
+      j("#carousel-professional").carousel("next");
     },
     ischecked: e => e.find(".checked").length > 0,
     questionHook: e => {
-      const t = z(e.html).attr("data-type");
+      const t = j(e.html).attr("data-type");
       switch (console.log(t), t) {
        case "1":
         e.type = "0";
@@ -9935,7 +9862,7 @@
         e.type = "3", e.options = [];
       }
       return e.question = e.question.replace(/^\d+、/, "").trim(), e.question = e.question.replace(/\(\d+分\)$/, "").trim(), 
-      e.question = e.question.replace(/\[\S+\]$/, "").trim(), e.$options = z(e.html).find(".ic-options__wrap label"), 
+      e.question = e.question.replace(/\[\S+\]$/, "").trim(), e.$options = j(e.html).find(".ic-options__wrap label"), 
       e;
     }
   }, {
@@ -9955,14 +9882,14 @@
         return isExist(".carousel-inner>.item.changeless-box") && isExist(".slide-tihao");
       })), isExist("#finish")) return false;
       await waitUntil((function() {
-        let e = z(".carousel-inner>article").filter(((e, t) => z(t).hasClass("temporary-box"))).eq(0).index();
-        return e > 0 ? (z(".slide-tihao:eq(" + e + ")")[0].click(), !1) : (z(".slide-tihao:eq(0)")[0].click(), 
+        let e = j(".carousel-inner>article").filter(((e, t) => j(t).hasClass("temporary-box"))).eq(0).index();
+        return e > 0 ? (j(".slide-tihao:eq(" + e + ")")[0].click(), !1) : (j(".slide-tihao:eq(0)")[0].click(), 
         !0);
       }));
     },
     answerHook: e => {
-      const t = z(e.html).find(".analysis-box .fs20.c-primary.vam").text().trim().split("");
-      return e.type = typeConvert(z(e.html).attr("data-name") || ""), e.answer = t.map((t => e.options[t.charCodeAt(0) - 65])), 
+      const t = j(e.html).find(".analysis-box .fs20.c-primary.vam").text().trim().split("");
+      return e.type = typeConvert(j(e.html).attr("data-name") || ""), e.answer = t.map((t => e.options[t.charCodeAt(0) - 65])), 
       e.question = e.question.replace(/^\(\d+\)/, "").trim(), e.question = e.question.replace(/\(\d+分\)$/, "").trim(), 
       e;
     }
@@ -9982,16 +9909,16 @@
       if (await waitUntil((function() {
         return isExist(".trunk-box") && isExist(".ic-ac-correct");
       })), await waitUntil((function() {
-        return window.scrollTo(0, document.body.scrollHeight), z(".ic-ac-correct,.ic-ac-error").length == z(".trunk-box").length;
+        return window.scrollTo(0, document.body.scrollHeight), j(".ic-ac-correct,.ic-ac-error").length == j(".trunk-box").length;
       })), isExist("#submit-btn")) return false;
     },
     next: () => {
-      z(".next-slide").click();
+      j(".next-slide").click();
     },
     answerHook: e => {
-      const t = z(e.html).attr("data-type");
+      const t = j(e.html).attr("data-type");
       console.log(t);
-      const n = z(e.html).find(".ic-options__wrap label").filter(((e, t) => z(t).find(".checked").length > 0)).map(((e, t) => removeHtml(z(t).html()))).get();
+      const n = j(e.html).find(".ic-options__wrap label").filter(((e, t) => j(t).find(".checked").length > 0)).map(((e, t) => removeHtml(j(t).html()))).get();
       switch (e.answer = n.map((t => e.options[t.charCodeAt(0) - 65])), e.question = e.question.replace(/^\d+、/, "").trim(), 
       e.question = e.question.replace(/\(\d+分\)$/, "").trim(), e.question = e.question.replace(/\[\S+\]$/, "").trim(), 
       t) {
@@ -10008,12 +9935,12 @@
       }
       return e;
     }
-  } ], Rt = [ {
+  } ], Gt = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("sclecb.cn"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => getUrl()));
+      observeVuePageChange(j("#app")[0], (() => getUrl()));
     }
   }, {
     type: "ask",
@@ -10037,15 +9964,15 @@
     isMultipleChecked: readCheckboxState,
     ischecked: e => e.hasClass("checked"),
     questionHook: e => {
-      switch (e.options = removeStartChar(e.options), e.$options = z(e.html).find(".testpaper-question-choice-inputs > label > input"), 
-      e.type = typeConvert(z(e.html).parent().parent().find(".panel-heading>strong").text().trim()), 
+      switch (e.options = removeStartChar(e.options), e.$options = j(e.html).find(".testpaper-question-choice-inputs > label > input"), 
+      e.type = typeConvert(j(e.html).parent().parent().find(".panel-heading>strong").text().trim()), 
       e.type, e.type) {
        case "0":
        case "1":
         break;
 
        case "3":
-        e.$options = z(e.html).find(".radio-inline");
+        e.$options = j(e.html).find(".radio-inline");
       }
       return e;
     }
@@ -10070,7 +9997,7 @@
     },
     ischecked: e => e.hasClass("checked"),
     questionHook: e => {
-      const t = z(e.html).parent().parent().find("div:eq(0)").text().trim();
+      const t = j(e.html).parent().parent().find("div:eq(0)").text().trim();
       switch (true) {
        case t.includes("单选题"):
         e.type = "0";
@@ -10081,7 +10008,7 @@
         break;
 
        case t.includes("判断题"):
-        e.type = "3", e.options = [], e.$options = z(e.html).find(".common_test_option > label");
+        e.type = "3", e.options = [], e.$options = j(e.html).find(".common_test_option > label");
         break;
 
        default:
@@ -10109,10 +10036,10 @@
     answerHook: (e, t) => {
       let n = [];
       e.options = e.$options.map(((e, t) => {
-        const a = removeHtml(z(t).clone().find(".testpaper-question-choice-index").remove().end().html());
-        return z(t).hasClass("testpaper-question-choice-right") && n.push(a), a;
-      })).get(), e.answer = n, e.type = typeConvert(z(".js-panel-card>span").eq(t).prevAll("p").first().text().trim());
-      const a = z(".js-panel-card>span").eq(t).hasClass("bg-success");
+        const a = removeHtml(j(t).clone().find(".testpaper-question-choice-index").remove().end().html());
+        return j(t).hasClass("testpaper-question-choice-right") && n.push(a), a;
+      })).get(), e.answer = n, e.type = typeConvert(j(".js-panel-card>span").eq(t).prevAll("p").first().text().trim());
+      const a = j(".js-panel-card>span").eq(t).hasClass("bg-success");
       switch (e.type) {
        case "0":
        case "1":
@@ -10120,17 +10047,17 @@
 
        case "3":
         let t = "";
-        t = z(e.html).find(".testpaper-question-result").text().replace("你的答案是", "").trim(), 
+        t = j(e.html).find(".testpaper-question-result").text().replace("你的答案是", "").trim(), 
         e.answer = judgeAnswer(t);
       }
       if ((a || !(e.answer.length > 0) || "3" != e.type) && a) return e;
     }
-  } ], Ft = [ {
+  } ], Kt = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("superchutou.com"),
     main: e => {
-      observeVuePageChange(z("#root")[0], (() => getUrl()));
+      observeVuePageChange(j("#root")[0], (() => getUrl()));
     }
   }, {
     type: "ask",
@@ -10153,7 +10080,7 @@
     },
     ischecked: readOptionChecked,
     questionHook: e => {
-      let t = z(e.html).find("[class^='title_content'] > span:eq(1)").text();
+      let t = j(e.html).find("[class^='title_content'] > span:eq(1)").text();
       if (t = t.replace(/【|】/g, "").trim(), e.type = typeConvert(t), e.options = removeStartChar(e.options), 
       "3" === e.type) e.options = [];
       return e;
@@ -10176,9 +10103,9 @@
       }));
     },
     answerHook: e => {
-      let t = z(e.html).find("[class^='title_content'] > span:eq(1)").text();
+      let t = j(e.html).find("[class^='title_content'] > span:eq(1)").text();
       t = t.replace(/【|】/g, "").trim(), e.type = typeConvert(t), e.options = removeStartChar(e.options);
-      const n = z(e.html).find(".ant-collapse-header>div.ant-row>div.ant-col.ant-col-18>div:eq(1)").text().replace("参考答案：", "").trim();
+      const n = j(e.html).find(".ant-collapse-header>div.ant-row>div.ant-col.ant-col-18>div:eq(1)").text().replace("参考答案：", "").trim();
       switch (e.type) {
        case "0":
        case "1":
@@ -10190,7 +10117,7 @@
       }
       return e;
     }
-  } ], Bt = [ {
+  } ], Vt = [ {
     type: "ask",
     name: "良师在线答题",
     tips: "",
@@ -10211,10 +10138,10 @@
     },
     ischecked: readOptionChecked,
     questionHook: e => {
-      let t = z(e.html).find(".exam_question_title").clone();
+      let t = j(e.html).find(".exam_question_title").clone();
       t.find(".question_number").remove(), t.find("strong").remove(), t.find(".exam_feed_back").remove(), 
       e.question = removeHtml(t.html());
-      let n = z(e.html).find(".exam_question_title strong").text();
+      let n = j(e.html).find(".exam_question_title strong").text();
       return n = n.replace(/\[|\]/g, "").trim(), e.type = typeConvert(n), e;
     }
   }, {
@@ -10235,9 +10162,9 @@
       }));
     },
     answerHook: e => {
-      let t = z(e.html).find(".QuestionsType").text();
+      let t = j(e.html).find(".QuestionsType").text();
       t = t.replace(/\[|\]/g, "").trim(), e.type = typeConvert(t);
-      let n = z(e.html).find(".my-work-answer>p").filter(((e, t) => t.innerText.includes("参考答案"))).map(((e, t) => z(t).find(".two").text())).get();
+      let n = j(e.html).find(".my-work-answer>p").filter(((e, t) => t.innerText.includes("参考答案"))).map(((e, t) => j(t).find(".two").text())).get();
       if (0 !== n.length) return e.answer = n[0].split("").map((t => e.options[t.charCodeAt(0) - 65])), 
       e;
     }
@@ -10259,9 +10186,9 @@
       }));
     },
     answerHook: e => {
-      let t = z(e.html).find(".my-work-nav>div:eq(0)>span:eq(0)").text();
+      let t = j(e.html).find(".my-work-nav>div:eq(0)>span:eq(0)").text();
       t = t.replace(/\[|\]/g, "").trim(), e.type = typeConvert(t);
-      let n = z(e.html).find(".my-work-answer>p").filter(((e, t) => t.innerText.includes("参考答案"))).map(((e, t) => z(t).find(".two").text())).get();
+      let n = j(e.html).find(".my-work-answer>p").filter(((e, t) => t.innerText.includes("参考答案"))).map(((e, t) => j(t).find(".two").text())).get();
       if (0 !== n.length) return e.answer = n[0].split("").map((t => e.options[t.charCodeAt(0) - 65])), 
       e;
     }
@@ -10270,7 +10197,7 @@
     name: "hook",
     match: "hbnun.lsedu.vip" === location.host,
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => getUrl()));
+      observeVuePageChange(j("#app")[0], (() => getUrl()));
     }
   }, {
     type: "ask",
@@ -10291,9 +10218,9 @@
         return isExist("[id^='question-']");
       }));
     },
-    ischecked: e => z(e).closest("button").hasClass("is-checked") || z(e).closest("button").hasClass("el-button--primary"),
+    ischecked: e => j(e).closest("button").hasClass("is-checked") || j(e).closest("button").hasClass("el-button--primary"),
     questionHook: e => {
-      let t = z(e.html).find(".self-start.text-3.self-end").text();
+      let t = j(e.html).find(".self-start.text-3.self-end").text();
       return t && (t = t.replace(/\[|\]/g, "").trim(), e.type = typeMatch(t)), e;
     }
   }, {
@@ -10314,24 +10241,24 @@
       }));
     },
     answerHook: e => {
-      let t = z(e.html).find(".self-start.text-3.self-end").text();
+      let t = j(e.html).find(".self-start.text-3.self-end").text();
       t && (t = t.replace(/\[|\]/g, "").trim(), e.type = typeMatch(t));
       let n = "";
-      if (z(e.html).find("div").each(((e, t) => {
-        const a = z(t);
-        if ((a.find("span").filter(((e, t) => z(t).text().trim().includes("标准答案："))).length > 0 || a.text().trim().includes("标准答案：")) && (n = a.find(".question-content").text().trim(), 
+      if (j(e.html).find("div").each(((e, t) => {
+        const a = j(t);
+        if ((a.find("span").filter(((e, t) => j(t).text().trim().includes("标准答案："))).length > 0 || a.text().trim().includes("标准答案：")) && (n = a.find(".question-content").text().trim(), 
         n)) return false;
       })), n) return e.answer = n.split("").map((t => {
         const n = t.charCodeAt(0) - 65;
         return e.options && e.options[n] ? e.options[n] : null;
       })).filter((e => null !== e)), e;
     }
-  } ], Kt = [ {
+  } ], Wt = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("jijiaox.com"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => z("#app")[0].__vue__.$route.path));
+      observeVuePageChange(j("#app")[0], (() => j("#app")[0].__vue__.$route.path));
     }
   }, {
     type: "ask",
@@ -10354,7 +10281,7 @@
     },
     ischecked: e => e.hasClass("is-checked"),
     questionHook: (e, t) => {
-      const n = z(".page")[0].__vue__.$data.testInfo.studentPraxisList[t];
+      const n = j(".page")[0].__vue__.$data.testInfo.studentPraxisList[t];
       switch (e.options = n.options ? n.options : [], "string" == typeof e.options && (e.options = []), 
       e.question = removeHtml(n.title), n.type) {
        case "single":
@@ -10378,7 +10305,7 @@
       }
       return e;
     },
-    setAnswer: e => "4" !== e.type || (z(e.html).find(".editor")[0].__vue__.editor.txt.html(e.answer[0]), 
+    setAnswer: e => "4" !== e.type || (j(e.html).find(".editor")[0].__vue__.editor.txt.html(e.answer[0]), 
     false)
   }, {
     type: "save",
@@ -10398,7 +10325,7 @@
       }));
     },
     answerHook: (e, t) => {
-      const n = z(".page")[0].__vue__.$data.testInfo.studentPraxisList[t], a = n.answer;
+      const n = j(".page")[0].__vue__.$data.testInfo.studentPraxisList[t], a = n.answer;
       switch (e.options = n.options ? n.options : [], "string" == typeof e.options && (e.options = []), 
       e.question = removeHtml(n.title), n.type) {
        case "single":
@@ -10428,7 +10355,7 @@
       }
       return console.log(e), e;
     }
-  } ], Gt = /^(?:对|错|正确|错误|是|否|√|×|true|false|T|F)$/i;
+  } ], Qt = /^(?:对|错|正确|错误|是|否|√|×|true|false|T|F)$/i;
 
   function parseWencaiHomework(e, t) {
     var n, a;
@@ -10448,7 +10375,7 @@
     let f;
     if ("radio" === h || "checkbox" === h) {
       if (m.length || d.length < 2 || d.some((e => !e)) || new Set(d).size !== d.length) return null;
-      const e = 2 === d.length && d.every((e => Gt.test(e))) && 2 === new Set(d.map((e => judgeAnswer(e)[0]))).size;
+      const e = 2 === d.length && d.every((e => Qt.test(e))) && 2 === new Set(d.map((e => judgeAnswer(e)[0]))).size;
       f = "checkbox" === h ? "1" : e ? "3" : "0";
     } else {
       if (u || !m.length) return null;
@@ -10472,12 +10399,12 @@
     };
   }
 
-  const isJudgeOptions$1 = e => Array.isArray(e) && 2 === e.length && e.every((e => isTrue(e) || isFalse(e))), Vt = [ {
+  const isJudgeOptions$1 = e => Array.isArray(e) && 2 === e.length && e.every((e => isTrue(e) || isFalse(e))), Jt = [ {
     type: "hook",
     name: "hook",
-    match: location.host.includes("wencaischool.net") && z("#app").length,
+    match: location.host.includes("wencaischool.net") && j("#app").length,
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => z("#app")[0].__vue__.$route.path));
+      observeVuePageChange(j("#app")[0], (() => j("#app")[0].__vue__.$route.path));
       const t = document.createElement("style");
       t.type = "text/css", t.innerHTML = "* {\n              font-size: 13px !important;\n            }", 
       document.head.appendChild(t);
@@ -10496,12 +10423,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return isExist(".tmList") && z("#onlineExamArea")[0].__vue__._data.itemsList.length > 0;
+        return isExist(".tmList") && j("#onlineExamArea")[0].__vue__._data.itemsList.length > 0;
       }));
-      return !(true !== z("#onlineExamArea")[0].__vue__._data.ifShowResult);
+      return !(true !== j("#onlineExamArea")[0].__vue__._data.ifShowResult);
     },
     answerHook: (e, t) => {
-      const n = z("#onlineExamArea")[0].__vue__._data.itemsList[t];
+      const n = j("#onlineExamArea")[0].__vue__._data.itemsList[t];
       e.question = removeHtml(n.itemName), e.options = n.optionNodes.map((e => removeHtml(e.optionContent)));
       e.type = typeConvert({
         1: "填空题",
@@ -10549,12 +10476,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return isExist(".tmList") && z("#onlineExamArea")[0].__vue__._data.itemsList.length > 0;
+        return isExist(".tmList") && j("#onlineExamArea")[0].__vue__._data.itemsList.length > 0;
       }));
     },
     ischecked: e => e[0].checked,
     questionHook: e => {
-      let t = z(e.html).find(".tmc.tm").attr("ttype");
+      let t = j(e.html).find(".tmc.tm").attr("ttype");
       return e.type = typeConvert({
         1: "填空题",
         2: "简答题",
@@ -10562,7 +10489,7 @@
         4: "多选题",
         5: "阅读理解",
         12: "完形填空"
-      }[t]), e.$options = z(e.html).find(".perRad input"), "0" === e.type && isJudgeOptions$1(e.options) && (e.type = "3", 
+      }[t]), e.$options = j(e.html).find(".perRad input"), "0" === e.type && isJudgeOptions$1(e.options) && (e.type = "3", 
       e.options = []), e;
     },
     setAnswer: async e => {
@@ -10571,7 +10498,7 @@
        case "4":
        case "2":
         {
-          const a = z(e.html)[0], r = "4" === e.type ? "textarea" : ".ansbox.inputAnswer input", readInputs = () => Array.from((null == a ? void 0 : a.querySelectorAll(r)) ?? []), i = readInputs(), s = e.answer, failed = () => new Error("填空或简答未完整回填，请检查后重试");
+          const a = j(e.html)[0], r = "4" === e.type ? "textarea" : ".ansbox.inputAnswer input", readInputs = () => Array.from((null == a ? void 0 : a.querySelectorAll(r)) ?? []), i = readInputs(), s = e.answer, failed = () => new Error("填空或简答未完整回填，请检查后重试");
           if (!i.length || !Array.isArray(s) || i.length !== s.length || s.some((e => "string" != typeof e || !e.trim()))) throw failed();
           const o = null == a ? void 0 : a.ownerDocument.defaultView, l = "4" === e.type ? null == o ? void 0 : o.HTMLTextAreaElement.prototype : null == o ? void 0 : o.HTMLInputElement.prototype, c = l && (null == (t = Object.getOwnPropertyDescriptor(l, "value")) ? void 0 : t.set);
           if (!o || !c) throw failed();
@@ -10608,8 +10535,8 @@
        case "3":
         {
           const t = Array.isArray(e.answer) ? e.answer[0] : e.answer;
-          return z(e.html).find(".perRad").each(((e, n) => {
-            const a = removeHtml(z(n).find(".opCont").html()), r = z(n).find("input")[0];
+          return j(e.html).find(".perRad").each(((e, n) => {
+            const a = removeHtml(j(n).find(".opCont").html()), r = j(n).find("input")[0];
             r && (isTrue(t) && isTrue(a) || isFalse(t) && isFalse(a)) && r.click();
           })), false;
         }
@@ -10633,7 +10560,7 @@
     init: async () => {
       await waitUntil((function() {
         return isExist("table[id^='tblItem_'][islabel=0]");
-      })), z(".aah_wrapper>div").css("z-index", 9999);
+      })), j(".aah_wrapper>div").css("z-index", 9999);
     },
     ischecked: e => {
       var t;
@@ -10644,7 +10571,7 @@
       return t ? t.labels.some(((n, a) => {
         const r = n.control;
         return !r || r.disabled || !e.html.contains(r) || r.value !== t.codes[a] || r.type !== ("1" === t.type ? "checkbox" : "radio");
-      })) ? null : (e.question = t.question, e.options = t.options, e.type = t.type, e.$options = z(t.labels), 
+      })) ? null : (e.question = t.question, e.options = t.options, e.type = t.type, e.$options = j(t.labels), 
       e) : null;
     },
     setAnswer: e => {
@@ -10715,7 +10642,7 @@
         answer: t.answer
       } : null;
     }
-  } ], Wt = [ {
+  } ], Zt = [ {
     type: "save",
     name: "yxlearning收录",
     match: () => location.host.includes("yxlearning.com") && location.href.includes("exam/start?myExamRecordId"),
@@ -10730,11 +10657,11 @@
     init: async () => {
       if (await waitUntil((function() {
         return isExist(".mb20.sub");
-      })), !G.yxques) return false;
+      })), !K.yxques) return false;
     },
     answerHook: (e, t) => {
       const n = [];
-      G.yxques.questionStemRPS.forEach(((e, t) => {
+      K.yxques.questionStemRPS.forEach(((e, t) => {
         e.listPaperQuestionRP.forEach(((e, t) => {
           n.push(e);
         }));
@@ -10780,14 +10707,14 @@
     },
     ischecked: e => e.hasClass("active"),
     questionHook: e => {
-      if (e.options = removeStartChar(z(e.html).find("ul>li").map(((e, t) => removeHtml(z(t).html()))).get()), 
-      e.$options = z(e.html).find("ul>li"), e.type = typeConvert(z(e.html).parent().prevAll(".title").first().find("[du-html='questionStemName']").text().trim()), 
-      "3" === e.type) e.options = [], e.$options = z(e.html).find("ul>li");
+      if (e.options = removeStartChar(j(e.html).find("ul>li").map(((e, t) => removeHtml(j(t).html()))).get()), 
+      e.$options = j(e.html).find("ul>li"), e.type = typeConvert(j(e.html).parent().prevAll(".title").first().find("[du-html='questionStemName']").text().trim()), 
+      "3" === e.type) e.options = [], e.$options = j(e.html).find("ul>li");
       return e;
     }
   } ];
 
-  const Qt = [ {
+  const Xt = [ {
     type: "ask",
     name: "麦能网答题",
     tips: "",
@@ -10808,14 +10735,14 @@
     },
     toquestion: e => {
       var t;
-      null == (t = z(".epcl_circle")[e]) || t.click();
+      null == (t = j(".epcl_circle")[e]) || t.click();
     },
     ischecked: readOptionChecked,
     isMultipleChecked: readCheckboxState,
     questionHook: e => {
       if (e.question = e.question.replace(/^[0-9]+、/, "").trim(), e.question = titleClean(e.question), 
-      e.options = removeStartChar(e.options), e.type = typeMatch(z(e.html).find(".eptimu_title").text().trim()), 
-      e.$options = z(e.html).find(".ansdiv input"), "3" === e.type) e.options = [];
+      e.options = removeStartChar(e.options), e.type = typeMatch(j(e.html).find(".eptimu_title").text().trim()), 
+      e.$options = j(e.html).find(".ansdiv input"), "3" === e.type) e.options = [];
       return e;
     },
     setAnswer: e => {
@@ -10835,7 +10762,7 @@
        case "4":
        case "5":
        case "6":
-        const n = z(e.html).find(".ansdiv textarea"), a = e.answer.join(";");
+        const n = j(e.html).find(".ansdiv textarea"), a = e.answer.join(";");
         n.val(a), n.trigger("input"), n.trigger("keydown"), n.trigger("change"), n.trigger("blur"), 
         n.trigger("focus");
         const r = n[0];
@@ -10869,10 +10796,10 @@
       }));
     },
     answerHook: e => {
-      switch (e.type = typeMatch(z(e.html).find(".eptimu_title").text().trim()), e.question = e.question.replace(/^[0-9]+、/, "").trim(), 
+      switch (e.type = typeMatch(j(e.html).find(".eptimu_title").text().trim()), e.question = e.question.replace(/^[0-9]+、/, "").trim(), 
       e.question = titleClean(e.question), e.options = removeStartChar(e.$options.map(((e, t) => {
-        let n = z(t).clone();
-        return z(n).find("img").remove(), removeHtml(z(n).html()).trim();
+        let n = j(t).clone();
+        return j(n).find("img").remove(), removeHtml(j(n).html()).trim();
       })).get()), e.type) {
        case "0":
        case "1":
@@ -10900,12 +10827,12 @@
 
        case "4":
         e.options = [];
-        let t = removeHtml(z(e.html).find(".eptimu_answer.ansdiv").html()).trim();
+        let t = removeHtml(j(e.html).find(".eptimu_answer.ansdiv").html()).trim();
         t.includes("正确答案：") ? e.answer = t.split("正确答案：")[1].trim() : e.answer = [];
       }
       return e;
     }
-  } ], Jt = [ {
+  } ], Yt = [ {
     type: "ask",
     name: "麦能网答题",
     tips: "",
@@ -10921,12 +10848,12 @@
     },
     init: async () => {},
     toquestion: e => {
-      G.select_num(e + 1);
+      K.select_num(e + 1);
     },
     ischecked: e => e.parent().find("input").prop("checked"),
     questionHook: e => {
       e.question = e.question.replace(/第\d+题：/, ""), e.options = removeStartChar(e.options);
-      const t = z(e.html).find('input[id^="question-num-isdone"]').attr("question_num_type_id");
+      const t = j(e.html).find('input[id^="question-num-isdone"]').attr("question_num_type_id");
       switch (t) {
        case "1":
         e.type = "0";
@@ -10951,14 +10878,14 @@
     },
     init: async () => {},
     answerHook: e => {
-      const t = z(e.html).find(".et_title").clone();
+      const t = j(e.html).find(".et_title").clone();
       t.find(".exam-btn").remove(), t.find("div").remove(), e.question = removeHtml(t.html()).replace(/第\d+题：/, "").trim(), 
       e.options = [];
       const n = [];
-      z(e.html).find(".et_answer>.et_answer>.et_answer>label").map(((t, a) => {
-        e.options.push(removeHtml(z(a).html()).trim()), z(a).parent().find("input").prop("checked") && n.push(t);
+      j(e.html).find(".et_answer>.et_answer>.et_answer>label").map(((t, a) => {
+        e.options.push(removeHtml(j(a).html()).trim()), j(a).parent().find("input").prop("checked") && n.push(t);
       })).get(), e.options = removeStartChar(e.options), e.answer = n.map((t => e.options[t]));
-      const a = z(e.html).find('input[id^="question-num-isdone"]').attr("question_num_type_id");
+      const a = j(e.html).find('input[id^="question-num-isdone"]').attr("question_num_type_id");
       switch (a) {
        case "1":
         e.type = "0";
@@ -10978,15 +10905,15 @@
     if ("INPUT" !== (null == t ? void 0 : t.tagName)) return null;
     const n = t, a = e.querySelectorAll("input");
     return "radio" !== n.type || a.length > 1 || 1 === a.length && a[0] !== n ? null : n;
-  }, Zt = [ {
+  }, en = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("91huayi.com"),
     main: e => {
-      observeVuePageChange(z(".box")[0], (() => z(".dd_01").attr("questionid")), {
+      observeVuePageChange(j(".box")[0], (() => j(".dd_01").attr("questionid")), {
         beforeChange: async e => {
           "homework-detail-container" === e && await waitUntil((function() {
-            return 0 === z(".el-loading-mask").length;
+            return 0 === j(".el-loading-mask").length;
           }));
         }
       });
@@ -11008,13 +10935,13 @@
     init: async () => {},
     next: () => {
       var e;
-      null == (e = z("#btnNext")) || e.click();
+      null == (e = j("#btnNext")) || e.click();
     },
     ischecked: e => e.prop("checked"),
     questionHook: e => {
-      const t = z(e.html).find(".dd_01").clone();
+      const t = j(e.html).find(".dd_01").clone();
       return t.find(".dd_01_red").remove(), e.question = removeHtml(t.html()), e.options = removeStartChar(e.options), 
-      e.type = typeMatch(z(e.html).find(".big_type").text()), e.$options = z(e.html).find("dd.q-content input"), 
+      e.type = typeMatch(j(e.html).find(".big_type").text()), e.$options = j(e.html).find("dd.q-content input"), 
       e;
     }
   }, {
@@ -11034,7 +10961,7 @@
     init: async () => {},
     next: () => {
       var e;
-      null == (e = z("#btnNext")) || e.click();
+      null == (e = j("#btnNext")) || e.click();
     },
     ischecked: e => {
       const t = 1 === e.length ? resolveExamOptionRadio(e[0]) : null;
@@ -11047,7 +10974,7 @@
     questionHook: e => (e.question = titleClean(e.question), e.question = e.question.replace(/^\d+、/, ""), 
     e.options = removeStartChar(e.options), 0 !== e.options.length && (e.type = "0"), 
     e)
-  } ], Xt = [ {
+  } ], tn = [ {
     type: "ask",
     name: "云南开放大学答题",
     tips: "",
@@ -11063,13 +10990,13 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".e_juan02biaoti").length;
-      })), z("body").css("text-align", "left");
+        return 0 !== j(".e_juan02biaoti").length;
+      })), j("body").css("text-align", "left");
     },
     ischecked: e => (e.find("input").is(":checked"), e.find("input").is(":checked")),
     questionHook: e => {
       e.options = [];
-      const t = z(e.html).find(".e_juan02daan").clone();
+      const t = j(e.html).find(".e_juan02daan").clone();
       t.find(".clear").nextAll().remove();
       const n = removeHtml(t.html()), a = n.split(/[A][、\.．]/)[0].trim();
       null !== a && (e.question = a), e.question = a, e.question = a;
@@ -11078,7 +11005,7 @@
         const t = removeOptionsStartChar(r.map((e => e.trim())));
         false !== t && (e.options = t);
       }
-      const i = z(e.html).find(".signDefault").attr("answer_control");
+      const i = j(e.html).find(".signDefault").attr("answer_control");
       return "radio" === i && e.options.length > 1 && (e.type = "0"), "checkbox" === i && e.options.length > 1 && (e.type = "1"), 
       "radio" === i && 0 === e.options.length && (e.type = "3"), e;
     },
@@ -11086,7 +11013,7 @@
       if (console.log(e), "3" === e.type) {
         let t = e.answer;
         return e.ques.$options.each(((e, n) => {
-          isTrue(t) && isTrue(removeHtml(z(n).html())) && z(n).click(), isFalse(t) && isFalse(removeHtml(z(n).html())) && z(n).click();
+          isTrue(t) && isTrue(removeHtml(j(n).html())) && j(n).click(), isFalse(t) && isFalse(removeHtml(j(n).html())) && j(n).click();
         })), false;
       }
       return true;
@@ -11105,12 +11032,12 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".e_juan02biaoti").length;
-      })), z("body").css("text-align", "left");
+        return 0 !== j(".e_juan02biaoti").length;
+      })), j("body").css("text-align", "left");
     },
     answerHook: e => {
       e.options = [];
-      const t = z(e.html).find(".e_juan02daan").clone();
+      const t = j(e.html).find(".e_juan02daan").clone();
       t.find(".clear").nextAll().remove();
       const n = removeHtml(t.html()), a = n.split(/[A][、\.．]/)[0].trim();
       if (null === a) return null;
@@ -11121,10 +11048,10 @@
         if (0 == t) return null;
         e.options = t;
       }
-      const i = z(e.html).find(".signDefault").attr("answer_control");
+      const i = j(e.html).find(".signDefault").attr("answer_control");
       "radio" === i && e.options.length > 1 && (e.type = "0"), "checkbox" === i && e.options.length > 1 && (e.type = "1"), 
       "radio" === i && 0 === e.options.length && (e.type = "3");
-      const s = z(e.html).find(".right_answer>font").text();
+      const s = j(e.html).find(".right_answer>font").text();
       switch (e.type) {
        case "0":
        case "1":
@@ -11136,12 +11063,12 @@
       }
       return e;
     }
-  } ], Yt = [ {
+  } ], nn = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("21tb.com"),
     main: e => {
-      observeVuePageChange(z("#examIngEmsRightPanel")[0], (() => z("#examIngEmsRightPanel").attr("class")));
+      observeVuePageChange(j("#examIngEmsRightPanel")[0], (() => j("#examIngEmsRightPanel").attr("class")));
     }
   }, {
     type: "ask",
@@ -11158,13 +11085,13 @@
       pageType: "21tb"
     },
     init: async () => {
-      if (z(".view-paper-content").length > 0) return false;
+      if (j(".view-paper-content").length > 0) return false;
     },
     ischecked: e => e.parent().find("input").prop("checked"),
     questionHook: e => {
       e.question = titleClean(e.question), e.question = e.question.replace(/（\d+分）$/, "").trim(), 
       e.options = e.options.map((e => e.replace(/^[A-Z]\s*\.\s*/, ""))), e.options = removeStartChar(e.options);
-      const t = z(e.html).attr("class") || "";
+      const t = j(e.html).attr("class") || "";
       switch (console.log(t), true) {
        case t.includes("SINGLE"):
         e.type = "0";
@@ -11192,12 +11119,12 @@
       pageType: "21tb"
     },
     init: async () => {
-      if (console.log(z(".view-paper-content").length), 0 == z(".view-paper-content").length) return false;
+      if (console.log(j(".view-paper-content").length), 0 == j(".view-paper-content").length) return false;
     },
     answerHook: e => {
       e.question = titleClean(e.question), e.question = e.question.replace(/（\d+分）$/, "").trim(), 
       e.options = e.options.map((e => e.replace(/^[A-Z]\s*\.\s*/, ""))), e.options = removeStartChar(e.options);
-      const t = z(e.html).attr("questtype") || "", n = z(e.html).find(".true-answer").text().split("：")[1].trim();
+      const t = j(e.html).attr("questtype") || "", n = j(e.html).find(".true-answer").text().split("：")[1].trim();
       switch (true) {
        case t.includes("SINGLE"):
         e.type = "0", e.answer = n.split(", ").map((t => e.options[t.charCodeAt(0) - 65]));
@@ -11227,15 +11154,15 @@
       pageType: "21tb"
     },
     init: async () => {
-      if (z(".view-paper-content").length > 0) return false;
+      if (j(".view-paper-content").length > 0) return false;
     },
     ischecked: e => e.parent().find("input").prop("checked"),
     questionHook: e => {
-      const t = z(e.html).find(".question-stem").clone();
+      const t = j(e.html).find(".question-stem").clone();
       t.find(".num").remove(), e.question = titleClean(removeHtml(t.html())).replace(/^\./, ""), 
       e.question = e.question.replace(/（\d+分）$/, "").trim(), e.options = e.options.map((e => e.replace(/^[A-Z]\s*\.\s*/, ""))), 
       e.options = removeStartChar(e.options);
-      const n = z(e.html).attr("class") || "";
+      const n = j(e.html).attr("class") || "";
       switch (console.log(n), true) {
        case n.includes("SINGLE"):
         e.type = "0";
@@ -11283,18 +11210,18 @@
       const l = null == (i = null == e ? void 0 : e.querySelector) ? void 0 : i.call(e, ".ql-editor");
       l && setEditorText(l, s);
     })), false);
-  }, en = [ {
+  }, an = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("168wangxiao.com"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => (z(".question-submit-btn").text(), z(".question-submit-btn").text() || z(".listTit>span").text())), {
+      observeVuePageChange(j("#app")[0], (() => (j(".question-submit-btn").text(), j(".question-submit-btn").text() || j(".listTit>span").text())), {
         beforeChange: async e => {
           "homework-detail-container" === e && await waitUntil((function() {
-            return 0 === z(".el-loading-mask").length;
+            return 0 === j(".el-loading-mask").length;
           }));
         }
-      }), z("#app").length >= 1 && z("#app")[0];
+      }), j("#app").length >= 1 && j("#app")[0];
     }
   }, {
     type: "ask",
@@ -11311,11 +11238,11 @@
       pageType: "168wx"
     },
     init: async () => (await waitUntil((function() {
-      return 0 !== z(".question-item-container").length;
-    })), !z(".question-submit-btn").text().includes("重新答题")),
+      return 0 !== j(".question-item-container").length;
+    })), !j(".question-submit-btn").text().includes("重新答题")),
     ischecked: readOptionChecked,
     questionHook: e => {
-      const t = z(e.html).find(".type").text();
+      const t = j(e.html).find(".type").text();
       return e.type = typeMatch(t), e;
     },
     setAnswer: e => {
@@ -11324,7 +11251,7 @@
         return fill168WxRichTextAnswer(e.html, e.answer);
 
        case "4":
-        return z(e.html).find(".ql-editor"), z(e.html).find(".ql-editor")[0].innerHTML = e.answer[0], 
+        return j(e.html).find(".ql-editor"), j(e.html).find(".ql-editor")[0].innerHTML = e.answer[0], 
         false;
       }
       return true;
@@ -11342,14 +11269,14 @@
       pageType: "168wx"
     },
     init: async () => (await waitUntil((function() {
-      return 0 !== z(".question-item-container").length;
-    })), z(".question-submit-btn").text().includes("重新答题")),
+      return 0 !== j(".question-item-container").length;
+    })), j(".question-submit-btn").text().includes("重新答题")),
     answerHook: e => {
-      const t = z(e.html).find(".type").text();
-      switch (e.type = typeMatch(t), e.answer = z(e.html).find(".options .opt-content.is-correct-answer").map(((e, t) => removeHtml(z(t).html()))).get(), 
+      const t = j(e.html).find(".type").text();
+      switch (e.type = typeMatch(t), e.answer = j(e.html).find(".options .opt-content.is-correct-answer").map(((e, t) => removeHtml(j(t).html()))).get(), 
       e.type) {
        case "2":
-        e.options = [], e.answer = z(e.html).find(".analyze-container>.answer>.text-container>p").map(((e, t) => removeHtml(z(t).html()))).get();
+        e.options = [], e.answer = j(e.html).find(".analyze-container>.answer>.text-container>p").map(((e, t) => removeHtml(j(t).html()))).get();
         break;
 
        case "3":
@@ -11357,7 +11284,7 @@
         break;
 
        case "4":
-        e.options = [], e.answer = z(e.html).find(".analyze-container>.answer>.text-container").map(((e, t) => removeHtml(z(t).html()))).get();
+        e.options = [], e.answer = j(e.html).find(".analyze-container>.answer>.text-container").map(((e, t) => removeHtml(j(t).html()))).get();
       }
       return e;
     }
@@ -11377,14 +11304,14 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".Answer-area").length;
+        return 0 !== j(".Answer-area").length;
       }));
     },
     next: () => {
-      z('button:contains("下一题")').click();
+      j('button:contains("下一题")').click();
     },
     ischecked: readOptionChecked,
-    questionHook: e => (e.options = removeOptionsStartChar(e.options), e.type = typeMatch(z(".tit-type").text()), 
+    questionHook: e => (e.options = removeOptionsStartChar(e.options), e.type = typeMatch(j(".tit-type").text()), 
     e),
     setAnswer: e => {
       switch (e.type) {
@@ -11392,12 +11319,12 @@
         return fill168WxRichTextAnswer(e.html, e.answer);
 
        case "4":
-        return z(e.html).find(".ql-editor"), z(e.html).find(".ql-editor")[0].innerHTML = e.answer[0], 
+        return j(e.html).find(".ql-editor"), j(e.html).find(".ql-editor")[0].innerHTML = e.answer[0], 
         false;
       }
       return true;
     }
-  } ], tn = /^\/web\/cc-detail\/([^/]+)\/act\/quiz-answer\/([^/?#]+)/, nn = /^\/web(?:-old)?\/index\.php$/, an = {
+  } ], rn = /^\/web\/cc-detail\/([^/]+)\/act\/quiz-answer\/([^/?#]+)/, sn = /^\/web(?:-old)?\/index\.php$/, on = {
     SINGLE: "0",
     MULTI: "1",
     TF: "3"
@@ -11405,7 +11332,7 @@
     try {
       const t = new URL(e);
       if ("www.mosoteach.cn" !== t.hostname) return null;
-      const n = t.pathname.match(tn);
+      const n = t.pathname.match(rn);
       return n ? {
         ccId: n[1],
         quizId: n[2]
@@ -11416,34 +11343,34 @@
   }, isMosoteachQuizAnswerUrl = (e = location.href) => null !== getMosoteachQuizIds(e), isMosoteachLegacyQuizReplyUrl = (e = location.href) => {
     try {
       const t = new URL(e);
-      return "www.mosoteach.cn" === t.hostname && (!!nn.test(t.pathname) && ("interaction_quiz" === t.searchParams.get("c") && "reply" === t.searchParams.get("m")));
+      return "www.mosoteach.cn" === t.hostname && (!!sn.test(t.pathname) && ("interaction_quiz" === t.searchParams.get("c") && "reply" === t.searchParams.get("m")));
     } catch {
       return false;
     }
   }, isMosoteachAskUrl = (e = location.href) => isMosoteachQuizAnswerUrl(e) || isMosoteachLegacyQuizReplyUrl(e), isMosoteachReviewUrl = (e = location.href) => {
     try {
       const t = new URL(e);
-      return "https:" === t.protocol && "www.mosoteach.cn" === t.hostname && (/^\/web\/cc-detail\/[^/]+\/act\/quiz-single-result\/[^/]+\/?$/.test(t.pathname) || nn.test(t.pathname) && "interaction_quiz" === t.searchParams.get("c") && "person_quiz_result" === t.searchParams.get("m"));
+      return "https:" === t.protocol && "www.mosoteach.cn" === t.hostname && (/^\/web\/cc-detail\/[^/]+\/act\/quiz-single-result\/[^/]+\/?$/.test(t.pathname) || sn.test(t.pathname) && "interaction_quiz" === t.searchParams.get("c") && "person_quiz_result" === t.searchParams.get("m"));
     } catch {
       return false;
     }
   }, getOptionNo = e => e.itemNo ?? e.item_no ?? 0, getSortedOptions = e => [ ...e.options || [] ].sort(((e, t) => getOptionNo(e) - getOptionNo(t))), getMosoteachTopicOptions = (e, t) => {
     var n;
     return "TF" !== e.type || (null == (n = e.options) ? void 0 : n.length) ? t(getSortedOptions(e).map((e => e.content || ""))) : [ "正确", "错误" ];
-  }, rn = ".topic-answer-align,label.d-flex.align-center:has(.v-radio)", sn = `.pt-10.d-flex.list-item:has(.topic-subject):has(${rn})`, on = `${rn},.t-option.t-item label,.t-judge.t-item label`, ln = ".v-chip__content,.t-type", cn = "__aiAskMosoteachRouteHook", un = "__aiAskMosoteachHref", pn = "__aiAskMosoteachRouteTimer";
+  }, ln = ".topic-answer-align,label.d-flex.align-center:has(.v-radio)", cn = `.pt-10.d-flex.list-item:has(.topic-subject):has(${ln})`, un = `${ln},.t-option.t-item label,.t-judge.t-item label`, pn = ".v-chip__content,.t-type", dn = "__aiAskMosoteachRouteHook", hn = "__aiAskMosoteachHref", mn = "__aiAskMosoteachRouteTimer";
 
-  let dn = [];
+  let fn = [];
 
-  const hn = {
+  const gn = {
     cleanText: (e = "") => titleClean(removeHtml(e)),
     cleanOptions: e => removeStartChar(e.map((e => removeHtml(e)))),
     judgeAnswer: judgeAnswer
   }, getMosoteachQuestionType = (e = "", t = []) => ((e = "", t = []) => {
-    const n = an[e.trim()];
+    const n = on[e.trim()];
     return "0" === n && (e => 2 === e.length && e.every((e => /^(正确|错误|对|错|是|否|T|F|true|false)$/i.test(e.trim()))))(t) ? "3" : n || "";
-  })(e, t) || typeMatch(e), getMosoteachQuestionElements = () => isMosoteachReviewUrl() ? z(location.pathname.endsWith("/index.php") ? ".topic-item" : ".quiz-topic-content") : isMosoteachLegacyQuizReplyUrl() ? z(".topic-item") : z(sn), getMosoteachLegacyTopics = () => {
+  })(e, t) || typeMatch(e), getMosoteachQuestionElements = () => isMosoteachReviewUrl() ? j(location.pathname.endsWith("/index.php") ? ".topic-item" : ".quiz-topic-content") : isMosoteachLegacyQuizReplyUrl() ? j(".topic-item") : j(cn), getMosoteachLegacyTopics = () => {
     var e, t;
-    const n = z("#app")[0], a = null == (t = null == (e = null == n ? void 0 : n.__vue__) ? void 0 : e.$data) ? void 0 : t.topics;
+    const n = j("#app")[0], a = null == (t = null == (e = null == n ? void 0 : n.__vue__) ? void 0 : e.$data) ? void 0 : t.topics;
     return Array.isArray(a) ? a : [];
   }, waitForMosoteachQuestionElements = async () => {
     for (let e = 0; e < 30; e++) {
@@ -11458,12 +11385,12 @@
         const t = getMosoteachTopicOptions(e, a.cleanOptions).sort().join("\n");
         return a.cleanText(e.subject || "") === r && t === i;
       }));
-    })(e.question, e.options, dn, hn);
+    })(e.question, e.options, fn, gn);
     if (!t) return;
     const n = ((e, t) => {
       const n = t.cleanOptions(getSortedOptions(e).map((e => e.content || "")));
       return Array.isArray(e.answers) && e.answers.length > 0 ? e.answers.map((e => n[e] || "")).filter(Boolean) : "TF" === e.type ? t.judgeAnswer(e.tfAnswer || "") : [];
-    })(t, hn);
+    })(t, gn);
     if (!n.length) return;
     const a = {
       type: e.type,
@@ -11473,30 +11400,30 @@
     };
     Answer.cacheAnswer(a);
   }, parseMosoteachDomQuestion = e => {
-    const t = z(e.html), n = t.find(".topic-subject").first().html(), a = t.find(rn);
+    const t = j(e.html), n = t.find(".topic-subject").first().html(), a = t.find(ln);
     if (!n || !a.length) return e;
-    e.question = hn.cleanText(n);
-    const r = a.map(((e, t) => z(t).find(".topic-answer").first().html() || z(t).html())).get();
-    return e.options = hn.cleanOptions(r), e.$options = (e => z(e.map(((e, t) => z(t).closest("label,.d-flex.align-start")[0] || t)).get()))(a), 
+    e.question = gn.cleanText(n);
+    const r = a.map(((e, t) => j(t).find(".topic-answer").first().html() || j(t).html())).get();
+    return e.options = gn.cleanOptions(r), e.$options = (e => j(e.map(((e, t) => j(t).closest("label,.d-flex.align-start")[0] || t)).get()))(a), 
     e.type = getMosoteachQuestionType(t.find(".v-chip__content").first().text(), e.options), 
     cacheMosoteachAnswer(e), e;
   }, parseMosoteachLegacyQuestion = (e, t) => {
-    const n = z(e.html), a = getMosoteachLegacyTopics()[t], r = n.find(on), i = r.map(((e, t) => z(t).html())).get();
-    if (a) e.question = hn.cleanText(a.subject || ""), e.options = ((e, t, n) => {
+    const n = j(e.html), a = getMosoteachLegacyTopics()[t], r = n.find(un), i = r.map(((e, t) => j(t).html())).get();
+    if (a) e.question = gn.cleanText(a.subject || ""), e.options = ((e, t, n) => {
       const a = n(t);
       return a.length ? a : getMosoteachTopicOptions(e || {}, n);
-    })(a, i, hn.cleanOptions), e.type = getMosoteachQuestionType(a.type, e.options); else {
+    })(a, i, gn.cleanOptions), e.type = getMosoteachQuestionType(a.type, e.options); else {
       const t = n.find(".t-subject").first().html();
-      e.question = hn.cleanText(t || e.question), e.options = hn.cleanOptions(i.length ? i : e.options), 
-      e.type = getMosoteachQuestionType(n.find(ln).first().text() || e.type, e.options);
+      e.question = gn.cleanText(t || e.question), e.options = gn.cleanOptions(i.length ? i : e.options), 
+      e.type = getMosoteachQuestionType(n.find(pn).first().text() || e.type, e.options);
     }
     return r.length && (e.$options = r), cacheMosoteachAnswer(e), e;
   }, watchMosoteachRouteChange = () => {
-    const e = G;
-    if (e[cn]) return;
-    e[cn] = true, e[un] = location.href;
+    const e = K;
+    if (e[dn]) return;
+    e[dn] = true, e[hn] = location.href;
     const checkRouteChange = () => {
-      e[un] !== location.href && (e[un] = location.href, clearTimeout(e[pn]), e[pn] = setTimeout((() => vuePageChange()), 100));
+      e[hn] !== location.href && (e[hn] = location.href, clearTimeout(e[mn]), e[mn] = setTimeout((() => vuePageChange()), 100));
     }, bindHistoryChange = e => {
       const t = history[e];
       history[e] = function(...e) {
@@ -11505,7 +11432,7 @@
       };
     };
     bindHistoryChange("pushState"), bindHistoryChange("replaceState"), window.addEventListener("popstate", (() => setTimeout(checkRouteChange, 0)));
-  }, mn = [ {
+  }, vn = [ {
     type: "hook",
     name: "云班课路由监听",
     match: () => "www.mosoteach.cn" === location.host,
@@ -11521,14 +11448,14 @@
     question: {
       html: getMosoteachQuestionElements,
       question: ".topic-subject,.t-subject",
-      options: on,
-      type: ln,
+      options: un,
+      type: pn,
       workType: "mosoteach",
       pageType: "mosoteach"
     },
     init: async () => {
-      if (await sleep(500), !isMosoteachAskUrl()) return dn = [], false;
-      return !!(await waitForMosoteachQuestionElements()) && (dn = isMosoteachQuizAnswerUrl() ? await (async () => {
+      if (await sleep(500), !isMosoteachAskUrl()) return fn = [], false;
+      return !!(await waitForMosoteachQuestionElements()) && (fn = isMosoteachQuizAnswerUrl() ? await (async () => {
         const e = getMosoteachQuizIds(), t = localStorage.getItem("teach_token") || "";
         if (!e || !t) return [];
         try {
@@ -11564,14 +11491,14 @@
       html: getMosoteachQuestionElements,
       question: ".topic-subject,.t-subject",
       options: ".topic-answer,.opt-content",
-      type: ln,
+      type: pn,
       workType: "mosoteach",
       pageType: "mosoteach"
     },
     init: waitForMosoteachQuestionElements,
     answerHook: e => {
       var t, n;
-      const a = e.html, r = a.matches(".topic-item"), i = a.querySelector(r ? ".t-subject" : ".topic-subject"), s = hn.cleanText((null == i ? void 0 : i.innerHTML) || ""), o = getMosoteachQuestionType((null == (t = a.querySelector(r ? ".t-type" : ".v-chip__content")) ? void 0 : t.textContent) || "");
+      const a = e.html, r = a.matches(".topic-item"), i = a.querySelector(r ? ".t-subject" : ".topic-subject"), s = gn.cleanText((null == i ? void 0 : i.innerHTML) || ""), o = getMosoteachQuestionType((null == (t = a.querySelector(r ? ".t-type" : ".v-chip__content")) ? void 0 : t.textContent) || "");
       if (!s || ![ "0", "1", "3" ].includes(o)) return null;
       const l = Array.from(a.querySelectorAll(r ? ".answer-l" : ".label")).filter((e => {
         var t;
@@ -11617,12 +11544,12 @@
         answer: g
       } : null;
     }
-  } ], fn = ".store-question-item-container", buttonCount = e => z("button").filter(((t, n) => {
+  } ], yn = ".store-question-item-container", buttonCount = e => j("button").filter(((t, n) => {
     var a;
     return (null == (a = n.textContent) ? void 0 : a.trim()) === e;
   })).length, paperState = e => "https://www.learnin.com.cn" === location.origin && "/user/" === location.pathname && /^#\/user\/student\/course\/[a-f0-9]{32}\/topic\/[a-f0-9]{32}\/do$/.test(location.hash) && (e ? 0 === buttonCount("提交作业") && 0 === buttonCount("保存并离开") && 1 === buttonCount("关闭") && isExist(".question-answer-exhibition") : 1 === buttonCount("提交作业") && 1 === buttonCount("保存并离开") && !isExist(".question-answer-exhibition")), waitPaper = async () => {
     try {
-      return await waitUntil((() => isExist(fn)), {
+      return await waitUntil((() => isExist(yn)), {
         timeout: 1e4
       }), !0;
     } catch {
@@ -11633,28 +11560,28 @@
   function parseItem$1(e, t) {
     var n;
     if (!paperState(t)) return null;
-    const a = z(e.html), r = a.find(">.item-question-header>.header-left"), i = null == (n = r.text().match(/【(.+)】/)) ? void 0 : n[1], s = "单选题" === i ? "0" : "多选题" === i ? "1" : "判断题" === i ? "3" : null, o = a.find(">.item-question-body>.question-title>div:first-child"), l = a.find(".question-info>.question-option-list>.option-item");
+    const a = j(e.html), r = a.find(">.item-question-header>.header-left"), i = null == (n = r.text().match(/【(.+)】/)) ? void 0 : n[1], s = "单选题" === i ? "0" : "多选题" === i ? "1" : "判断题" === i ? "3" : null, o = a.find(">.item-question-body>.question-title>div:first-child"), l = a.find(".question-info>.question-option-list>.option-item");
     if (!s || 1 !== r.length || 1 !== o.length || l.length < 2 || l.length > 26 || "3" === s && 2 !== l.length) return null;
     const c = [], u = [], p = [];
     for (const h of l.toArray()) {
-      const e = z(h), n = e.find(">.option-index"), a = e.find(">.option-content>div:first-child"), r = n.text().trim();
+      const e = j(h), n = e.find(">.option-index"), a = e.find(">.option-content>div:first-child"), r = n.text().trim();
       if (1 !== n.length || 1 !== a.length || !t && !n.hasClass("can-do") || !("3" === s ? /^[TF]$/ : /^[A-Z]$/).test(r)) return null;
       c.push(n[0]), p.push(r), u.push(removeHtml(a.html()) ?? "");
     }
     const d = titleClean(removeHtml(o.html()) ?? "");
     return !d || u.some((e => !e)) || new Set(u).size !== u.length || new Set(p).size !== p.length ? null : (e.question = d, 
-    e.type = s, e.options = "3" === s ? [] : u, e.$options = z(c), {
+    e.type = s, e.options = "3" === s ? [] : u, e.$options = j(c), {
       item: e,
       codes: p,
       options: u
     });
   }
 
-  const gn = [ {
+  const wn = [ {
     type: "hook",
     name: "hook",
     match: "www.learnin.com.cn" === location.host,
-    main: () => observeVuePageChange(z("#app")[0], (() => `${location.href}:${buttonCount("提交作业")}:${z(fn).length}`))
+    main: () => observeVuePageChange(j("#app")[0], (() => `${location.href}:${buttonCount("提交作业")}:${j(yn).length}`))
   }, {
     type: "ask",
     name: "learnin答题",
@@ -11662,7 +11589,7 @@
     match: () => paperState(false),
     types: [ "0", "1", "3" ],
     question: {
-      html: fn,
+      html: yn,
       question: ".question-title>div:first-child",
       options: ".question-info>.question-option-list>.option-item>.option-content>div:first-child",
       type: ".item-question-header>.header-left",
@@ -11680,7 +11607,7 @@
     name: "learnin收录",
     match: () => paperState(true),
     question: {
-      html: fn,
+      html: yn,
       question: ".question-title>div:first-child",
       options: ".question-info>.question-option-list>.option-item>.option-content>div:first-child",
       type: ".item-question-header>.header-left",
@@ -11691,7 +11618,7 @@
     answerHook: e => {
       const t = parseItem$1(e, true);
       if (!t) return null;
-      const n = z(e.html).find(".question-answer-exhibition>.topic-teacher-check-content").filter(((e, t) => "参考答案" === z(t).find(".content-title>span").first().text().trim()));
+      const n = j(e.html).find(".question-answer-exhibition>.topic-teacher-check-content").filter(((e, t) => "参考答案" === j(t).find(".content-title>span").first().text().trim()));
       let a;
       if (n.length) {
         const e = n.find(".check-content>.answer-content"), t = e.text().trim();
@@ -11699,7 +11626,7 @@
         a = t.split("、");
       } else a = function(e, t) {
         var n;
-        const a = z(e.html).find(">.item-question-header>.header-right"), r = a.children("i"), i = a.children("span.student-score"), s = a.children("span:not(.student-score)"), o = i.text().trim(), l = null == (n = s.text().trim().match(/^\/\s*(\d+(?:\.\d+)?)\s*分$/)) ? void 0 : n[1];
+        const a = j(e.html).find(">.item-question-header>.header-right"), r = a.children("i"), i = a.children("span.student-score"), s = a.children("span:not(.student-score)"), o = i.text().trim(), l = null == (n = s.text().trim().match(/^\/\s*(\d+(?:\.\d+)?)\s*分$/)) ? void 0 : n[1];
         if (1 !== a.length || 1 !== r.length || !r.is(".right:not(.wrong)") || 1 !== i.length || 1 !== s.length || !/^\d+(?:\.\d+)?$/.test(o) || !l || !Number.isFinite(Number(o)) || Number(o) <= 0 || Number(o) !== Number(l) || e.$options.is(".can-do")) return [];
         const c = t.filter(((t, n) => e.$options.eq(n).hasClass("active")));
         return "1" === e.type && c.length < 2 ? [] : c;
@@ -11714,12 +11641,12 @@
       } else e.answer = r;
       return e;
     }
-  } ], vn = [ {
+  } ], bn = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("ouchn.edu.cn"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => getUrl()));
+      observeVuePageChange(j("#app")[0], (() => getUrl()));
     }
   }, {
     type: "ask",
@@ -11760,21 +11687,21 @@
       }));
     },
     answerHook: e => {
-      const t = z(e.html).find('.rightAndWrong>span:contains("正确答案")').text().replace("正确答案：", "").trim(), n = e.options;
+      const t = j(e.html).find('.rightAndWrong>span:contains("正确答案")').text().replace("正确答案：", "").trim(), n = e.options;
       let a = [];
       return t.split("").forEach((e => {
         a.push(n[e.charCodeAt(0) - 65]);
       })), 1 == a.length ? e.type = "0" : e.type = "1", e.answer = a, e;
     }
-  } ], yn = [ {
+  } ], xn = [ {
     type: "hook",
     name: "mooc",
     match: "www.icourse163.org" === location.host,
     main: e => {
-      observeVuePageChange(z("#courseLearn-inner-box")[0], (() => z("#courseLearn-inner-box > div:eq(0)").attr("class")), {
+      observeVuePageChange(j("#courseLearn-inner-box")[0], (() => j("#courseLearn-inner-box > div:eq(0)").attr("class")), {
         beforeChange: async e => {
           "homework-detail-container" === e && await waitUntil((function() {
-            return 0 === z(".el-loading-mask").length;
+            return 0 === j(".el-loading-mask").length;
           }));
         }
       });
@@ -11795,14 +11722,14 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return z(".u-questionItem").length, 0 !== z(".u-questionItem").length;
+        return j(".u-questionItem").length, 0 !== j(".u-questionItem").length;
       }));
     },
     ischecked: readOptionChecked,
     isMultipleChecked: readCheckboxState,
     questionHook: (e, t) => {
-      z(e.html).find(".qaCate.j-qacate.f-fl > span:eq(0)").attr("class");
-      const n = G.learnUtilQuestionList[t];
+      j(e.html).find(".qaCate.j-qacate.f-fl > span:eq(0)").attr("class");
+      const n = K.learnUtilQuestionList[t];
       switch (e.question = removeHtml(n.title), e.options = n.options.map((e => removeHtml(e.content))), 
       n.type) {
        case 1:
@@ -11829,15 +11756,15 @@
     setAnswer: e => {
       switch (e.type) {
        case "2":
-        return z(e.html).find(".u-baseinputui>textarea").each(((t, n) => {
-          z(n).val(e.answer[t]), z(n).focus(), z(n).blur();
+        return j(e.html).find(".u-baseinputui>textarea").each(((t, n) => {
+          j(n).val(e.answer[t]), j(n).focus(), j(n).blur();
         })), false;
 
        case "3":
         let t = e.answer;
-        return z(e.html).find("ul.choices>li").each(((e, n) => {
-          isTrue(t) && z(n).find(".u-icon-correct").length > 0 && z(n).find("input").click(), 
-          isFalse(t) && z(n).find(".u-icon-wrong").length > 0 && z(n).find("input").click();
+        return j(e.html).find("ul.choices>li").each(((e, n) => {
+          isTrue(t) && j(n).find(".u-icon-correct").length > 0 && j(n).find("input").click(), 
+          isFalse(t) && j(n).find(".u-icon-wrong").length > 0 && j(n).find("input").click();
         })), false;
       }
       return true;
@@ -11856,11 +11783,11 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return z(".u-questionItem").length, 0 !== z(".u-questionItem").length;
+        return j(".u-questionItem").length, 0 !== j(".u-questionItem").length;
       }));
     },
     answerHook: (e, t) => {
-      const n = G.learnUtilQuestionList[t];
+      const n = K.learnUtilQuestionList[t];
       e.question = removeHtml(n.title);
       let a = [], r = [];
       switch (n.options.forEach((e => {
@@ -11887,7 +11814,7 @@
       }
       return e;
     }
-  } ], bn = [ {
+  } ], kn = [ {
     host: "swufe-online.com",
     display: "西财在线",
     key: "swufe"
@@ -11895,19 +11822,19 @@
     host: "jsnu.edu.cn",
     display: "江苏师大",
     key: "jsnu"
-  } ], matchSite = () => bn.find((e => location.host.includes(e.host))), siteDisplay = () => {
+  } ], matchSite = () => kn.find((e => location.host.includes(e.host))), siteDisplay = () => {
     var e;
     return (null == (e = matchSite()) ? void 0 : e.display) ?? "learnspace";
   }, siteKey = () => {
     var e;
     return (null == (e = matchSite()) ? void 0 : e.key) ?? "learnspace";
-  }, wn = [ "learnspace/course/test/coursewareTest_intoRedoTestPage.action", "learnspace/learn/learn/templateeight/index.action", "learnspace/course/test/coursewareTest_intoTestPage.action" ], xn = [ "learnspace/course/test/coursewareTest_intoTestAnswerPage.action", "learnspace/learn/learn/templateeight/index.action" ], pathHit = e => e.some((e => location.href.includes(e))), titleCleanup = e => e.replace(/^[.*?]\s*/, "").replace(/^【.*?】\s*/, "").replace(/\s*（\d+\.\d+分）$/, "").replace(/^\d+\./, "").trim().replace(/^\d+．/, "").trim().replace(/^\d+ ./, "").trim(), kn = [ {
+  }, qn = [ "learnspace/course/test/coursewareTest_intoRedoTestPage.action", "learnspace/learn/learn/templateeight/index.action", "learnspace/course/test/coursewareTest_intoTestPage.action" ], An = [ "learnspace/course/test/coursewareTest_intoTestAnswerPage.action", "learnspace/learn/learn/templateeight/index.action" ], pathHit = e => e.some((e => location.href.includes(e))), titleCleanup = e => e.replace(/^[.*?]\s*/, "").replace(/^【.*?】\s*/, "").replace(/\s*（\d+\.\d+分）$/, "").replace(/^\d+\./, "").trim().replace(/^\d+．/, "").trim().replace(/^\d+ ./, "").trim(), _n = [ {
     type: "ask",
     get name() {
       return `${siteDisplay()}答题`;
     },
     tips: "",
-    match: () => Boolean(matchSite()) && pathHit(wn),
+    match: () => Boolean(matchSite()) && pathHit(qn),
     types: [ "0", "1", "3" ],
     question: {
       html: ".bank_test > .test_item",
@@ -11928,9 +11855,9 @@
     },
     ischecked: readOptionChecked,
     questionHook: e => {
-      const t = z(e.html).find(".test_item_tit").clone();
+      const t = j(e.html).find(".test_item_tit").clone();
       if (t.find(".tipNodo").remove(), e.question = removeHtml(t.html()), e.question = titleClean(e.question), 
-      e.type = typeMatch(z(e.html).prevAll(".test_item_type").first().text()), e.question = titleCleanup(e.question), 
+      e.type = typeMatch(j(e.html).prevAll(".test_item_type").first().text()), e.question = titleCleanup(e.question), 
       e.options = removeStartChar(e.options), "3" === e.type) e.options = [];
       return e;
     }
@@ -11939,7 +11866,7 @@
     get name() {
       return `${siteDisplay()}阶段测验收录`;
     },
-    match: () => Boolean(matchSite()) && pathHit(xn),
+    match: () => Boolean(matchSite()) && pathHit(An),
     question: {
       html: ".bank_test > .test_item",
       question: ".test_item_tit",
@@ -11954,9 +11881,9 @@
     },
     init: async () => {},
     answerHook: e => {
-      e.type = typeMatch(z(e.html).prevAll(".test_item_type").first().text()), e.question = titleCleanup(e.question), 
+      e.type = typeMatch(j(e.html).prevAll(".test_item_type").first().text()), e.question = titleCleanup(e.question), 
       e.options = removeStartChar(e.options);
-      const t = z(e.html).find(".test_item_key_tit").text().replace("参考答案：", "").trim();
+      const t = j(e.html).find(".test_item_key_tit").text().replace("参考答案：", "").trim();
       switch (e.type) {
        case "0":
        case "1":
@@ -11989,19 +11916,19 @@
       if (await waitUntil((function() {
         return isExist(".timu_title");
       })), !document.body.innerHTML.includes("提交答题后显示")) return false;
-      z(".layui-tab-title>li").off("click.aah").on("click.aah", (function() {
+      j(".layui-tab-title>li").off("click.aah").on("click.aah", (function() {
         vuePageChange();
       }));
     },
     ischecked: readOptionChecked,
     questionHook: (e, t) => {
-      const n = z(e.html).attr("id");
-      return e.type = typeMatch(z(".layui-this").text()), e.question = removeHtml(z(e.html).html()), 
-      e.options = z(`#${n}`).map((function() {
-        let t = [], n = z(this).next(), a = [];
+      const n = j(e.html).attr("id");
+      return e.type = typeMatch(j(".layui-this").text()), e.question = removeHtml(j(e.html).html()), 
+      e.options = j(`#${n}`).map((function() {
+        let t = [], n = j(this).next(), a = [];
         for (;n.length && n.hasClass("question-item-opt"); ) a.push(removeHtml(n[0].outerHTML)), 
         t.push(n), n = n.next();
-        return e.$options = z(t.map((e => e[0]))).find("label"), a;
+        return e.$options = j(t.map((e => e[0]))).find("label"), a;
       })).get(), e.options = removeStartChar(e.options), e;
     }
   }, {
@@ -12020,22 +11947,22 @@
       if (await waitUntil((function() {
         return isExist(".timu_title");
       })), document.body.innerHTML.includes("提交答题后显示")) return false;
-      z(".layui-tab-title>li").off("click.aah").on("click.aah", (function() {
+      j(".layui-tab-title>li").off("click.aah").on("click.aah", (function() {
         vuePageChange();
       }));
     },
     answerHook: e => {
-      const t = z(e.html).attr("id");
-      switch (e.type = typeMatch(z(".layui-this").text()), e.question = removeHtml(z(e.html).html()), 
-      e.options = z(`#${t}`).map((function() {
-        let t = [], n = z(this).next(), a = [];
+      const t = j(e.html).attr("id");
+      switch (e.type = typeMatch(j(".layui-this").text()), e.question = removeHtml(j(e.html).html()), 
+      e.options = j(`#${t}`).map((function() {
+        let t = [], n = j(this).next(), a = [];
         for (;n.length && n.hasClass("question-item-opt"); ) a.push(removeHtml(n[0].outerHTML)), 
         t.push(n), n = n.next();
-        return e.$options = z(t.map((e => e[0]))).find("label"), a;
+        return e.$options = j(t.map((e => e[0]))).find("label"), a;
       })).get(), e.options = removeStartChar(e.options), e.type) {
        case "0":
        case "1":
-        const n = z(`#${t}`).nextAll(".ans").first().find("span:eq(0)").text();
+        const n = j(`#${t}`).nextAll(".ans").first().find("span:eq(0)").text();
         e.answer = n.trim().split("").map((t => {
           let n = t.charCodeAt() - 65;
           return e.options[n];
@@ -12043,13 +11970,13 @@
         break;
 
        case "3":
-        e.answer = judgeAnswer(z(`#${t}`).nextAll(".ans").first().find("span:eq(0)").text().trim()), 
+        e.answer = judgeAnswer(j(`#${t}`).nextAll(".ans").first().find("span:eq(0)").text().trim()), 
         e.options = [];
         break;
 
        case "7":
        case "4":
-        e.answer = removeHtml(z(`#${t}`).nextAll(".ans").first().html()).replace("正确答案：", "").trim(), 
+        e.answer = removeHtml(j(`#${t}`).nextAll(".ans").first().html()).replace("正确答案：", "").trim(), 
         e.options = [];
         break;
 
@@ -12058,7 +11985,7 @@
       }
       return e;
     }
-  } ], qn = [ {
+  } ], Cn = [ {
     type: "ask",
     name: "重庆法治考试答题",
     tips: "本平台无答案收录，需要自行补充题库，建议使用题库导入功能",
@@ -12078,22 +12005,22 @@
       }));
     },
     toquestion: e => {
-      z(`#question_card button:eq(${e})`).click();
+      j(`#question_card button:eq(${e})`).click();
     },
     ischecked: e => e.find("div").hasClass("checked"),
     questionHook: e => {
-      const t = z(e.html).find(".badge.badge-danger").text();
+      const t = j(e.html).find(".badge.badge-danger").text();
       if (e.type = typeMatch(t), e.question = e.question.replace(/\u206B/g, "").trim(), 
       e.options = e.options.map((e => e.replace(/\u206B/g, "").trim())), "3" === e.type) e.options = [];
       return e;
     }
-  } ], isOlearnHost = () => location.host.includes("telfri-edu.com") || "cjzzxylearning.o-learn.cn" === location.host, isHomeworkRoute = e => "cjzzxylearning.o-learn.cn" === location.host ? "/student/" === location.pathname && new RegExp(`^#/course/[A-Za-z0-9_-]+/learn/(?:outline/)?homework/${e}/[A-Za-z0-9_-]+$`).test(location.hash) : new RegExp(`/learn/(?:outline/)?homework/${e}/`).test(location.href), An = ".topic-group>.topic-container", _n = [ "0", "1", "3" ], topicType = e => typeMatch(z(e).prevAll(".topic-title").first().find(".title-bold").text().trim()), waitTextPaper = async () => (await waitUntil((() => isExist(An) || isExist(".card-all-topic-container"))), 
-  !!isExist(An) || (addLog("O-Learn 文档型作业题面不在页面内，暂不支持答题与收录", "warning"), false)), Cn = [ {
+  } ], isOlearnHost = () => location.host.includes("telfri-edu.com") || "cjzzxylearning.o-learn.cn" === location.host, isHomeworkRoute = e => "cjzzxylearning.o-learn.cn" === location.host ? "/student/" === location.pathname && new RegExp(`^#/course/[A-Za-z0-9_-]+/learn/(?:outline/)?homework/${e}/[A-Za-z0-9_-]+$`).test(location.hash) : new RegExp(`/learn/(?:outline/)?homework/${e}/`).test(location.href), Sn = ".topic-group>.topic-container", Tn = [ "0", "1", "3" ], topicType = e => typeMatch(j(e).prevAll(".topic-title").first().find(".title-bold").text().trim()), waitTextPaper = async () => (await waitUntil((() => isExist(Sn) || isExist(".card-all-topic-container"))), 
+  !!isExist(Sn) || (addLog("O-Learn 文档型作业题面不在页面内，暂不支持答题与收录", "warning"), false)), In = [ {
     type: "hook",
     name: "hook",
     match: isOlearnHost(),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => getUrl()));
+      observeVuePageChange(j("#app")[0], (() => getUrl()));
     }
   }, {
     type: "ask",
@@ -12111,8 +12038,8 @@
     },
     init: waitTextPaper,
     ischecked: e => e.hasClass("is-active") || e.hasClass("is-checked"),
-    questionHook: e => (e.$options = z(e.html).find(".topic-answer .radio-wrap>label"), 
-    e.type = topicType(e.html), _n.includes(e.type) && (e.$options.length < 2 || e.$options.length !== e.options.length || e.$options.toArray().some((t => {
+    questionHook: e => (e.$options = j(e.html).find(".topic-answer .radio-wrap>label"), 
+    e.type = topicType(e.html), Tn.includes(e.type) && (e.$options.length < 2 || e.$options.length !== e.options.length || e.$options.toArray().some((t => {
       const n = t.querySelectorAll("input");
       return 1 !== n.length || t.control !== n[0] || n[0].disabled || n[0].type !== ("1" === e.type ? "checkbox" : "radio");
     }))) ? null : e)
@@ -12131,25 +12058,25 @@
     init: waitTextPaper,
     answerHook: e => {
       e.type = topicType(e.html);
-      const t = z(e.html).find(".topic-answer .radio-wrap>label input").map(((e, t) => t.value)).get(), n = z(e.html).find(".standard-answer>.analysis-text"), a = (1 === n.length ? n.text().trim() : "").split("");
-      if (!_n.includes(e.type) || !e.question || t.length < 2 || t.length !== e.options.length || t.some((e => !/^[A-Z]$/.test(e))) || new Set(t).size !== t.length || e.options.some((e => !e)) || new Set(e.options).size !== e.options.length || !a.length || new Set(a).size !== a.length || "1" !== e.type && 1 !== a.length) return null;
+      const t = j(e.html).find(".topic-answer .radio-wrap>label input").map(((e, t) => t.value)).get(), n = j(e.html).find(".standard-answer>.analysis-text"), a = (1 === n.length ? n.text().trim() : "").split("");
+      if (!Tn.includes(e.type) || !e.question || t.length < 2 || t.length !== e.options.length || t.some((e => !/^[A-Z]$/.test(e))) || new Set(t).size !== t.length || e.options.some((e => !e)) || new Set(e.options).size !== e.options.length || !a.length || new Set(a).size !== a.length || "1" !== e.type && 1 !== a.length) return null;
       const r = a.map((n => e.options[t.indexOf(n)]));
       return r.some((e => void 0 === e)) ? null : "3" === e.type ? (e.options = [], e.answer = judgeAnswer(r[0]), 
       e.answer.length ? e : null) : (e.answer = r, e);
     }
-  } ], Sn = [ {
+  } ], En = [ {
     type: "hook",
     name: "hook",
     match: () => location.host.includes("yxbyun.com") && !location.host.includes("yxb4student"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => z("#app")[0].__vue__.$route.path));
+      observeVuePageChange(j("#app")[0], (() => j("#app")[0].__vue__.$route.path));
     }
   }, {
     type: "hook",
     name: "亿学宝新版hook",
     match: () => location.host.includes("yxb4student.yxbyun.com"),
     main: e => {
-      z("#app")[0] && observeVuePageChange(z("#app")[0], (() => z(".danxuan .tm").map(((e, t) => t.id)).get().join(",")));
+      j("#app")[0] && observeVuePageChange(j("#app")[0], (() => j(".danxuan .tm").map(((e, t) => t.id)).get().join(",")));
     }
   }, {
     type: "save",
@@ -12170,7 +12097,7 @@
     },
     answerHook: e => {
       var t;
-      const n = z(e.html).find("div:eq(0)")[0].__vue__, a = (null == (t = n.pagerData) ? void 0 : t.question) || n.smallPaper.questionTopic;
+      const n = j(e.html).find("div:eq(0)")[0].__vue__, a = (null == (t = n.pagerData) ? void 0 : t.question) || n.smallPaper.questionTopic;
       return e.type = typeMatch(n.queTypeName), e.question = titleClean(removeHtml(a.questionTitle)), 
       e.options = (a.optionList || a.questionOptionList).map((e => removeHtml(e.questionContent))), 
       [ "0", "1", "3" ].includes(e.type) && (e.answer = a.questionAnswer.split(",").map((t => e.options[t.charCodeAt(0) - 65]))), 
@@ -12199,12 +12126,12 @@
       }
     },
     answerHook: e => {
-      const t = z(e.html);
+      const t = j(e.html);
       e.type = typeMatch(t.find(".tx").text()), e.question = titleClean(removeHtml(t.find(".tm").html())), 
-      e.options = e.$options.map(((e, t) => removeHtml(z(t).siblings(".xxnr").html()))).get();
+      e.options = e.$options.map(((e, t) => removeHtml(j(t).siblings(".xxnr").html()))).get();
       let n = "";
       t.find(".yuejuanqu > div").each(((e, t) => {
-        const a = removeHtml(z(t).html());
+        const a = removeHtml(j(t).html());
         a.startsWith("答案：") && (n = a.replace("答案：", "").trim());
       }));
       const lettersToOptions2 = () => (n.match(/[A-Za-z]/g) || []).map((t => e.options[t.toUpperCase().charCodeAt(0) - 65])).filter((e => null != e && "" !== e));
@@ -12247,7 +12174,7 @@
     ischecked: e => e.hasClass("active"),
     questionHook: e => {
       var t;
-      const n = z(e.html).find("div:eq(0)")[0].__vue__, a = (null == (t = n.pagerData) ? void 0 : t.question) || n.smallPaper.questionTopic;
+      const n = j(e.html).find("div:eq(0)")[0].__vue__, a = (null == (t = n.pagerData) ? void 0 : t.question) || n.smallPaper.questionTopic;
       if (e.type = typeMatch(n.queTypeName), e.question = titleClean(removeHtml(a.questionTitle)), 
       e.options = (a.optionList || a.questionOptionList).map((e => removeHtml(e.questionContent))), 
       "3" === e.type) e.options = [];
@@ -12257,8 +12184,8 @@
       if ("3" === e.type) {
         let t = e.answer;
         return e.ques.$options.each(((e, n) => {
-          isTrue(t) && isTrue(removeHtml(z(n).parent().html())) && z(n).click(), isFalse(t) && isFalse(removeHtml(z(n).parent().html())) && z(n).click(), 
-          removeHtml(z(n).parent().html());
+          isTrue(t) && isTrue(removeHtml(j(n).parent().html())) && j(n).click(), isFalse(t) && isFalse(removeHtml(j(n).parent().html())) && j(n).click(), 
+          removeHtml(j(n).parent().html());
         })), false;
       }
       return true;
@@ -12282,24 +12209,24 @@
       }));
     },
     ischecked: e => e.hasClass("active"),
-    questionHook: e => (e.type = typeMatch(z(e.html).find(".tx").text()), e.options = e.$options.map(((e, t) => removeHtml(z(t).siblings(".xxnr").html()))).get(), 
+    questionHook: e => (e.type = typeMatch(j(e.html).find(".tx").text()), e.options = e.$options.map(((e, t) => removeHtml(j(t).siblings(".xxnr").html()))).get(), 
     "3" === e.type && (e.options = []), e),
     setAnswer: e => {
       if ("3" === e.type) {
         const t = e.answer;
         return e.ques.$options.each(((e, n) => {
-          const a = removeHtml(z(n).siblings(".xxnr").html());
-          isTrue(t) && isTrue(a) && z(n).click(), isFalse(t) && isFalse(a) && z(n).click();
+          const a = removeHtml(j(n).siblings(".xxnr").html());
+          isTrue(t) && isTrue(a) && j(n).click(), isFalse(t) && isFalse(a) && j(n).click();
         })), false;
       }
       return true;
     }
-  } ], Tn = [ {
+  } ], Un = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("wdjycj.com") || location.host.includes("iwdjy.com"),
     main: e => {
-      observeVuePageChange(z("#app")[0], (() => getUrl()));
+      observeVuePageChange(j("#app")[0], (() => getUrl()));
     }
   }, {
     type: "save",
@@ -12319,17 +12246,17 @@
       }));
       let e = [];
       try {
-        z(".exam-html")[0].__vue__.test.lists.forEach(((t, n) => {
+        j(".exam-html")[0].__vue__.test.lists.forEach(((t, n) => {
           t.question_lists.forEach(((t, n) => {
             e.push(t);
           }));
         }));
       } catch (t) {}
-      G.ques = e;
+      K.ques = e;
     },
     answerHook: (e, t) => {
       var n;
-      const a = G.ques[t], r = [];
+      const a = K.ques[t], r = [];
       switch (e.question = titleClean(removeHtml(a.content)), e.options = (null == (n = a.appanswer) ? void 0 : n.map((e => {
         const t = removeHtml(e.text);
         return e.right && r.push(t), removeHtml(t);
@@ -12379,15 +12306,15 @@
       }));
     },
     toquestion: e => {
-      z(`.card-box .bj:eq(${e})`).click();
+      j(`.card-box .bj:eq(${e})`).click();
     },
-    ischecked: e => z(e).find("input").prop("checked"),
+    ischecked: e => j(e).find("input").prop("checked"),
     questionHook: (e, t) => {
       e.options = removeOptionsStartChar(e.options);
-      const n = z(e.html).find(".st-title").clone();
-      z(n).find("strong").remove(), e.question = removeHtml(z(n).html());
-      let a = z(e.html).prevAll(".title").first().text().trim();
-      return e.type = typeMatch(a), e.$options = z(e.html).find(".answer-box>.answer>label"), 
+      const n = j(e.html).find(".st-title").clone();
+      j(n).find("strong").remove(), e.question = removeHtml(j(n).html());
+      let a = j(e.html).prevAll(".title").first().text().trim();
+      return e.type = typeMatch(a), e.$options = j(e.html).find(".answer-box>.answer>label"), 
       e;
     },
     setAnswer: e => {
@@ -12396,8 +12323,8 @@
        case "5":
        case "6":
        case "7":
-        return z(e.html).find(".answer-text>div")[0].__vue__.msg.yourAnswer = e.answer[0], 
-        z(e.html).find(".quill-editor").map(((t, n) => {
+        return j(e.html).find(".answer-text>div")[0].__vue__.msg.yourAnswer = e.answer[0], 
+        j(e.html).find(".quill-editor").map(((t, n) => {
           n.__vue__.value = e.answer[t];
         })), false;
 
@@ -12407,14 +12334,14 @@
           true;
           return false;
         };
-        const t = z(e.html).find("span.bj input").attr("name");
-        return setYourAnswerById(z(".exam-html")[0].__vue__.answerCard, Number(t), e.answer), 
+        const t = j(e.html).find("span.bj input").attr("name");
+        return setYourAnswerById(j(".exam-html")[0].__vue__.answerCard, Number(t), e.answer), 
         e.answer, false;
       }
       return true;
     }
   } ], cleanOptionText = e => e.replace(/&nbsp;/g, " ").replace(/（您的选择）/g, "").replace(/（正确答案）/g, "").replace(/^\s*[A-Z]\s*[\.、．]\s*/, "").replace(/\s+/g, " ").trim(), getSectionType = e => {
-    const t = z(e)[0];
+    const t = j(e)[0];
     if (!t) return typeMatch("");
     const n = (t.closest(".exam-section") || document).querySelectorAll(".section-title, .exam-title");
     let a = "";
@@ -12424,7 +12351,7 @@
       a = e.textContent || "";
     }
     return typeMatch(a);
-  }, In = [ {
+  }, Pn = [ {
     type: "ask",
     name: "武汉理工继续教育答题",
     tips: "武汉理工继续教育仅支持选择、判断题其他题型暂不支持，若有需要请反馈给作者",
@@ -12439,7 +12366,7 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".question-item").length;
+        return 0 !== j(".question-item").length;
       }));
     },
     ischecked: e => e.find("input").is(":checked"),
@@ -12447,7 +12374,7 @@
       e.question = titleClean(e.question), e.question = e.question.replace(/^\d+\s*[、.）)]/, "").trim();
       const t = [];
       return e.$options.each(((e, n) => {
-        const a = z(n).clone();
+        const a = j(n).clone();
         a.find(".el-radio__input, .el-checkbox__input, input").remove(), t.push(cleanOptionText(a.text()));
       })), e.options = t, e.type = getSectionType(e.html), e.type, e;
     }
@@ -12465,23 +12392,23 @@
     },
     init: async () => {
       await waitUntil((function() {
-        return 0 !== z(".question-item").length && 0 !== z(".question-item .correct-answer, .question-item .option-item.correct").length;
+        return 0 !== j(".question-item").length && 0 !== j(".question-item .correct-answer, .question-item .option-item.correct").length;
       }));
     },
     answerHook: e => {
       e.question = titleClean(e.question), e.question = e.question.replace(/^\d+\s*[、.）)]/, "").trim();
       const t = [];
       e.$options.each(((e, n) => {
-        const a = z(n).clone();
+        const a = j(n).clone();
         a.find(".option-label, .user-choice, .correct-answer").remove(), t.push(cleanOptionText(a.text()));
       })), e.options = t, e.type = getSectionType(e.html);
       const n = [];
       return e.$options.each(((t, a) => {
-        (z(a).hasClass("correct") || z(a).find(".correct-answer").length > 0) && n.push(e.options[t]);
+        (j(a).hasClass("correct") || j(a).find(".correct-answer").length > 0) && n.push(e.options[t]);
       })), "3" === e.type ? (e.answer = n.length ? n[0] : "", e.options = []) : e.answer = n, 
       e;
     }
-  } ], En = [ {
+  } ], $n = [ {
     type: "save",
     name: "东北财经大学成教收录",
     match: () => location.host.includes("dufe.edu.cn") && (location.href.includes("/HomeWorkPaper") || location.href.includes("/HomeWorkHistoryPaper") || location.href.includes("/ExercisesPaper")),
@@ -12569,7 +12496,7 @@
     },
     setAnswer: e => {
       if ("4" === e.type) {
-        const t = z(e.html).find("textarea")[0];
+        const t = j(e.html).find("textarea")[0];
         return t._ms_context_._answer = e.answer[0], t._ms_context_._save(), false;
       }
       return true;
@@ -12615,21 +12542,21 @@
     },
     setAnswer: e => {
       if ("4" === e.type) {
-        const t = z(e.html).find("textarea")[0];
+        const t = j(e.html).find("textarea")[0];
         return t._ms_context_._answer = e.answer[0], t._ms_context_._save(), false;
       }
       return true;
     }
-  } ], Un = {
+  } ], Ln = {
     single: "0",
     multiple: "1",
     judge: "3"
-  }, parseCfyOptions = e => JSON.parse(e).map((e => removeHtml(e.content))), Pn = [ {
+  }, parseCfyOptions = e => JSON.parse(e).map((e => removeHtml(e.content))), Mn = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("lygtc.edu.cn") || location.host.includes("cfyedu.com"),
     main: () => {
-      observeVuePageChange(z("#app")[0], (() => z("#app")[0].__vue__.$route.path));
+      observeVuePageChange(j("#app")[0], (() => j("#app")[0].__vue__.$route.path));
     }
   }, {
     type: "save",
@@ -12644,13 +12571,13 @@
       pageType: "cfy"
     },
     init: async () => {
-      await waitUntil((() => 0 !== z(".questions>div>div[id],.question>div>div[id]").length));
+      await waitUntil((() => 0 !== j(".questions>div>div[id],.question>div>div[id]").length));
     },
     answerHook: e => {
-      const t = z(e.html).find(">div")[0].__vue__.question;
+      const t = j(e.html).find(">div")[0].__vue__.question;
       return e.question = titleClean(removeHtml(t.title)), e.options = parseCfyOptions(t.options), 
       e.answer = t.answer.split("").map((t => e.options[t.charCodeAt(0) - 65])).filter(Boolean), 
-      e.type = Un[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
+      e.type = Ln[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
       t.type, e;
     }
   }, {
@@ -12658,7 +12585,7 @@
     name: "春风雨答题",
     tips: "",
     match: () => location.host.includes("lygtc.edu.cn") && location.href.includes("/student/#/my-study/homework"),
-    types: Object.values(Un),
+    types: Object.values(Ln),
     question: {
       html: ".question>div>div[id]",
       question: ".question-title>.title",
@@ -12668,13 +12595,13 @@
       pageType: "cfy"
     },
     init: async () => {
-      await waitUntil((() => 0 !== z(".question>div>div[id]").length));
+      await waitUntil((() => 0 !== j(".question>div>div[id]").length));
     },
     ischecked: e => e.find(".el-radio__input.is-checked, .el-checkbox__input.is-checked").length > 0 || e.hasClass("is-checked"),
     questionHook: e => {
-      const t = z(e.html).find(">div")[0].__vue__.question;
+      const t = j(e.html).find(">div")[0].__vue__.question;
       return e.question = titleClean(removeHtml(t.title)), e.options = parseCfyOptions(t.options), 
-      e.type = Un[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
+      e.type = Ln[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
       e;
     }
   }, {
@@ -12690,13 +12617,13 @@
       pageType: "cfy"
     },
     init: async () => {
-      await waitUntil((() => 0 !== z(".questions>div>div[id]").length));
+      await waitUntil((() => 0 !== j(".questions>div>div[id]").length));
     },
     answerHook: e => {
-      const t = z(e.html).find(">div")[0].__vue__.question;
+      const t = j(e.html).find(">div")[0].__vue__.question;
       return e.question = titleClean(removeHtml(t.title)), e.options = parseCfyOptions(t.options), 
       e.answer = t.answer.split("").map((t => e.options[t.charCodeAt(0) - 65])).filter(Boolean), 
-      e.type = Un[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
+      e.type = Ln[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
       t.type, e;
     }
   }, {
@@ -12704,7 +12631,7 @@
     name: "春风雨测验答题",
     tips: "公告",
     match: () => location.host.includes("cfyedu.com") && location.href.includes("/student/#/my-test/do-test"),
-    types: Object.values(Un),
+    types: Object.values(Ln),
     question: {
       html: ".answer div[id]",
       question: ".question-title>.title",
@@ -12714,21 +12641,21 @@
       pageType: "cfy"
     },
     init: async () => {
-      await waitUntil((() => 0 !== z(".answer div[id]").length));
+      await waitUntil((() => 0 !== j(".answer div[id]").length));
     },
     ischecked: e => e.find(".el-radio__input.is-checked,.el-checkbox__input.is-checked").length > 0,
     questionHook: e => {
-      const t = z(e.html).find(">div")[0].__vue__.question;
+      const t = j(e.html).find(">div")[0].__vue__.question;
       return e.question = titleClean(removeHtml(t.title)), e.options = parseCfyOptions(t.options), 
-      e.type = Un[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
+      e.type = Ln[t.type] || "", "judge" === t.type && (e.options = [], e.answer = [ judgeAnswer(t.answer) ]), 
       e;
     }
-  } ], $n = [ {
+  } ], On = [ {
     type: "hook",
     name: "hook",
     match: location.host.includes("jijiaool.com"),
     main: e => {
-      observeVuePageChange(z(".contentIframe")[0], (() => z(".contentIframe").attr("src")));
+      observeVuePageChange(j(".contentIframe")[0], (() => j(".contentIframe").attr("src")));
     }
   }, {
     type: "ask",
@@ -12750,11 +12677,11 @@
     },
     ischecked: readOptionChecked,
     questionHook: e => {
-      const t = z(e.html).find(".test_item_tit").clone();
+      const t = j(e.html).find(".test_item_tit").clone();
       t.find(".tipNodo").remove(), e.question = titleClean(removeHtml(t.html()));
       const n = removeOptionsStartChar(e.options);
       n && (e.options = n);
-      const a = z(e.html).prevAll(".test_item_type").first().text().trim();
+      const a = j(e.html).prevAll(".test_item_type").first().text().trim();
       return e.type = typeMatch(a), e;
     }
   }, {
@@ -12775,13 +12702,13 @@
       }));
     },
     answerHook: e => {
-      const t = z(e.html).find(".test_item_tit").clone();
+      const t = j(e.html).find(".test_item_tit").clone();
       t.find(".tipNodo").remove(), e.question = titleClean(removeHtml(t.html()));
       const n = removeOptionsStartChar(e.options);
       n && (e.options = n);
-      const a = z(e.html).prevAll(".test_item_type").first().text().trim();
+      const a = j(e.html).prevAll(".test_item_type").first().text().trim();
       e.type = typeMatch(a);
-      const r = z(e.html).find(".test_item_tit:eq(1)"), i = r.length ? removeHtml(r.html()).replace(/正确答案：/g, "").trim() : "";
+      const r = j(e.html).find(".test_item_tit:eq(1)"), i = r.length ? removeHtml(r.html()).replace(/正确答案：/g, "").trim() : "";
       if (i) switch (e.type) {
        case "0":
        case "1":
@@ -12795,19 +12722,19 @@
        case "1":
         {
           const t = [];
-          z(e.html).find(".test_item_theme>ul>li").each(((e, n) => {
-            z(n).find("input:checked").length && t.push(e);
+          j(e.html).find(".test_item_theme>ul>li").each(((e, n) => {
+            j(n).find("input:checked").length && t.push(e);
           })), e.answer = t.map((t => e.options[t])).filter(Boolean);
           break;
         }
 
        case "3":
-        e.answer = judgeAnswer(z(e.html).find(".test_item_theme input:checked").attr("value") || ""), 
+        e.answer = judgeAnswer(j(e.html).find(".test_item_theme input:checked").attr("value") || ""), 
         e.options = [];
       }
       return e.answer, e;
     }
-  } ], Ln = [ {
+  } ], Hn = [ {
     type: "save",
     name: "北京联大学堂收录",
     match: () => location.host.includes("jxjypt.cn") && location.href.includes("/paper/start?pid="),
@@ -12821,9 +12748,9 @@
     },
     init: async () => {},
     answerHook: e => {
-      let t = removeHtml(z(e.html).find(".refer-answer>span>em.right ,.solution .so-timu .wenzi:eq(0)").html());
+      let t = removeHtml(j(e.html).find(".refer-answer>span>em.right ,.solution .so-timu .wenzi:eq(0)").html());
       if (void 0 === t || "undefined" == t) return null;
-      switch (e.options = removeStartChar(e.options), e.type = typeMatch(removeHtml(z(e.html).find(".sub-dotitle>i").text().replace("\n", "").replace(" ", ""))), 
+      switch (e.options = removeStartChar(e.options), e.type = typeMatch(removeHtml(j(e.html).find(".sub-dotitle>i").text().replace("\n", "").replace(" ", ""))), 
       e.type) {
        case "0":
        case "1":
@@ -12859,18 +12786,18 @@
     },
     init: async () => {
       if (await waitUntil((function() {
-        return 0 !== z("#questionModule>ul>li").length;
+        return 0 !== j("#questionModule>ul>li").length;
       })), !isExist("#btn_submit")) return false;
       try {
-        const e = G.addEventListener;
-        G.addEventListener = function(t, n, a) {
+        const e = K.addEventListener;
+        K.addEventListener = function(t, n, a) {
           if ("visibilitychange" !== t) return e.call(this, t, n, a);
-        }, G.paper && void 0 !== G.paper.isCut && (G.paper.isCut = 0), Object.defineProperty(G.document, "visibilityState", {
+        }, K.paper && void 0 !== K.paper.isCut && (K.paper.isCut = 0), Object.defineProperty(K.document, "visibilityState", {
           get: function() {
             return "visible";
           },
           configurable: !0
-        }), Object.defineProperty(G.document, "hidden", {
+        }), Object.defineProperty(K.document, "hidden", {
           get: function() {
             return !1;
           },
@@ -12879,7 +12806,7 @@
       } catch (e) {}
     },
     ischecked: e => e.hasClass("cho-this"),
-    questionHook: e => (e.options = removeStartChar(e.options), e.type = typeMatch(removeHtml(z(e.html).find(".sub-dotitle>i").text().replace("\n", "").replace(" ", ""))), 
+    questionHook: e => (e.options = removeStartChar(e.options), e.type = typeMatch(removeHtml(j(e.html).find(".sub-dotitle>i").text().replace("\n", "").replace(" ", ""))), 
     e),
     setAnswer: e => {
       switch (e.type) {
@@ -12888,7 +12815,7 @@
        case "5":
        case "6":
        case "7":
-        const t = z(e.html).find(".e__textarea");
+        const t = j(e.html).find(".e__textarea");
         if (t.length > 0) {
           const n = t[0];
           n.value = e.answer, t.focus();
@@ -12925,12 +12852,12 @@
     };
     return "3" === i && (s.options = [], s.answer = judgeAnswer(r[0] || ""), s.answerIndexes = []), 
     s;
-  }, isAntai = () => "antai.geovisearth.com" === location.host, Mn = [ {
+  }, isAntai = () => "antai.geovisearth.com" === location.host, zn = [ {
     type: "save",
     name: "安泰安培收录",
-    match: () => isAntai() && !!G.antaiques,
+    match: () => isAntai() && !!K.antaiques,
     question: {
-      html: () => G.antaiques || [],
+      html: () => K.antaiques || [],
       question: "",
       options: "",
       type: "",
@@ -12938,7 +12865,7 @@
       pageType: "antai"
     },
     init: async () => {
-      await waitUntil((() => !!G.antaiques));
+      await waitUntil((() => !!K.antaiques));
     },
     answerHook: e => {
       const t = e.html;
@@ -12951,7 +12878,7 @@
     type: "ask",
     name: "安泰安培答题",
     tips: "",
-    match: () => isAntai() && !!G.antaiques && z(".n-card.n-modal .el-carousel__item").length > 0,
+    match: () => isAntai() && !!K.antaiques && j(".n-card.n-modal .el-carousel__item").length > 0,
     types: [ "0", "1", "3" ],
     question: {
       html: ".n-card.n-modal .el-carousel__item",
@@ -12962,20 +12889,20 @@
       pageType: "antai"
     },
     init: async () => {
-      await waitUntil((() => z(".n-card.n-modal .el-carousel__item").length > 0 && !!G.antaiques));
+      await waitUntil((() => j(".n-card.n-modal .el-carousel__item").length > 0 && !!K.antaiques));
     },
     ischecked: e => e.hasClass("is-checked"),
     toquestion: e => {
       const t = String(e + 1);
-      z(".n-card.n-modal button").filter((function() {
-        return z(this).text().trim() === t;
+      j(".n-card.n-modal button").filter((function() {
+        return j(this).text().trim() === t;
       })).first().click();
     },
     questionHook: (e, t) => {
-      const n = (G.antaiques || [])[t];
+      const n = (K.antaiques || [])[t];
       if (!n) return null;
       const a = parseAntaiQuestion(n);
-      e.question = a.question, e.options = a.options, e.type = a.type, e.$options = z(e.html).find(".el-radio, .el-checkbox"), 
+      e.question = a.question, e.options = a.options, e.type = a.type, e.$options = j(e.html).find(".el-radio, .el-checkbox"), 
       "3" === a.type && (e.options = []);
       const r = normalizeQuestionForAsk({
         type: a.type,
@@ -12989,7 +12916,7 @@
         answer: i
       }), e;
     }
-  } ], On = {
+  } ], jn = {
     1: "0",
     2: "1",
     3: "4",
@@ -13002,7 +12929,7 @@
     11: "6",
     14: "14"
   }, parseBgzkQuestion = e => {
-    const t = (e => On[Number(e.questionType)] || "8")(e), n = e.options ?? [], a = n.map((e => (null == e ? void 0 : e.description) ?? "")), r = ((e, t) => {
+    const t = (e => jn[Number(e.questionType)] || "8")(e), n = e.options ?? [], a = n.map((e => (null == e ? void 0 : e.description) ?? "")), r = ((e, t) => {
       const n = [];
       return e.forEach(((e, a) => {
         const r = String((null == e ? void 0 : e.label) ?? "").trim().toUpperCase(), i = /^[A-Z]$/.test(r) ? r.charCodeAt(0) - 65 : a;
@@ -13018,11 +12945,11 @@
       answerIndexes: s,
       type: t
     };
-  }, hasBgzkSolution = e => !!(null == e ? void 0 : e.solution) || ((null == e ? void 0 : e.subQuestions) ?? []).some((e => !!(null == e ? void 0 : e.solution))), Hn = [ 2, 3, 4 ], jn = [ -1, 0, 1 ], zn = [ /\/Student\/Course\/Quiz\/Detail/i, /\/Student\/course\/resource\/quizDetail/i, /\/Student\/exam\/quiz/i ], Nn = ".question-quiz > .question-detail-container", isQuizPage = () => location.host.endsWith("bgzk-edu.cn") && zn.some((e => e.test(location.pathname))), getQuestions$1 = () => G.bgzkques || [], hasSolutions = () => getQuestions$1().some(hasBgzkSolution), isAnalysisMode = () => (e => {
+  }, hasBgzkSolution = e => !!(null == e ? void 0 : e.solution) || ((null == e ? void 0 : e.subQuestions) ?? []).some((e => !!(null == e ? void 0 : e.solution))), Nn = [ 2, 3, 4 ], Dn = [ -1, 0, 1 ], Rn = [ /\/Student\/Course\/Quiz\/Detail/i, /\/Student\/course\/resource\/quizDetail/i, /\/Student\/exam\/quiz/i ], Fn = ".question-quiz > .question-detail-container", isQuizPage = () => location.host.endsWith("bgzk-edu.cn") && Rn.some((e => e.test(location.pathname))), getQuestions$1 = () => K.bgzkques || [], hasSolutions = () => getQuestions$1().some(hasBgzkSolution), isAnalysisMode = () => (e => {
     if (!e) return false;
     const t = Number(e.answerStatus);
-    return !!Hn.includes(t) || 2 === Number(e.quizStatus) && jn.includes(t);
-  })(G.bgzkquiz || null), questionsLoaded = () => getQuestions$1().length > 0, containersReady = () => isExist(Nn) && questionsLoaded(), waitOrSkip = async e => {
+    return !!Nn.includes(t) || 2 === Number(e.quizStatus) && Dn.includes(t);
+  })(K.bgzkquiz || null), questionsLoaded = () => getQuestions$1().length > 0, containersReady = () => isExist(Fn) && questionsLoaded(), waitOrSkip = async e => {
     try {
       return await waitUntil(e, {
         timeout: 3e4
@@ -13032,27 +12959,27 @@
     }
   };
 
-  let Dn = false;
+  let Bn = false;
 
-  const Rn = [ {
+  const Gn = [ {
     type: "hook",
     name: "广西自考助学hook",
     match: () => isQuizPage(),
     main: () => {
-      if (Dn) return;
-      Dn = true;
+      if (Bn) return;
+      Bn = true;
       const getHash = () => `${getQuestions$1().map((e => (null == e ? void 0 : e.questionId) ?? "")).join(",")}|${hasSolutions()}|${isAnalysisMode()}`;
       waitUntil(questionsLoaded, {
         timeout: 6e4
       }).then((() => {
-        const e = z("#app")[0];
+        const e = j("#app")[0];
         e ? observeVuePageChange(e, getHash, {
           beforeChange: () => {
-            Dn = false;
+            Bn = false;
           }
-        }) : Dn = false;
+        }) : Bn = false;
       })).catch((() => {
-        Dn = false;
+        Bn = false;
       }));
     }
   }, {
@@ -13082,7 +13009,7 @@
     match: () => isQuizPage(),
     types: [ "0", "1", "3" ],
     question: {
-      html: Nn,
+      html: Fn,
       question: ".question-detail-description",
       options: ".question-detail-options .question-detail-option > label, .question-detail-judgment .el-radio",
       type: ".question-detail-type-desc",
@@ -13092,7 +13019,7 @@
     init: async () => !!(await waitOrSkip(questionsLoaded)) && (!isAnalysisMode() && await waitOrSkip(containersReady)),
     ischecked: e => e.hasClass("choice-active") || e.hasClass("is-checked"),
     toquestion: e => {
-      z(".question-card .question-item").eq(e).click();
+      j(".question-card .question-item").eq(e).click();
     },
     questionHook: (e, t) => {
       const n = getQuestions$1()[t];
@@ -13100,9 +13027,9 @@
       const a = parseBgzkQuestion(n);
       return e.question = a.question, e.options = a.options, e.type = a.type, e;
     }
-  } ], Fn = "data-aiask-line", isPageClaimedByNewLine = e => {
+  } ], Kn = "data-aiask-line", isPageClaimedByNewLine = e => {
     var t;
-    return "new" === (null == (t = e.documentElement) ? void 0 : t.getAttribute(Fn));
+    return "new" === (null == (t = e.documentElement) ? void 0 : t.getAttribute(Kn));
   }, idText = e => ("string" == typeof e || "number" == typeof e && Number.isSafeInteger(e)) && /^[1-9]\d{0,15}$/.test(String(e)) ? String(e) : "", getUmuAttemptRoot = e => {
     const t = e.querySelectorAll(".card-quiz, .single-quiz");
     if (1 !== t.length) return null;
@@ -13153,27 +13080,27 @@
     return u.question === p.question && JSON.stringify(u.options) === JSON.stringify(p.options) ? c : null;
   }, isUmuOptionSelected = e => e.classList.contains("checked"), getQuestions = () => {
     var e, t;
-    return parseUmuSections(null == (t = null == (e = G.pageData) ? void 0 : e.data) ? void 0 : t.sectionArr, removeHtml);
+    return parseUmuSections(null == (t = null == (e = K.pageData) ? void 0 : e.data) ? void 0 : t.sectionArr, removeHtml);
   };
 
-  let Bn = false, Kn = true, Gn = "";
+  let Vn = false, Wn = true, Qn = "";
 
   const getPageKey = () => {
     var e, t, n, a;
-    return `${location.href}|${null == (e = getUmuAttemptRoot(document)) ? void 0 : e.className}|${document.querySelectorAll(".question-section, .section-item").length}|${null == (a = null == (n = null == (t = G.pageData) ? void 0 : t.data) ? void 0 : n.sectionArr) ? void 0 : a.length}`;
-  }, Vn = [ {
+    return `${location.href}|${null == (e = getUmuAttemptRoot(document)) ? void 0 : e.className}|${document.querySelectorAll(".question-section, .section-item").length}|${null == (a = null == (n = null == (t = K.pageData) ? void 0 : t.data) ? void 0 : n.sectionArr) ? void 0 : a.length}`;
+  }, Jn = [ {
     type: "hook",
     name: "UMU 页面切换",
     match: () => "https:" === location.protocol && "m.umu.cn" === location.hostname,
     main: () => {
-      if (Bn) return;
-      Bn = true, Gn = getPageKey();
+      if (Vn) return;
+      Vn = true, Qn = getPageKey();
       let e = false, t = 14400;
       const n = setInterval((async () => {
         if (--t <= 0) return void clearInterval(n);
         const a = getPageKey();
-        if (isPageClaimedByNewLine(document)) Gn = a; else if (Kn && !e && a !== Gn) {
-          e = true, Gn = a;
+        if (isPageClaimedByNewLine(document)) Qn = a; else if (Wn && !e && a !== Qn) {
+          e = true, Qn = a;
           try {
             getAskStore().pause(), await vuePageChange();
           } catch (r) {} finally {
@@ -13203,7 +13130,7 @@
       pageType: "umu"
     },
     init: async () => {
-      Kn = false;
+      Wn = false;
       try {
         await waitUntil((() => !!getUmuAttemptRoot(document)), {
           timeout: 1e4,
@@ -13212,7 +13139,7 @@
       } catch (e) {
         return false;
       } finally {
-        Gn = getPageKey(), Kn = true;
+        Qn = getPageKey(), Wn = true;
       }
       return getQuestions().length > 0;
     },
@@ -13223,7 +13150,7 @@
         ...t,
         umu: t,
         html: getUmuAttemptRoot(document),
-        $options: z()
+        $options: j()
       };
     },
     ischecked: e => !!e[0] && isUmuOptionSelected(e[0]),
@@ -13270,7 +13197,7 @@
           timeoutMessage: "UMU 切题未确认，拒绝回填"
         }), check(), await i(v);
         const y = t.optionIds[n[0]];
-        let b;
+        let w;
         await waitUntil((() => {
           check();
           const n = resolveUmuTargets(e, t, r);
@@ -13284,16 +13211,16 @@
         }), check();
         try {
           await Promise.race([ d.saveQuiz(), new Promise(((e, t) => {
-            b = setTimeout((() => t(new Error("UMU 原生暂存超时"))), 15e3);
+            w = setTimeout((() => t(new Error("UMU 原生暂存超时"))), 15e3);
           })) ]);
         } finally {
-          clearTimeout(b);
+          clearTimeout(w);
         }
         check();
-        const w = null == (u = d.oldSaveData[t.id]) ? void 0 : u.answer_ids;
-        if (!Array.isArray(w) || 1 !== w.length || String(w[0]) !== y) throw new Error("UMU 暂存回执未确认");
+        const b = null == (u = d.oldSaveData[t.id]) ? void 0 : u.answer_ids;
+        if (!Array.isArray(b) || 1 !== b.length || String(b[0]) !== y) throw new Error("UMU 暂存回执未确认");
       })(document, t.umu, e, a, removeHtml, (async a => {
-        t.$options = z(a), await defaultSetAnswer("xx", e, t, n, {
+        t.$options = j(a), await defaultSetAnswer("xx", e, t, n, {
           shouldContinue: shouldContinue
         });
       }), shouldContinue), false;
@@ -13307,7 +13234,7 @@
       return "m.umu.cn" === t.hostname && "/session/quiz/result" === t.pathname;
     })(location.href),
     init: () => {
-      Kn = false;
+      Wn = false;
     },
     question: {
       html: ".section-item.show-result",
@@ -13338,7 +13265,7 @@
       } : null;
     },
     next: () => {
-      Kn = true;
+      Wn = true;
     }
   } ], isQuanshianPracticeUrl = e => {
     try {
@@ -13428,7 +13355,7 @@
       timeout: 3e3,
       timeoutMessage: "全时安切题未确认，拒绝回填"
     });
-  }, Wn = {
+  }, Zn = {
     judg: "判断题",
     sing: "单选题"
   }, getQuanshianExam = e => {
@@ -13443,7 +13370,7 @@
     const a = n[0];
     return "string" != typeof (null == (t = a.examInfo) ? void 0 : t.historyId) || !a.examInfo.historyId || !Array.isArray(a.stmpList) || !a.mapVal || "object" != typeof a.mapVal || a.isFiling || a.isInner || a.isTimeOver || a.isStop || a.disabled || a.isPreview ? null : a;
   }, parseQuanshianExam = (e, t) => {
-    const n = e.stmpList.flatMap((e => e && "string" == typeof e.typeCode && Wn[e.typeCode] && Array.isArray(e.questions) ? e.questions.map((t => ({
+    const n = e.stmpList.flatMap((e => e && "string" == typeof e.typeCode && Zn[e.typeCode] && Array.isArray(e.questions) ? e.questions.map((t => ({
       raw: t,
       typeCode: e.typeCode
     }))) : [])), a = n.map((({raw: e}) => null == e ? void 0 : e.questionId)), r = Object.values(e.mapVal).map((e => null == e ? void 0 : e.key));
@@ -13454,7 +13381,7 @@
       const o = parseQuanshianQuestion({
         ...n,
         id: n.questionId,
-        typeName: Wn[i],
+        typeName: Zn[i],
         serialNumber: s.key
       }, t);
       return o ? [ o ] : [];
@@ -13485,7 +13412,7 @@
       return 1 !== s.length || "radio" !== s[0].type || s[0].disabled || "true" === i.getAttribute("aria-disabled") || i.classList.contains("is-disabled") || 1 !== o.length || o[0].querySelector("img, svg, audio, video, iframe") || normalizeComparableText(n(o[0].innerHTML)) !== normalizeComparableText(t.options[a]) ? null : i;
     }));
     return c.every((e => !!e)) && new Set(c).size === c.length ? c : null;
-  }, pageDocument = () => G.document, getGroup = () => {
+  }, pageDocument = () => K.document, getGroup = () => {
     if (!isQuanshianPracticeUrl(location.href)) return null;
     const e = getQuanshianPractice(pageDocument());
     return e ? {
@@ -13520,22 +13447,22 @@
     return e ? parseQuanshianExam(e, removeHtml) : [];
   };
 
-  let Qn = false;
+  let Xn = false;
 
-  const Jn = [ {
+  const Yn = [ {
     type: "hook",
     name: "全时安练习切换",
     match: () => "https:" === location.protocol && "new.oberyun.com" === location.hostname,
     main: () => {
-      if (Qn) return;
-      Qn = true;
+      if (Xn) return;
+      Xn = true;
       const key = () => {
         var e;
         return JSON.stringify([ location.pathname, null == (e = getGroup()) ? void 0 : e.component.list.map((e => null == e ? void 0 : e.id)), getExamQuestions().map((e => e.id)) ]);
       };
       let e = key(), t = false, n = 14400;
       const stop = () => {
-        clearInterval(a), Qn = false;
+        clearInterval(a), Xn = false;
       }, a = setInterval((async () => {
         if (--n <= 0 || isPageClaimedByNewLine(document)) return void stop();
         const a = key();
@@ -13603,7 +13530,7 @@
         ...n,
         quanshian: n,
         html: null == (t = getGroup()) ? void 0 : t.component.$el,
-        $options: z()
+        $options: j()
       };
     },
     toquestion: e => {
@@ -13652,7 +13579,7 @@
       })(pageDocument(), a, r, removeHtml, (async e => {
         await defaultSetAnswer("xx", [ 0 ], {
           ...t,
-          $options: z(e)
+          $options: j(e)
         }, n, {
           shouldContinue: shouldContinue
         });
@@ -13681,7 +13608,7 @@
         ...n,
         quanshian: n,
         html: getQuanshianExamCard(pageDocument(), n) ?? (null == (t = getQuanshianExam(pageDocument())) ? void 0 : t.$el),
-        $options: z()
+        $options: j()
       };
     },
     toquestion: e => {
@@ -13733,17 +13660,17 @@
       })(pageDocument(), a, r, removeHtml, (async e => {
         await defaultSetAnswer("xx", [ 0 ], {
           ...t,
-          $options: z(e)
+          $options: j(e)
         }, n, {
           shouldContinue: shouldContinue
         });
       }), shouldContinue), false;
     }
-  } ], Zn = ".exam-container .exam-main > .question-section > .question-item", Xn = ".el-radio__label, .el-checkbox__label", Yn = "https://ybu.edu-gp.com";
+  } ], ea = ".exam-container .exam-main > .question-section > .question-item", ta = ".el-radio__label, .el-checkbox__label", na = "https://ybu.edu-gp.com";
 
   function exam(e) {
     var t, n;
-    if (location.origin !== Yn || "/examPaper" !== location.pathname) return null;
+    if (location.origin !== na || "/examPaper" !== location.pathname) return null;
     const a = document.querySelectorAll(".exam-container");
     if (1 !== a.length) return null;
     const r = a[0], i = r.querySelectorAll(".exam-title button.back-btn"), s = r.querySelectorAll(".exam-sidebar .submit-btn-wrapper button"), o = r.querySelector(".exam-sidebar .countdown-section");
@@ -13751,7 +13678,7 @@
   }
 
   function examReady(e) {
-    const t = exam(e), n = (null == t ? void 0 : t.querySelectorAll(Zn).length) ?? 0;
+    const t = exam(e), n = (null == t ? void 0 : t.querySelectorAll(ea).length) ?? 0;
     return n > 0 && n <= 200 && (!e || !!(null == t ? void 0 : t.querySelector(".answer-card .answer-num-btn.answered")));
   }
 
@@ -13766,7 +13693,7 @@
     if (!a || !r || 1 !== i.length || s.length < 2 || s.length > 26 || "3" === a && 2 !== s.length) return null;
     const o = [], l = [];
     for (const u of s) {
-      const e = u.control, i = u.querySelectorAll(Xn);
+      const e = u.control, i = u.querySelectorAll(ta);
       if (!(e instanceof r.HTMLInputElement && u.contains(e) && 1 === u.querySelectorAll("input").length && 1 === i.length && e.type === ("1" === a ? "checkbox" : "radio") && e.matches(":disabled") === t)) return null;
       const s = (null == (n = removeHtml(i[0].innerHTML)) ? void 0 : n.trim()) ?? "";
       if (!s || "3" === a && ![ "对", "错" ].includes(s)) return null;
@@ -13784,24 +13711,24 @@
     } : null;
   }
 
-  const ea = {
-    html: Zn,
+  const aa = {
+    html: ea,
     question: ".question-text > span:not(.question-number)",
-    options: Xn,
+    options: ta,
     type: ".section-header",
     workType: "exam",
     pageType: "ybu"
-  }, ta = [ {
+  }, ra = [ {
     type: "hook",
     name: "延边大学考试页面识别",
-    match: () => location.origin === Yn,
+    match: () => location.origin === na,
     main: () => observeVuePageChange(document.querySelector("#app"), (() => `${location.pathname}:${examReady(false)}:${examReady(true)}`))
   }, {
     type: "ask",
     name: "延边大学考试答题",
     match: () => examReady(false),
     types: [ "0", "1", "3" ],
-    question: ea,
+    question: aa,
     questionHook: e => {
       var t;
       return (null == (t = exam(false)) ? void 0 : t.contains(e.html)) ? function(e, t) {
@@ -13811,7 +13738,7 @@
           type: n.type,
           question: n.question,
           options: n.options,
-          $options: z(n.inputs)
+          $options: j(n.inputs)
         } : null;
       }(e, false) : null;
     },
@@ -13860,12 +13787,12 @@
     type: "save",
     name: "延边大学考试收录",
     match: () => examReady(true),
-    question: ea,
+    question: aa,
     answerHook: function(e) {
       const t = exam(true), n = (null == t ? void 0 : t.contains(e.html)) ? readQuestion(e.html, true) : null;
       if (!t || !n || "1" === n.type) return null;
       const a = questionNumber(e.html);
-      if (!a || 1 !== Array.from(t.querySelectorAll(Zn)).filter((e => questionNumber(e) === a)).length) return null;
+      if (!a || 1 !== Array.from(t.querySelectorAll(ea)).filter((e => questionNumber(e) === a)).length) return null;
       const r = Array.from(t.querySelectorAll(".answer-card button.answer-num-btn")).filter((e => {
         var t;
         return (null == (t = e.textContent) ? void 0 : t.trim()) === a;
@@ -13880,63 +13807,63 @@
         answer: "3" === n.type ? judgeAnswer(s) : [ s ]
       };
     }
-  } ], na = Object.freeze(Object.defineProperty({
+  } ], ia = Object.freeze(Object.defineProperty({
     __proto__: null,
-    a21tb: Yt,
-    ahjxjy: Et,
-    antai: Mn,
-    bgzk: Rn,
-    cfy: Pn,
-    chaoxing: mt,
-    chengjiaoyun: wt,
-    chutou: Ft,
-    cjedu: Lt,
-    cjnep: Qt,
-    cloudwis: Dt,
-    cnzx: Tt,
-    cqsdx: qn,
-    dufe: En,
-    gkks: zt,
-    guokai: bt,
-    huayi: Zt,
-    jhjypt: Ln,
-    jijiaool: $n,
-    jijiaox: Kt,
-    jsou: _t,
-    learnin: gn,
-    learnspace: kn,
-    ls365: Bt,
-    mooc: yn,
-    mosoteach: mn,
-    mynep: Jt,
-    olearn: Cn,
-    openha: Nt,
-    ouchn: vn,
-    qingshu: Pt,
-    quanshian: Jn,
-    sclecb: Rt,
-    umu: Vn,
-    uooc: $t,
-    wdjycj: Tn,
-    wencai: Vt,
-    whut: In,
-    wx168: en,
-    xinwei: vt,
-    xueqi: jt,
-    ybuExam: ta,
-    ynou: Xt,
-    ytccr: Mt,
-    yunmuxueyuan: nt,
-    yxbyun: Sn,
-    yxlearning: Wt,
-    zhihuishu: gt,
-    zhijiaoyun: St
+    a21tb: nn,
+    ahjxjy: $t,
+    antai: zn,
+    bgzk: Gn,
+    cfy: Mn,
+    chaoxing: vt,
+    chengjiaoyun: qt,
+    chutou: Kt,
+    cjedu: Ht,
+    cjnep: Xt,
+    cloudwis: Bt,
+    cnzx: Ut,
+    cqsdx: Cn,
+    dufe: $n,
+    gkks: Rt,
+    guokai: kt,
+    huayi: en,
+    jhjypt: Hn,
+    jijiaool: On,
+    jijiaox: Wt,
+    jsou: Tt,
+    learnin: wn,
+    learnspace: _n,
+    ls365: Vt,
+    mooc: xn,
+    mosoteach: vn,
+    mynep: Yt,
+    olearn: In,
+    openha: Ft,
+    ouchn: bn,
+    qingshu: Mt,
+    quanshian: Yn,
+    sclecb: Gt,
+    umu: Jn,
+    uooc: Ot,
+    wdjycj: Un,
+    wencai: Jt,
+    whut: Pn,
+    wx168: an,
+    xinwei: bt,
+    xueqi: Dt,
+    ybuExam: ra,
+    ynou: tn,
+    ytccr: zt,
+    yunmuxueyuan: it,
+    yxbyun: En,
+    yxlearning: Zt,
+    zhihuishu: wt,
+    zhijiaoyun: Et
   }, Symbol.toStringTag, {
     value: "Module"
   })), resolveRuleHtml = e => "function" == typeof e ? e() : e;
 
   const createQuestionData = (e, t) => {
-    const n = z(t), a = removeHtml(n.find(e.question).html()), r = n.find(e.options).map(((e, t) => removeHtml(z(t).html()))).get();
+    const n = j(t), a = removeHtml(n.find(e.question).html()), r = n.find(e.options).map(((e, t) => removeHtml(j(t).html()))).get();
     return {
       question: titleClean(a ?? ""),
       options: r,
@@ -13946,9 +13873,9 @@
       workType: e.workType,
       pageType: e.pageType
     };
-  }, aa = [];
+  }, sa = [];
 
-  for (const Zv in na) aa.push(...na[Zv]);
+  for (const ey in ia) sa.push(...ia[ey]);
 
   const isRuleMatched = e => "function" == typeof e.match ? e.match() : Boolean(e.match), parseRule = async e => {
     if (isPageClaimedByNewLine(document)) return;
@@ -14016,10 +13943,10 @@
     })), a.autoAnswer && a.toggleStart();
   }, questionSaveParser = (e, t) => {
     const n = resolveRuleHtml(e.html);
-    return z(n).map(((n, a) => {
+    return j(n).map(((n, a) => {
       let r = {
         ...createQuestionData(e, a),
-        $answer: z(a).find(e.answer),
+        $answer: j(a).find(e.answer),
         answer: []
       };
       try {
@@ -14038,7 +13965,7 @@
       };
     })).get();
   }, questionParser = (e, t) => {
-    const n = resolveRuleHtml(e.html), a = z(n).map(((n, a) => ((e, t, n, a = () => {}) => {
+    const n = resolveRuleHtml(e.html), a = j(n).map(((n, a) => ((e, t, n, a = () => {}) => {
       if (!t) return e;
       try {
         return t(e, n) || null;
@@ -14050,23 +13977,23 @@
     }))));
     return a.get();
   }, vuePageChange = async () => {
-    if (!isPageClaimedByNewLine(document) && !G.vuePageChangeLock) {
-      G.vuePageChangeLock = true;
+    if (!isPageClaimedByNewLine(document) && !K.vuePageChangeLock) {
+      K.vuePageChangeLock = true;
       try {
         const e = getAppStore(), t = getAskStore();
-        t.questionInx = 0, e.app.showFloat = !1, e.setPage("ask"), t.clearQuestion(), await parseRule(aa);
+        t.questionInx = 0, e.app.showFloat = !1, e.setPage("ask"), t.clearQuestion(), await parseRule(sa);
       } finally {
-        G.vuePageChangeLock = false;
+        K.vuePageChangeLock = false;
       }
     }
   }, observeVuePageChange = (e, t, n = {}) => {
-    if (G.mainClass = t(), !e) return () => {};
+    if (K.mainClass = t(), !e) return () => {};
     let a = false;
     const r = new MutationObserver((async () => {
       if (a) return;
       const e = t();
-      if (G.mainClass !== e) {
-        a = true, G.mainClass = e;
+      if (K.mainClass !== e) {
+        a = true, K.mainClass = e;
         try {
           n.beforeChange && await n.beforeChange(e), await vuePageChange();
         } finally {
@@ -14090,7 +14017,7 @@
       if (e < t) return -1;
     }
     return 0;
-  }, compareVersions = (e, t) => compareVersionOrder(e, t) < 0, ra = 864e5, formatDate = e => formatUpdateDate(e), ia = [ {
+  }, compareVersions = (e, t) => compareVersionOrder(e, t) < 0, oa = 864e5, formatDate = e => formatUpdateDate(e), la = [ {
     id: "492563",
     name: "GreasyFork",
     home: "https://greasyfork.org/zh-CN/scripts/492563-%E7%88%B1%E9%97%AE%E7%AD%94%E5%8A%A9%E6%89%8B",
@@ -14130,10 +14057,10 @@
     const t = Cache.get("app", {});
     if (e && !t.checkUpdate) return;
     const n = Cache.get("lastCheckTime");
-    if (e && n && Date.now() - n < ra) {
-      new Date(n + ra).toLocaleString();
+    if (e && n && Date.now() - n < oa) {
+      new Date(n + oa).toLocaleString();
     } else try {
-      const t = await Promise.allSettled(ia.map((async e => {
+      const t = await Promise.allSettled(la.map((async e => {
         try {
           e.name, e.updateurl, addLog(`[${e.name}] 开始检测更新`, "info");
           const t = await request(e.updateurl, "GET", {}, {}), n = e.getdata(t);
@@ -14167,9 +14094,9 @@
           home: a.script.home,
           checkedCount: t.length
         };
-      })(it.script.version, n.map((e => e.value)));
+      })(lt.script.version, n.map((e => e.value)));
       if (a.hasUpdate) {
-        return msg(`\n        <div style="line-height: 1.5; font-size: 14px;">\n          <p>检测到新版本：<span style="color: red; font-weight: bold;">${a.latestVersion}</span></p>\n          <p>当前版本：<span style="color: #555;">${it.script.version}</span></p>\n          <p>可用来源：<strong>${a.sourceNames.join("、")}</strong></p>\n          <p>更新时间：<span style="color: #555;">${a.latestUpdatedAt}</span></p>\n          <p><a target="_blank" href="${a.home}" style="color: #007bff; text-decoration: underline;">>> 点我快捷跳转更新 <<</a></p>\n        </div>`, "warning"), 
+        return msg(`\n        <div style="line-height: 1.5; font-size: 14px;">\n          <p>检测到新版本：<span style="color: red; font-weight: bold;">${a.latestVersion}</span></p>\n          <p>当前版本：<span style="color: #555;">${lt.script.version}</span></p>\n          <p>可用来源：<strong>${a.sourceNames.join("、")}</strong></p>\n          <p>更新时间：<span style="color: #555;">${a.latestUpdatedAt}</span></p>\n          <p><a target="_blank" href="${a.home}" style="color: #007bff; text-decoration: underline;">>> 点我快捷跳转更新 <<</a></p>\n        </div>`, "warning"), 
         void addLog(`[更新检测] 检测到新版本：${a.latestVersion}，来源：${a.sourceNames.join("、")}`, "warning");
       }
       a.latestVersion, a.checkedCount, addLog(`[更新检测] 已是最新版：${a.latestVersion}`, "info"), 
@@ -14181,7 +14108,7 @@
   }, ttfDownloadJson = async (e, t, n) => {
     for (const r of e) try {
       const e = await new Promise(((e, t) => {
-        K({
+        G({
           method: "GET",
           url: r,
           timeout: 15e3,
@@ -14284,10 +14211,10 @@
     if (null == (t = e.html) ? void 0 : t.querySelector) return Boolean(e.html.querySelector("textarea"));
     const n = questionMediaMarkup(e);
     return /<textarea\b/i.test(n);
-  }, sa = /<\s*img\b[^>]*>/gi, oa = /\bsrc\s*=\s*["']([^"']+)["']/i, alignQuestionImages = (e, t) => {
+  }, ca = /<\s*img\b[^>]*>/gi, ua = /\bsrc\s*=\s*["']([^"']+)["']/i, alignQuestionImages = (e, t) => {
     const n = t.parts || [], a = t.failures || [];
     if (!n.length && !a.length) return {
-      text: e.replace(sa, ""),
+      text: e.replace(ca, ""),
       parts: [],
       markers: new Map
     };
@@ -14295,9 +14222,9 @@
     n.forEach((e => {
       e.url && i.set(resolveImageSrc(e.url), e);
     }));
-    const s = [], o = new Map, l = e.replace(sa, (e => {
+    const s = [], o = new Map, l = e.replace(ca, (e => {
       var t;
-      const n = resolveImageSrc((null == (t = e.match(oa)) ? void 0 : t[1]) || "");
+      const n = resolveImageSrc((null == (t = e.match(ua)) ? void 0 : t[1]) || "");
       if (!n) return "";
       if (o.has(n)) return `[图${o.get(n)}]`;
       const a = i.get(n);
@@ -14318,7 +14245,7 @@
     const d = (null == i ? void 0 : i.name) || "AI";
     if (null == o ? void 0 : o.aborted) return createFallbackResult(d, "AI 请求已取消");
     const h = ((e, t) => hasQuestionImages(t, e))(n, r);
-    if (h && !((e, t) => !!(null == e ? void 0 : e.enabled) && true === (e.capabilities || Be)[t])(i, "image")) return createFallbackResult(d, "当前 AI 配置不支持图片题目，请在 AI 设置中选择图片题模型");
+    if (h && !((e, t) => !!(null == e ? void 0 : e.enabled) && true === (e.capabilities || Ve)[t])(i, "image")) return createFallbackResult(d, "当前 AI 配置不支持图片题目，请在 AI 设置中选择图片题模型");
     if (hasUnsupportedMedia(stripImageTags(n)) || hasUnsupportedMedia(stripImageTags(questionMediaMarkup(r)))) return createFallbackResult(d, getAiErrorMessage(createAiError("AI_IMAGE_UNSUPPORTED")));
     let m = [], f = [];
     if (h) {
@@ -14367,19 +14294,19 @@
       return createFallbackResult(d, "题面与图片位置无法完整对应");
     }
     const y = h ? ((e, t) => {
-      if (Array.isArray(e) && e.every((e => "string" == typeof e))) return e.map((e => e.replace(sa, (e => {
+      if (Array.isArray(e) && e.every((e => "string" == typeof e))) return e.map((e => e.replace(ca, (e => {
         var n;
-        const a = resolveImageSrc((null == (n = e.match(oa)) ? void 0 : n[1]) || ""), r = t.get(a);
+        const a = resolveImageSrc((null == (n = e.match(ua)) ? void 0 : n[1]) || ""), r = t.get(a);
         return r ? `[图${r}]` : "";
       }))));
-    })(r.options, v.markers) : void 0, b = ((e, t) => "8" === e && isTextAnswerUnknownQuestion(t) ? "4" : e)(a, r), w = ((e, t) => t.length ? [ {
+    })(r.options, v.markers) : void 0, w = ((e, t) => "8" === e && isTextAnswerUnknownQuestion(t) ? "4" : e)(a, r), b = ((e, t) => t.length ? [ {
       type: "text",
       text: e
     }, ...t ] : e)(v.text, v.parts);
-    if ((new TextEncoder).encode(JSON.stringify(w)).byteLength > 5242880) return createFallbackResult(d, "图片与题面超过请求大小限制，请手动核对");
+    if ((new TextEncoder).encode(JSON.stringify(b)).byteLength > 5242880) return createFallbackResult(d, "图片与题面超过请求大小限制，请手动核对");
     if (null == o ? void 0 : o.aborted) return createFallbackResult(d, "AI 请求已取消");
-    const x = await c("ask", i, w, {
-      questionType: b,
+    const x = await c("ask", i, b, {
+      questionType: w,
       stream: false,
       route: t,
       signal: o,
@@ -14398,7 +14325,7 @@
         return a >= 0 ? n[a] : e;
       }))
     } : e)(parseAiAnswer(x.text, {
-      type: b,
+      type: w,
       options: y || r.options || [],
       blankCount: getBlankCount(r)
     }), y, r.options), q = ((e, t) => "preview" === e ? t.valid ? {
@@ -14424,7 +14351,7 @@
       answer: k.answer
     } ]), {
       ...r,
-      type: b
+      type: w
     }), _ = {
       form: d,
       aiGenerated: true,
@@ -14457,14 +14384,14 @@
         res: _,
         matchResult: l || !u ? matchAnswerCandidates(normalizeAnswerCandidates([ _ ]), {
           ...r,
-          type: b
+          type: w
         }) : await u([ _ ], r, !1),
         action: q
       };
     } catch (C) {
       return createFallbackResult(d, "AI 答案填充失败，请手动核对后重试", x.duration, x.text);
     }
-  }, getErrorMessage = (e, t) => e instanceof Error && e.message ? `${t}：${e.message}` : "string" == typeof e && e ? `${t}：${e}` : t, runQuestionPipelineFromSources = async ({task: e, question: t, runToken: n, isCurrentRun: a, askAiEnabled: r, randomAnswerEnabled: i, sources: s}) => {
+  }, toPlainReason = e => cleanQuestionText(e).replace(/\s*\n\s*/g, " ").trim(), getErrorMessage = (e, t) => e instanceof Error && e.message ? `${t}：${e.message}` : "string" == typeof e && e ? `${t}：${e}` : t, runQuestionPipelineFromSources = async ({task: e, question: t, runToken: n, isCurrentRun: a, askAiEnabled: r, randomAnswerEnabled: i, sources: s}) => {
     if ("confirm-ai-preview" === e.kind) return ((e, t) => {
       var n, a;
       const r = {
@@ -14490,52 +14417,65 @@
     const o = "manual-ai" === e.kind, l = "random" === e.kind;
     return (async ({question: e, runToken: t, isCurrentRun: n, askAiEnabled: a, randomAnswerEnabled: r, getCacheAnswer: i, getRemoteAnswers: s, getAiAnswer: o, getRandomFillPlan: l}) => {
       var c, u, p, d;
-      let h = "", m = "", f = [];
+      let h = {
+        status: "no-answer",
+        reason: "未找到可匹配答案"
+      }, m = [];
       try {
         const a = await i(e);
         if (!n(t)) return {
           status: "stale",
           displayAnswers: []
         };
-        f = normalizeAnswerCandidates([ a ]);
-        const r = matchAnswerCandidates(f, e);
+        m = normalizeAnswerCandidates([ a ]);
+        const r = matchAnswerCandidates(m, e);
         if (r.haveAnswer && r.source && r.fillPlan) return {
           status: "answered",
-          displayAnswers: f,
+          displayAnswers: m,
           adoptedSource: r.source,
           fillPlan: r.fillPlan
         };
-      } catch (w) {
+      } catch (y) {
         if (!n(t)) return {
           status: "stale",
           displayAnswers: []
         };
-        h = getErrorMessage(w, "缓存答案读取失败");
+        h = {
+          status: "failed",
+          reason: getErrorMessage(y, "缓存答案读取失败")
+        };
       }
-      let g = [];
+      let f = [];
       try {
         const a = await s(e);
         if (!n(t)) return {
           status: "stale",
           displayAnswers: []
         };
-        g = normalizeAnswerCandidates(a);
-        const r = matchAnswerCandidates(g, e);
+        f = normalizeAnswerCandidates(a);
+        const r = matchAnswerCandidates(f, e);
         if (r.haveAnswer && r.source && r.fillPlan) return {
           status: "answered",
-          displayAnswers: [ ...f, ...g ],
+          displayAnswers: [ ...m, ...f ],
           adoptedSource: r.source,
           fillPlan: r.fillPlan
         };
-        m = (null == (c = g.find((e => e.msg))) ? void 0 : c.msg) || m;
-      } catch (w) {
+        const i = null == (c = f.find((e => e.msg))) ? void 0 : c.msg;
+        i && (h = {
+          status: "no-answer",
+          reason: i
+        });
+      } catch (y) {
         if (!n(t)) return {
           status: "stale",
           displayAnswers: []
         };
-        h = getErrorMessage(w, "远端题库请求失败");
+        h = {
+          status: "failed",
+          reason: getErrorMessage(y, "远端题库请求失败")
+        };
       }
-      let v = [ ...f, ...g ];
+      let g = [ ...m, ...f ];
       if (a && o) try {
         const a = await o(e);
         if (!n(t)) return {
@@ -14547,36 +14487,42 @@
           return !!e && "object" == typeof e && "preview" === (null == (t = e.action) ? void 0 : t.action);
         })(a)) return {
           status: "preview",
-          displayAnswers: v,
+          displayAnswers: g,
           preview: {
             answer: (null == (u = a.res) ? void 0 : u.answer) || [],
             rawText: (null == (p = a.res) ? void 0 : p.rawText) || "",
             reason: "等待用户确认 AI 建议"
           }
         };
-        const r = normalizeAnswerCandidates([ (y = a, y && "object" == typeof y && "res" in y ? y.res : y) ]);
-        v = [ ...v, ...r ];
+        const r = normalizeAnswerCandidates([ (v = a, v && "object" == typeof v && "res" in v ? v.res : v) ]);
+        g = [ ...g, ...r ];
         const i = matchAnswerCandidates(r, e);
         if (i.haveAnswer && i.source && i.fillPlan) return {
           status: "answered",
-          displayAnswers: v,
+          displayAnswers: g,
           adoptedSource: i.source,
           fillPlan: i.fillPlan
         };
-        m = (null == (d = r.find((e => e.msg))) ? void 0 : d.msg) || m;
-      } catch (w) {
+        h = {
+          status: "no-answer",
+          reason: (null == (d = r.find((e => e.msg))) ? void 0 : d.msg) || "AI 未返回可匹配的答案"
+        };
+      } catch (y) {
         if (!n(t)) return {
           status: "stale",
           displayAnswers: []
         };
-        h = getErrorMessage(w, "AI 答案获取失败");
+        h = {
+          status: "failed",
+          reason: isAiError(y) ? y.userMessage : getErrorMessage(y, "AI 答案获取失败")
+        };
       }
-      var y, b;
+      var v;
       if (r && l) {
         const t = l(e);
         if (t) return {
           status: "no-answer",
-          displayAnswers: v,
+          displayAnswers: g,
           adoptedSource: {
             source: "随机答题",
             answer: [],
@@ -14584,13 +14530,13 @@
             priority: 999
           },
           fillPlan: t,
-          failureReason: "随机答题，不代表正确答案"
+          failureReason: a && o ? `${toPlainReason(h.reason)}。随机答题，不代表正确答案` : "随机答题，不代表正确答案"
         };
       }
       return {
-        status: h && !m ? "failed" : "no-answer",
-        displayAnswers: v,
-        failureReason: (b = m || h || "未找到可匹配答案", cleanQuestionText(b).replace(/\s*\n\s*/g, " ").trim())
+        status: h.status,
+        displayAnswers: g,
+        failureReason: toPlainReason(h.reason)
       };
     })({
       question: t,
@@ -14610,9 +14556,9 @@
     });
   };
 
-  let la = 0;
+  let pa = 0;
 
-  const createQuestionTaskId = (e, t, n, a) => `${e}:${t}:${n}:${a}`, createQuestionTask = ({kind: e, index: t, runToken: n, preview: a, now: r = Date.now, nextSeq: i = () => ++la}) => {
+  const createQuestionTaskId = (e, t, n, a) => `${e}:${t}:${n}:${a}`, createQuestionTask = ({kind: e, index: t, runToken: n, preview: a, now: r = Date.now, nextSeq: i = () => ++pa}) => {
     const s = i();
     return {
       id: createQuestionTaskId(e, t, n, s),
@@ -14712,10 +14658,10 @@
       const n = o instanceof Error ? o.message : "string" == typeof o ? o : "";
       return finishWithPhase(t, e, "failed", n ? `答题失败：${n}` : "答题失败，请重试");
     }
-  }, ca = [ "ask", "library", "settings" ], ua = {
+  }, da = [ "ask", "library", "settings" ], ha = {
     page: "ask",
     subPage: ""
-  }, pa = {
+  }, ma = {
     home: {
       page: "ask",
       subPage: ""
@@ -14752,32 +14698,32 @@
       page: "settings",
       subPage: "account"
     }
-  }, da = {
+  }, fa = {
     settings: "",
     logs: "about",
     account: "account"
-  }, ha = {
+  }, ga = {
     display: "general",
     hotkey: "general",
     system: "general",
     data: "general",
     logs: "about"
-  }, ma = new Set([ "manage", "preview", "tool" ]);
+  }, va = new Set([ "manage", "preview", "tool" ]);
 
   function resolveNextPage(e, t) {
-    return void 0 !== pa[e] ? pa[e] : "system" === e ? {
+    return void 0 !== ma[e] ? ma[e] : "system" === e ? {
       page: "settings",
-      subPage: da[t ?? ""] ?? ""
-    } : "settings" === e && void 0 !== ha[t ?? ""] ? {
+      subPage: fa[t ?? ""] ?? ""
+    } : "settings" === e && void 0 !== ga[t ?? ""] ? {
       page: "settings",
-      subPage: ha[t ?? ""]
-    } : "library" === e && ma.has(t ?? "") ? {
+      subPage: ga[t ?? ""]
+    } : "library" === e && va.has(t ?? "") ? {
       page: "library",
       subPage: ""
-    } : ca.includes(e) ? {
+    } : da.includes(e) ? {
       page: e,
       subPage: t ?? ""
-    } : ua;
+    } : ha;
   }
 
   function normalizeDialogWidth(e) {
@@ -14785,7 +14731,7 @@
     return Number.isFinite(t) ? Math.max(480, Math.min(1200, Math.round(t))) : 760;
   }
 
-  const fa = {
+  const ya = {
     debug: true,
     searchApi: [],
     defaultShowFloat: false,
@@ -14808,26 +14754,26 @@
     dialogWidth: 760
   };
 
-  const ga = function() {
+  const wa = function() {
     const e = Cache.get("app") || {}, t = {
-      ...fa
+      ...ya
     };
     for (const [n, a] of Object.entries(e)) "gpt" !== n && "alert" !== n && void 0 !== a && (t[n] = a);
     if (e.gpt) {
       const n = new Map;
       e.gpt.forEach((e => {
         n.set(e.name, e.key);
-      })), t.gpt = fa.gpt.map((e => ({
+      })), t.gpt = ya.gpt.map((e => ({
         ...e,
         key: n.get(e.name) || ""
       })));
     }
-    return t.alert = fa.alert, t.gptIndex >= t.gpt.length && (t.gptIndex = 0), t.dialogWidth = normalizeDialogWidth(t.dialogWidth), 
+    return t.alert = ya.alert, t.gptIndex >= t.gpt.length && (t.gptIndex = 0), t.dialogWidth = normalizeDialogWidth(t.dialogWidth), 
     t;
   }();
 
   function getApp() {
-    return Cache.get("app") || fa;
+    return Cache.get("app") || ya;
   }
 
   !function(e) {
@@ -14836,28 +14782,28 @@
       ...e
     };
     Cache.set("app", t);
-  }(ga);
+  }(wa);
 
-  const va = {
+  const ba = {
     display: [ {
       type: "switch",
       label: "默认显示悬浮",
       name: "defaultShowFloat",
-      value: ga.defaultShowFloat,
+      value: wa.defaultShowFloat,
       desc: "打开页面时是否显示悬浮窗",
       options: []
     }, {
       type: "switch",
       label: "强制隐藏",
       name: "hideFloat",
-      value: ga.hideFloat,
+      value: wa.hideFloat,
       desc: "仅热键或点击右下角图片才显示悬浮窗",
       options: []
     }, {
       type: "switch",
       label: "气泡提示",
       name: "alertBubble",
-      value: ga.alertBubble,
+      value: wa.alertBubble,
       desc: "右下角气泡提示是否开启",
       options: []
     } ],
@@ -14865,14 +14811,14 @@
       type: "switch",
       label: "检测更新",
       name: "checkUpdate",
-      value: ga.checkUpdate,
+      value: wa.checkUpdate,
       desc: "打开页面时是否检测更新",
       options: []
     }, {
       type: "switch",
       label: "iframe优化(测试)",
       name: "iframe",
-      value: ga.iframe,
+      value: wa.iframe,
       desc: "针对深度嵌套网页的优化，适合单任务页使用，多任务可能会导致弹窗过多。\n 注意：该功能为测试功能，可能存在未知问题，请谨慎使用",
       options: []
     } ],
@@ -14881,26 +14827,26 @@
       type: "switch",
       label: "启用快捷键",
       name: "hotkeyEnabled",
-      value: ga.hotkeyEnabled,
+      value: wa.hotkeyEnabled,
       desc: "是否启用快捷键显隐悬浮窗",
       options: []
     }, {
       type: "hotkey",
       label: "快捷键设置",
       name: "hotkey",
-      value: ga.hotkey,
+      value: wa.hotkey,
       desc: "点击输入框后按下想要设置的快捷键组合（支持Ctrl、Shift、Alt组合键）",
       options: []
     } ]
-  }, ya = pinia.defineStore("app", {
+  }, xa = pinia.defineStore("app", {
     state: () => {
-      const e = resolveNextPage(ga.page, ga.subPage);
+      const e = resolveNextPage(wa.page, wa.subPage);
       return {
-        app: ga,
-        script: it.script,
+        app: wa,
+        script: lt.script,
         page: e.page,
         subPage: e.subPage,
-        ConfigInput: va,
+        ConfigInput: ba,
         searchOpen: false,
         logs: [ {
           time: (new Date).toLocaleString(),
@@ -14954,15 +14900,15 @@
     };
   }
 
-  const ba = Cache.get("user", {}), wa = pinia.defineStore("user", {
+  const ka = Cache.get("user", {}), qa = pinia.defineStore("user", {
     state: () => ({
-      user: ba.user || null,
+      user: ka.user || null,
       notice: "",
       noticeLoaded: false,
       noticeFetchedAt: 0,
-      apiKey: ba.api_key || "",
-      isLoggedIn: !!ba.user,
-      loginTime: ba.login_time || 0
+      apiKey: ka.api_key || "",
+      isLoggedIn: !!ka.user,
+      loginTime: ka.login_time || 0
     }),
     getters: {
       username: e => {
@@ -15137,16 +15083,16 @@
         this.isLoggedIn = true);
       }
     }
-  }), xa = {
+  }), Aa = {
     get: e => Cache.get(e),
     set: (e, t) => Cache.set(e, t)
   };
 
-  const ka = new WeakMap, operationMap = e => {
+  const _a = new WeakMap, operationMap = e => {
     const n = vue.toRaw(e);
-    let a = ka.get(n);
-    return a || (a = new Map, ka.set(n, a)), a;
-  }, qa = "ai_gateway_credential", Aa = new WeakMap, imageContext = e => JSON.stringify({
+    let a = _a.get(n);
+    return a || (a = new Map, _a.set(n, a)), a;
+  }, Ca = "ai_gateway_credential", Sa = new WeakMap, imageContext = e => JSON.stringify({
     connection: e.settings.connection || "cloud",
     gateway: e.settings.gateway,
     gatewayKey: e.gatewayCredential(),
@@ -15158,25 +15104,25 @@
     transport: e.settings.transport
   }), imageState = e => {
     const n = vue.toRaw(e), a = imageContext(e);
-    let r = Aa.get(n);
+    let r = Sa.get(n);
     return r || (r = {
       context: a,
       proofs: new ImageVerification,
       sequences: new Map,
       nextSequence: 0
-    }, Aa.set(n, r)), r.context !== a && (r.context = a, r.proofs.clear(), r.sequences.clear(), 
+    }, Sa.set(n, r)), r.context !== a && (r.context = a, r.proofs.clear(), r.sequences.clear(), 
     e.imageChecks = {}), r;
-  }, _a = pinia.defineStore("ai", {
+  }, Ta = pinia.defineStore("ai", {
     state: () => ({
       imageChecks: {},
       gatewayKeyVersion: 0,
       aiMsg: "",
       aiLoading: false,
-      settings: loadAiSettingsFrom(xa, ze, getApp),
+      settings: loadAiSettingsFrom(Aa, Re, getApp),
       catalog: {
         seq: 0,
         fetchedAt: 0,
-        channels: ze
+        channels: Re
       },
       catalogLoading: false,
       connectionTestingId: "",
@@ -15240,11 +15186,11 @@
       gatewayCredential(e) {
         var t;
         e ?? (e = (null == (t = this.settings.gateway) ? void 0 : t.baseUrl) || Ae);
-        const n = Cache.get(qa);
+        const n = Cache.get(Ca);
         return normalizeGatewayUrl(e) && (null == n ? void 0 : n.baseUrl) === normalizeGatewayUrl(e) && "string" == typeof n.value ? n.value : "";
       },
       removeGatewayCredential() {
-        this.cancelOperations(), Cache.remove(qa), this.gatewayKeyVersion++, imageState(this), 
+        this.cancelOperations(), Cache.remove(Ca), this.gatewayKeyVersion++, imageState(this), 
         delete this.connectionMessages["local-gateway"];
       },
       saveGateway(e, t) {
@@ -15259,10 +15205,10 @@
           baseUrl: n,
           model: r.model,
           providerKind: r.providerKind
-        }, a ? Cache.set(qa, {
+        }, a ? Cache.set(Ca, {
           baseUrl: n,
           value: a
-        }) : Cache.remove(qa), this.gatewayKeyVersion++, this.saveSettings(), delete this.connectionMessages["local-gateway"];
+        }) : Cache.remove(Ca), this.gatewayKeyVersion++, this.saveSettings(), delete this.connectionMessages["local-gateway"];
       },
       async loadGatewayModels(e, t = "") {
         const n = createGatewayConfig({
@@ -15326,7 +15272,7 @@
         this.aiMsg = "", this.aiLoading = false;
       },
       saveSettings() {
-        this.cancelOperations(), this.settings = saveAiSettingsTo(xa, this.settings), imageState(this);
+        this.cancelOperations(), this.settings = saveAiSettingsTo(Aa, this.settings), imageState(this);
       },
       saveCustomChannel(e, t) {
         this.cancelOperations();
@@ -15365,10 +15311,10 @@
             defaultChannelId: e.defaultChannelId || n
           };
         }(this.settings, t, e);
-        this.settings = saveAiSettingsTo(xa, n), imageState(this), delete this.connectionMessages[e], 
+        this.settings = saveAiSettingsTo(Aa, n), imageState(this), delete this.connectionMessages[e], 
         delete this.connectionRequestTokens[e], delete this.connectionTestingIds[e];
       },
-      async loadCatalog() {
+      async loadCatalog(e = false) {
         if (!this.catalogLoading) {
           this.catalogLoading = true;
           try {
@@ -15388,7 +15334,7 @@
                 }).promise;
                 return "string" == typeof e.response ? JSON.parse(e.response) : e.response ?? JSON.parse(e.responseText || "{}");
               }
-            });
+            }, e);
           } finally {
             this.catalogLoading = false;
           }
@@ -15403,14 +15349,14 @@
       },
       isImageVerified(e) {
         var n;
-        const a = Aa.get(vue.toRaw(this));
+        const a = Sa.get(vue.toRaw(this));
         return "passed" === (null == (n = this.imageChecks[e.config.id]) ? void 0 : n.status) && !!a && a.context === imageContext(this) && a.proofs.passed({
           config: e.config,
           route: this.routeContextFor(e)
         });
       },
       imageStatus(e) {
-        const n = this.selectTargetById(e), a = this.imageChecks[e], r = Aa.get(vue.toRaw(this));
+        const n = this.selectTargetById(e), a = this.imageChecks[e], r = Sa.get(vue.toRaw(this));
         return r && r.context === imageContext(this) ? "passed" !== (null == a ? void 0 : a.status) || n && this.isImageVerified(n) ? a || {
           status: "untested",
           message: "本页尚未完成图片测试"
@@ -15496,9 +15442,9 @@
       routeContextFor(e) {
         if (!e.config.local) return {
           channel: e.channel,
-          apiKey: wa().apiKey || "",
+          apiKey: qa().apiKey || "",
           transport: this.settings.transport,
-          modelId: e.instance.modelId
+          modelId: e.config.model
         };
       },
       catalogForDisplay() {
@@ -15586,7 +15532,7 @@
         }));
       }));
     }();
-  }, Ca = new WeakMap, Sa = new WeakMap, Ta = pinia.defineStore("ask", {
+  }, Ia = new WeakMap, Ea = new WeakMap, Ua = pinia.defineStore("ask", {
     state: () => ({
       questionList: [],
       questionInx: 0,
@@ -15622,9 +15568,9 @@
     }),
     actions: {
       beginRun(e) {
-        const n = Ca.get(vue.toRaw(this));
+        const n = Ia.get(vue.toRaw(this));
         null == n || n.controller.abort();
-        const a = _a();
+        const a = Ta();
         a.releaseCancellation("answer-run"), a.cancelOperation("answer");
         const r = createNextRunToken(this), capture = e => {
           const t = a.selectTarget("ask", e);
@@ -15633,7 +15579,7 @@
             route: a.routeContextFor(t)
           })) : void 0;
         };
-        return Ca.set(vue.toRaw(this), {
+        return Ia.set(vue.toRaw(this), {
           token: r,
           scope: e,
           controller: new AbortController,
@@ -15663,7 +15609,7 @@
         });
       },
       clearQuestion() {
-        this.pause(), Ca.delete(vue.toRaw(this)), this.resumePending = false, this.aiPreview = null, 
+        this.pause(), Ia.delete(vue.toRaw(this)), this.resumePending = false, this.aiPreview = null, 
         this.aiProgress = null, this.questionList = [];
       },
       getQuestion() {
@@ -15715,8 +15661,8 @@
             var e, r, i;
             const s = this.beginRun("auto");
             a = s;
-            const o = null == (e = Ca.get(vue.toRaw(this))) ? void 0 : e.completed;
-            for (let a = (null == (r = Ca.get(vue.toRaw(this))) ? void 0 : r.startIndex) ?? this.questionInx; a < this.questionList.length && this.start; a++) {
+            const o = null == (e = Ia.get(vue.toRaw(this))) ? void 0 : e.completed;
+            for (let a = (null == (r = Ia.get(vue.toRaw(this))) ? void 0 : r.startIndex) ?? this.questionInx; a < this.questionList.length && this.start; a++) {
               const e = null == o ? void 0 : o.get(a);
               if (e && e.question === this.questionList[a] && e.identity === questionIdentity(this.questionList[a])) continue;
               if (this.skipFinish && 1 === this.questionList[a].status) continue;
@@ -15746,7 +15692,7 @@
           if (this.restartPending && "noop" !== r) return this.restartPending = !1, this.loadingRunToken === a && (this.loading = !1), 
           void (await this.toggleStart());
           if ("start" !== r) return;
-          isRunTokenCurrent(this, a) && !(null == (e = Ca.get(vue.toRaw(this))) ? void 0 : e.controller.signal.aborted) && this.finishRun(n);
+          isRunTokenCurrent(this, a) && !(null == (e = Ia.get(vue.toRaw(this))) ? void 0 : e.controller.signal.aborted) && this.finishRun(n);
         } catch (r) {
           n.app.alert = "答题中断，请重试";
         } finally {
@@ -15757,7 +15703,7 @@
       },
       finishRun(e = getAppStore()) {
         var t;
-        _a().releaseCancellation("answer-run"), this.resumePending = false, "running" === (null == (t = this.aiProgress) ? void 0 : t.phase) && (this.aiProgress.phase = "done", 
+        Ta().releaseCancellation("answer-run"), this.resumePending = false, "running" === (null == (t = this.aiProgress) ? void 0 : t.phase) && (this.aiProgress.phase = "done", 
         this.aiProgress.endedAt = Date.now()), this.autoNext && this.rule.finish && this.rule.finish({
           question: this.questionList
         }), this.formMap = {}, this.questionList.forEach((t => {
@@ -15782,11 +15728,11 @@
       },
       publishQuestionTaskPreview(e, n) {
         const a = this.questionList[e], r = vue.toRaw(this);
-        n && a ? (Sa.set(r, {
+        n && a ? (Ea.set(r, {
           question: a,
           html: a.html,
           identity: questionIdentity(a)
-        }), this.aiProgress && (this.aiProgress.phase = "preview")) : Sa.delete(r), this.aiPreview = n ? {
+        }), this.aiProgress && (this.aiProgress.phase = "preview")) : Ea.delete(r), this.aiPreview = n ? {
           index: e,
           answer: n.answer,
           rawText: n.rawText,
@@ -15797,7 +15743,7 @@
       },
       createQuestionRunnerDeps(e) {
         getAppStore();
-        const n = Ca.get(vue.toRaw(this)), isCurrent = () => isRunTokenCurrent(this, e) && (null == n ? void 0 : n.token) === e && !n.controller.signal.aborted;
+        const n = Ia.get(vue.toRaw(this)), isCurrent = () => isRunTokenCurrent(this, e) && (null == n ? void 0 : n.token) === e && !n.controller.signal.aborted;
         return {
           getQuestion: e => this.questionList[e],
           isCurrentRun: t => t === e && isCurrent(),
@@ -15949,7 +15895,7 @@
       async fetchAIAnswer(e, n, a) {
         var r;
         a ?? (a = this.runToken);
-        const i = _a(), s = Ca.get(vue.toRaw(this));
+        const i = Ta(), s = Ia.get(vue.toRaw(this));
         if (!s || s.token !== a || s.controller.signal.aborted || "off" === s.usage) throw new Error("AI 已关闭或请求已取消");
         const o = questionIdentity(n), l = n.html;
         n.aiQuality = {
@@ -16018,10 +15964,10 @@
       async confirmAiPreview() {
         var e;
         if (!this.aiPreview || this.loading || this.lock) return;
-        const n = this.aiPreview, a = this.questionList[n.index], r = Sa.get(vue.toRaw(this));
+        const n = this.aiPreview, a = this.questionList[n.index], r = Ea.get(vue.toRaw(this));
         if (!a || !r || r.question !== a || r.html !== a.html || r.identity !== questionIdentity(a)) return void (this.aiPreview = null);
         const i = this.beginRun("manual");
-        Ca.get(vue.toRaw(this)).attempted.add(n.index), this.aiProgress && (this.aiProgress.token = i, 
+        Ia.get(vue.toRaw(this)).attempted.add(n.index), this.aiProgress && (this.aiProgress.token = i, 
         this.aiProgress.phase = "running");
         const s = createQuestionTask({
           kind: "confirm-ai-preview",
@@ -16054,7 +16000,7 @@
       },
       async prepareAiImageAnswer(e, n) {
         var a, r;
-        const i = Ca.get(vue.toRaw(this)), s = this.questionList[e];
+        const i = Ia.get(vue.toRaw(this)), s = this.questionList[e];
         if (i && i.token === n && s) {
           this.loading = true, this.loadingRunToken = n, this.aiLoadingIndex = e, this.loadingText = "正在准备题干与选项图片，确认前不调用答题模型";
           try {
@@ -16069,7 +16015,7 @@
               phase: "running"
             }, !i.image) throw new Error(i.imageCandidate ? "请先在 AI 设置中完成当前模型的真实图片测试" : "当前 AI 配置不支持图片题目，请在 AI 设置中选择支持图片的模型");
             i.deadline = Date.now() + 3e5, this.setQuestionPhase(e, "preparing");
-            const t = Date.now(), o = await _a().runOperation("answer", (e => prepareImageQuestion(s, {
+            const t = Date.now(), o = await Ta().runOperation("answer", (e => prepareImageQuestion(s, {
               signal: e
             })), Math.min(i.image.config.timeout, 6e4), i.controller.signal);
             if (!isRunTokenCurrent(this, n) || i.controller.signal.aborted || this.questionList[e] !== s || !validPreparedImages(s, o)) return;
@@ -16090,13 +16036,13 @@
             this.setQuestionPhase(e, "failed", void 0, t), this.aiProgress && (this.aiProgress.phase = "done", 
             this.aiProgress.endedAt = Date.now());
           } finally {
-            this.loadingRunToken === n && (this.loading = false, this.aiLoadingIndex = -1, this.aiImagePreview || _a().releaseCancellation("answer-run"), 
+            this.loadingRunToken === n && (this.loading = false, this.aiLoadingIndex = -1, this.aiImagePreview || Ta().releaseCancellation("answer-run"), 
             this.finishLoading(n));
           }
         }
       },
       async confirmAiImageAnswer() {
-        const e = this.aiImagePreview, n = Ca.get(vue.toRaw(this));
+        const e = this.aiImagePreview, n = Ia.get(vue.toRaw(this));
         if (!e || !n || this.loading || this.lock) return;
         const a = this.questionList[e.index];
         isRunTokenCurrent(this, e.token) && !n.controller.signal.aborted && this.questionInx === e.index && n.imageQuestion === a && n.prepared && validPreparedImages(a, n.prepared) ? (this.aiImagePreview = null, 
@@ -16104,7 +16050,7 @@
       },
       async aiAnswer(e) {
         if (this.fillInProgress) return;
-        if ("off" === _a().usage) return void (this.loadingText = "AI 已关闭，请在 AI 设置中选择仅手动或自动补答");
+        if ("off" === Ta().usage) return void (this.loadingText = "AI 已关闭，请在 AI 设置中选择仅手动或自动补答");
         const t = this.beginRun("manual"), n = this.questionList[e];
         return n && hasQuestionImages(n) ? this.prepareAiImageAnswer(e, t) : this.executeAiAnswer(e, t);
       },
@@ -16120,32 +16066,32 @@
           c.aiMsg = "";
           try {
             const s = await runQuestionTask(l, this.createQuestionRunnerDeps(n));
-            if (!isRunTokenCurrent(this, n) || (null == (a = Ca.get(vue.toRaw(this))) ? void 0 : a.controller.signal.aborted) || "cancelled" === s.phase) return;
+            if (!isRunTokenCurrent(this, n) || (null == (a = Ia.get(vue.toRaw(this))) ? void 0 : a.controller.signal.aborted) || "cancelled" === s.phase) return;
             if ("preview" === s.phase && (null == (r = this.aiPreview) ? void 0 : r.index) === e) return void (c.aiMsg = this.aiPreview.rawText || s.reason || "");
             if (s.reason) c.aiMsg = createManualAiDisplayMessage(!1, "", s.reason); else if (null == (i = c.answer) ? void 0 : i.length) {
               const e = c.answer[c.answer.length - 1], t = (null == e ? void 0 : e.rawText) || (Array.isArray(null == e ? void 0 : e.answer) ? e.answer.join("、") : "");
               c.aiMsg = createManualAiDisplayMessage("done" === s.phase, t, "AI 未采纳该答案");
             }
           } catch {
-            if (!isRunTokenCurrent(this, n) || (null == (s = Ca.get(vue.toRaw(this))) ? void 0 : s.controller.signal.aborted)) return;
+            if (!isRunTokenCurrent(this, n) || (null == (s = Ia.get(vue.toRaw(this))) ? void 0 : s.controller.signal.aborted)) return;
             const a = "AI 响应异常，请检查 AI 设置中的连接、模型和密钥";
             c.aiMsg = a, this.aiFailureMap[e] = a, this.setQuestionPhase(e, "failed", l, a);
           } finally {
             this.loadingRunToken === n && (this.loading = false, this.aiLoadingIndex = -1, (null == (o = this.aiProgress) ? void 0 : o.token) === n && "running" === this.aiProgress.phase && (this.aiProgress.phase = "done", 
-            this.aiProgress.endedAt = Date.now()), this.aiPreview || this.aiImagePreview || _a().releaseCancellation("answer-run"), 
+            this.aiProgress.endedAt = Date.now()), this.aiPreview || this.aiImagePreview || Ta().releaseCancellation("answer-run"), 
             this.finishLoading(n));
           }
         }
       },
       pause() {
         this.restartPending = false;
-        const e = Ca.get(vue.toRaw(this));
-        this.aiPreview = null, this.aiImagePreview = null, Sa.delete(vue.toRaw(this)), e && (e.prepared = void 0, 
+        const e = Ia.get(vue.toRaw(this));
+        this.aiPreview = null, this.aiImagePreview = null, Ea.delete(vue.toRaw(this)), e && (e.prepared = void 0, 
         e.preparedMs = void 0, e.imageQuestion = void 0), this.resumePending = "auto" === (null == e ? void 0 : e.scope), 
         null == e || e.controller.abort();
         const n = this.aiLoadingIndex >= 0 ? this.aiLoadingIndex : this.questionInx, a = this.questionList[n];
         e && a && [ "preparing", "searching", "matched", "published", "rendering", "filling", "preview" ].includes(a.phase || "") && this.setQuestionPhase(n, "cancelled"), 
-        _a().releaseCancellation("answer-run"), _a().cancelOperation("answer"), !this.aiProgress || "running" !== this.aiProgress.phase && "preview" !== this.aiProgress.phase || (this.aiProgress.phase = "stopped", 
+        Ta().releaseCancellation("answer-run"), Ta().cancelOperation("answer"), !this.aiProgress || "running" !== this.aiProgress.phase && "preview" !== this.aiProgress.phase || (this.aiProgress.phase = "stopped", 
         this.aiProgress.endedAt = Date.now()), this.start = false, createNextRunToken(this);
       },
       finishLoading(e) {
@@ -16153,7 +16099,7 @@
         this.toggleStart()));
       },
       restart() {
-        this.pause(), Ca.delete(vue.toRaw(this)), this.resumePending = false;
+        this.pause(), Ia.delete(vue.toRaw(this)), this.resumePending = false;
         const e = {
           questionInx: 0,
           start: false
@@ -16343,13 +16289,13 @@
           images: v.parts
         };
         discussionMessages(y);
-        const b = Date.now() - f;
+        const w = Date.now() - f;
         m.close(), this.active = null, this.pending = {
           invocation: p,
           input: y,
           prepared: g,
           startedAt: f,
-          preparationMs: b,
+          preparationMs: w,
           fingerprint: d
         }, this.state.phase = "preview", this.state.context = y.context, this.state.images = g ? g.slots.map((e => ({
           label: e.label,
@@ -16402,45 +16348,45 @@
     }
   }
 
-  const Ia = {
+  const Pa = {
     class: "aah-card ai-explanation",
     "aria-label": "本题 AI 讲解"
-  }, Ea = {
+  }, $a = {
     class: "explanation-toolbar"
-  }, Ua = vue.createElementVNode("strong", null, "本题讲解", -1), Pa = [ "disabled" ], $a = vue.createElementVNode("p", null, "仅供学习核对，不写卷面或答案缓存、不计入答题命中与提交统计，也不扣爱问答积分。题目可能由网关或所选渠道转发到云端，服务商费用由所选服务结算；停止或超时仍可能计费。", -1), La = vue.createElementVNode("p", null, "仅本页保留最近 5 轮，发送最近至多 4 轮；切题、换配置或离开答题页即清空。参考答案未经认证。本轮未联网。", -1), Ma = vue.createElementVNode("strong", null, "你的问题", -1), Oa = {
+  }, La = vue.createElementVNode("strong", null, "本题讲解", -1), Ma = [ "disabled" ], Oa = vue.createElementVNode("p", null, "仅供学习核对，不写卷面或答案缓存、不计入答题命中与提交统计，也不扣爱问答积分。题目可能由网关或所选渠道转发到云端，服务商费用由所选服务结算；停止或超时仍可能计费。", -1), Ha = vue.createElementVNode("p", null, "仅本页保留最近 5 轮，发送最近至多 4 轮；切题、换配置或离开答题页即清空。参考答案未经认证。本轮未联网。", -1), za = vue.createElementVNode("strong", null, "你的问题", -1), ja = {
     class: "explanation-text"
-  }, Ha = vue.createElementVNode("strong", null, "AI 讲解 · 待核对", -1), ja = {
+  }, Na = vue.createElementVNode("strong", null, "AI 讲解 · 待核对", -1), Da = {
     class: "explanation-text",
     "aria-label": "AI 讲解内容"
-  }, za = {
+  }, Ra = {
     key: 0
-  }, Na = {
+  }, Fa = {
     key: 0,
     role: "status"
-  }, Da = {
+  }, Ba = {
     key: 1,
     role: "status"
-  }, Ra = {
+  }, Ga = {
     key: 2,
     role: "status"
-  }, Fa = {
+  }, Ka = {
     key: 3,
     class: "explanation-pair",
     "aria-label": "讲解发送预览"
-  }, Ba = vue.createElementVNode("strong", null, "确认发送本题讲解", -1), Ka = {
+  }, Va = vue.createElementVNode("strong", null, "确认发送本题讲解", -1), Wa = {
     class: "explanation-text"
-  }, Ga = {
+  }, Qa = {
     class: "explanation-text"
-  }, Va = vue.createElementVNode("summary", null, "查看发送题面", -1), Wa = {
+  }, Ja = vue.createElementVNode("summary", null, "查看发送题面", -1), Za = {
     class: "explanation-text"
-  }, Qa = [ "src", "alt" ], Ja = {
+  }, Xa = [ "src", "alt" ], Ya = {
     class: "explanation-toolbar"
-  }, Za = [ "disabled" ], Xa = [ "disabled" ], Ya = {
+  }, er = [ "disabled" ], tr = [ "disabled" ], nr = {
     class: "explanation-toolbar"
-  }, er = [ "disabled" ], tr = [ "disabled" ], nr = "讲解这道题的思路、步骤和易错点。", ar = vue.defineComponent({
+  }, ar = [ "disabled" ], rr = [ "disabled" ], ir = "讲解这道题的思路、步骤和易错点。", sr = vue.defineComponent({
     __name: "AiExplanation",
     setup(e) {
-      const t = Ta(), n = _a(), a = ya(), b = vue.ref(false), w = vue.ref(nr), x = vue.computed((() => t.start || t.loading || !!t.aiImagePreview || !!t.aiPreview)), capture = e => {
+      const t = Ua(), n = Ta(), a = xa(), w = vue.ref(false), b = vue.ref(ir), x = vue.computed((() => t.start || t.loading || !!t.aiImagePreview || !!t.aiPreview)), capture = e => {
         const t = n.selectTarget("ask", e ? "image" : "text");
         return t ? {
           config: t.config,
@@ -16454,7 +16400,7 @@
         }
       }), q = vue.shallowRef(k.snapshot()), A = vue.computed((() => !!capture(false)));
       function clear() {
-        k.clear(), w.value = nr;
+        k.clear(), b.value = ir;
       }
       vue.watch((() => {
         try {
@@ -16469,78 +16415,78 @@
           return `invalid:${t.questionInx}`;
         }
       }), (() => {
-        clear(), b.value = false;
+        clear(), w.value = false;
       }), {
         flush: "sync"
       });
       const _ = n.registerCancellation("discussion-session", (() => {
-        clear(), b.value = false;
+        clear(), w.value = false;
       }));
-      async function preview(e = w.value) {
-        !x.value && A.value && (b.value = true, w.value = e, await k.preview(e));
+      async function preview(e = b.value) {
+        !x.value && A.value && (w.value = true, b.value = e, await k.preview(e));
       }
       async function confirm() {
-        x.value || (await k.confirm(), "done" === q.value.phase && (w.value = ""));
+        x.value || (await k.confirm(), "done" === q.value.phase && (b.value = ""));
       }
       vue.onBeforeUnmount((() => {
         _(), k.clear();
       }));
       const C = vue.computed((() => [ "preparing", "waiting" ].includes(q.value.phase)));
-      return (e, t) => (vue.openBlock(), vue.createElementBlock("section", Ia, [ vue.createElementVNode("div", Ea, [ Ua, A.value ? (vue.openBlock(), vue.createElementBlock("button", {
+      return (e, t) => (vue.openBlock(), vue.createElementBlock("section", Pa, [ vue.createElementVNode("div", $a, [ La, A.value ? (vue.openBlock(), vue.createElementBlock("button", {
         key: 1,
         class: "aah-btn aah-btn-small",
         disabled: x.value,
-        onClick: t[1] || (t[1] = e => b.value ? (clear(), b.value = false) : preview())
-      }, vue.toDisplayString(b.value ? "关闭讲解" : "AI 讲解"), 9, Pa)) : (vue.openBlock(), vue.createElementBlock("button", {
+        onClick: t[1] || (t[1] = e => w.value ? (clear(), w.value = false) : preview())
+      }, vue.toDisplayString(w.value ? "关闭讲解" : "AI 讲解"), 9, Ma)) : (vue.openBlock(), vue.createElementBlock("button", {
         key: 0,
         class: "aah-btn aah-btn-small",
         onClick: t[0] || (t[0] = e => vue.unref(a).setPage("settings", "ai"))
-      }, "配置讲解模型")) ]), b.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+      }, "配置讲解模型")) ]), w.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 0
-      }, [ $a, La, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(q.value.pairs, ((e, t) => (vue.openBlock(), vue.createElementBlock("article", {
+      }, [ Oa, Ha, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(q.value.pairs, ((e, t) => (vue.openBlock(), vue.createElementBlock("article", {
         key: t,
         class: "explanation-pair"
-      }, [ Ma, vue.createElementVNode("div", Oa, vue.toDisplayString(e.user), 1), Ha, vue.createElementVNode("div", ja, vue.toDisplayString(e.assistant), 1), e.truncated ? (vue.openBlock(), 
-      vue.createElementBlock("p", za, "本次内容达到长度上限，可能不完整；可追问具体步骤。")) : vue.createCommentVNode("", true) ])))), 128)), "preparing" === q.value.phase ? (vue.openBlock(), 
-      vue.createElementBlock("p", Na, "正在准备完整题面与图片，尚未调用讲解模型。")) : vue.createCommentVNode("", true), "waiting" === q.value.phase ? (vue.openBlock(), 
-      vue.createElementBlock("p", Da, "正在等待 " + vue.toDisplayString(q.value.label) + "；准备与模型共用单次最多 60 秒预算。", 1)) : vue.createCommentVNode("", true), q.value.message ? (vue.openBlock(), 
-      vue.createElementBlock("p", Ra, vue.toDisplayString(q.value.message), 1)) : vue.createCommentVNode("", true), "preview" === q.value.phase ? (vue.openBlock(), 
-      vue.createElementBlock("div", Fa, [ Ba, vue.createElementVNode("p", null, vue.toDisplayString(q.value.label) + " · 将发送本题题面、完整选项、参考答案及最近对话，可能产生模型费用。预览最多保留五分钟。", 1), vue.createElementVNode("div", Ka, "追问：" + vue.toDisplayString(q.value.question), 1), vue.createElementVNode("div", Ga, "参考答案（未认证）：" + vue.toDisplayString(q.value.reference || "无"), 1), vue.createElementVNode("details", null, [ Va, vue.createElementVNode("div", Wa, vue.toDisplayString(q.value.context), 1) ]), (vue.openBlock(true), 
+      }, [ za, vue.createElementVNode("div", ja, vue.toDisplayString(e.user), 1), Na, vue.createElementVNode("div", Da, vue.toDisplayString(e.assistant), 1), e.truncated ? (vue.openBlock(), 
+      vue.createElementBlock("p", Ra, "本次内容达到长度上限，可能不完整；可追问具体步骤。")) : vue.createCommentVNode("", true) ])))), 128)), "preparing" === q.value.phase ? (vue.openBlock(), 
+      vue.createElementBlock("p", Fa, "正在准备完整题面与图片，尚未调用讲解模型。")) : vue.createCommentVNode("", true), "waiting" === q.value.phase ? (vue.openBlock(), 
+      vue.createElementBlock("p", Ba, "正在等待 " + vue.toDisplayString(q.value.label) + "；准备与模型共用单次最多 60 秒预算。", 1)) : vue.createCommentVNode("", true), q.value.message ? (vue.openBlock(), 
+      vue.createElementBlock("p", Ga, vue.toDisplayString(q.value.message), 1)) : vue.createCommentVNode("", true), "preview" === q.value.phase ? (vue.openBlock(), 
+      vue.createElementBlock("div", Ka, [ Va, vue.createElementVNode("p", null, vue.toDisplayString(q.value.label) + " · 将发送本题题面、完整选项、参考答案及最近对话，可能产生模型费用。预览最多保留五分钟。", 1), vue.createElementVNode("div", Wa, "追问：" + vue.toDisplayString(q.value.question), 1), vue.createElementVNode("div", Qa, "参考答案（未认证）：" + vue.toDisplayString(q.value.reference || "无"), 1), vue.createElementVNode("details", null, [ Ja, vue.createElementVNode("div", Za, vue.toDisplayString(q.value.context), 1) ]), (vue.openBlock(true), 
       vue.createElementBlock(vue.Fragment, null, vue.renderList(q.value.images, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
         key: t,
         class: "explanation-image"
       }, [ vue.createElementVNode("span", null, vue.toDisplayString(e.label), 1), vue.createElementVNode("img", {
         src: e.src,
         alt: e.label
-      }, null, 8, Qa) ])))), 128)), vue.createElementVNode("div", Ja, [ vue.createElementVNode("button", {
+      }, null, 8, Xa) ])))), 128)), vue.createElementVNode("div", Ya, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-primary aah-btn-small",
         disabled: x.value,
         onClick: confirm
-      }, "确认发送讲解", 8, Za), vue.createElementVNode("button", {
+      }, "确认发送讲解", 8, er), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         onClick: t[2] || (t[2] = e => vue.unref(k).cancel())
       }, "取消讲解预览") ]) ])) : vue.createCommentVNode("", true), C.value || "preview" === q.value.phase ? vue.createCommentVNode("", true) : (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 4
       }, [ vue.withDirectives(vue.createElementVNode("textarea", {
-        "onUpdate:modelValue": t[3] || (t[3] = e => w.value = e),
+        "onUpdate:modelValue": t[3] || (t[3] = e => b.value = e),
         class: "aah-input",
         rows: "3",
         maxlength: "1000",
         "aria-label": "本题追问",
         placeholder: "围绕本题继续追问",
         disabled: x.value
-      }, null, 8, Xa), [ [ vue.vModelText, w.value ] ]), vue.createElementVNode("div", Ya, [ vue.createElementVNode("button", {
+      }, null, 8, tr), [ [ vue.vModelText, b.value ] ]), vue.createElementVNode("div", nr, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
-        disabled: x.value || !w.value.trim(),
+        disabled: x.value || !b.value.trim(),
         onClick: t[4] || (t[4] = e => preview())
-      }, vue.toDisplayString(q.value.pairs.length ? "预览追问" : "预览讲解"), 9, er), q.value.pairs.length ? (vue.openBlock(), 
+      }, vue.toDisplayString(q.value.pairs.length ? "预览追问" : "预览讲解"), 9, ar), q.value.pairs.length ? (vue.openBlock(), 
       vue.createElementBlock("button", {
         key: 0,
         class: "aah-btn aah-btn-small",
         disabled: x.value,
         onClick: t[5] || (t[5] = e => preview("换一种讲法，并举一个相关例子。"))
-      }, "换一种讲法", 8, tr)) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
+      }, "换一种讲法", 8, rr)) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         onClick: clear
       }, "清空对话") ]) ], 64)), C.value ? (vue.openBlock(), vue.createElementBlock("button", {
@@ -16553,7 +16499,7 @@
         onClick: clear
       }, "清空对话")) : vue.createCommentVNode("", true) ], 64)) : vue.createCommentVNode("", true) ]));
     }
-  }), rr = new Set([ "preparing", "searching", "matched", "published", "rendering", "filling" ]), ir = {
+  }), or = new Set([ "preparing", "searching", "matched", "published", "rendering", "filling" ]), lr = {
     todo: "未答",
     run: "查找中",
     done: "已答",
@@ -16572,13 +16518,13 @@
     return t;
   }
 
-  const sr = "本地缓存", isAiForm = (e = "") => /AI/i.test(e), hasAnswer = e => {
+  const cr = "本地缓存", isAiSource = e => e.form !== cr && (true === e.aiGenerated || /AI/i.test(e.form || "")), hasAnswer = e => {
     if (e.needLogin) return false;
     const t = e.answer;
     return Array.isArray(t) ? t.length > 0 : t && "object" == typeof t ? Object.keys(t).length > 0 : "string" == typeof t ? t.trim().length > 0 : !!t;
   };
 
-  const or = [ "width", "height", "aria-label" ], lr = {
+  const ur = [ "width", "height", "aria-label" ], pr = {
     key: 0,
     cx: "7",
     cy: "7",
@@ -16587,7 +16533,7 @@
     stroke: "currentColor",
     "stroke-width": "1.5",
     "stroke-dasharray": "2.2 1.8"
-  }, cr = vue.createElementVNode("circle", {
+  }, dr = vue.createElementVNode("circle", {
     cx: "7",
     cy: "7",
     r: "5.5",
@@ -16595,48 +16541,48 @@
     stroke: "currentColor",
     "stroke-opacity": "0.25",
     "stroke-width": "1.5"
-  }, null, -1), ur = vue.createElementVNode("path", {
+  }, null, -1), hr = vue.createElementVNode("path", {
     class: "status-glyph-arc",
     d: "M7 1.5a5.5 5.5 0 0 1 5.5 5.5",
     fill: "none",
     stroke: "currentColor",
     "stroke-width": "1.5",
     "stroke-linecap": "round"
-  }, null, -1), pr = vue.createElementVNode("circle", {
+  }, null, -1), mr = vue.createElementVNode("circle", {
     cx: "7",
     cy: "7",
     r: "6.25",
     fill: "currentColor"
-  }, null, -1), dr = vue.createElementVNode("path", {
+  }, null, -1), fr = vue.createElementVNode("path", {
     d: "M4.4 7.2l1.8 1.8 3.5-3.7",
     fill: "none",
     stroke: "var(--c-bg-surface)",
     "stroke-width": "1.5",
     "stroke-linecap": "round",
     "stroke-linejoin": "round"
-  }, null, -1), hr = vue.createElementVNode("circle", {
+  }, null, -1), gr = vue.createElementVNode("circle", {
     cx: "7",
     cy: "7",
     r: "5.5",
     fill: "none",
     stroke: "currentColor",
     "stroke-width": "1.5"
-  }, null, -1), mr = vue.createElementVNode("path", {
+  }, null, -1), vr = vue.createElementVNode("path", {
     d: "M5 5l4 4M9 5l-4 4",
     stroke: "currentColor",
     "stroke-width": "1.5",
     "stroke-linecap": "round"
-  }, null, -1), fr = vue.createElementVNode("circle", {
+  }, null, -1), yr = vue.createElementVNode("circle", {
     cx: "7",
     cy: "7",
     r: "5.5",
     fill: "none",
     stroke: "currentColor",
     "stroke-width": "1.5"
-  }, null, -1), gr = vue.createElementVNode("path", {
+  }, null, -1), wr = vue.createElementVNode("path", {
     d: "M7 3.25a3.75 3.75 0 0 0 0 7.5z",
     fill: "currentColor"
-  }, null, -1), vr = vue.defineComponent({
+  }, null, -1), br = vue.defineComponent({
     __name: "StatusGlyph",
     props: {
       mark: {},
@@ -16650,23 +16596,23 @@
       height: e.size,
       viewBox: "0 0 14 14",
       role: "img",
-      "aria-label": vue.unref(ir)[e.mark]
-    }, [ "todo" === e.mark ? (vue.openBlock(), vue.createElementBlock("circle", lr)) : "run" === e.mark ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+      "aria-label": vue.unref(lr)[e.mark]
+    }, [ "todo" === e.mark ? (vue.openBlock(), vue.createElementBlock("circle", pr)) : "run" === e.mark ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 1
-    }, [ cr, ur ], 64)) : "done" === e.mark ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+    }, [ dr, hr ], 64)) : "done" === e.mark ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 2
-    }, [ pr, dr ], 64)) : "none" === e.mark ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+    }, [ mr, fr ], 64)) : "none" === e.mark ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 3
-    }, [ hr, mr ], 64)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+    }, [ gr, vr ], 64)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 4
-    }, [ fr, gr ], 64)) ], 10, or))
+    }, [ yr, wr ], 64)) ], 10, ur))
   });
 
   function useAskOverview() {
-    const e = Ta();
+    const e = Ua();
     return vue.computed((() => {
       const t = e.aiPreview ? e.aiPreview.index : -1, n = e.questionList.map(((e, n) => function(e, t = false) {
-        return t || "preview" === e.phase ? "wait" : e.phase && rr.has(e.phase) ? "run" : "done" === e.phase || 1 === e.status ? "done" : "no-answer" === e.phase || "failed" === e.phase || 2 === e.status ? "none" : "todo";
+        return t || "preview" === e.phase ? "wait" : e.phase && or.has(e.phase) ? "run" : "done" === e.phase || 1 === e.status ? "done" : "no-answer" === e.phase || "failed" === e.phase || 2 === e.status ? "none" : "todo";
       }(e, n === t)));
       return {
         marks: n,
@@ -16677,165 +16623,168 @@
     }));
   }
 
-  const yr = [ "data-index", "aria-current", "onClick" ], br = {
+  const xr = [ "data-index", "aria-current", "onClick" ], kr = {
     class: "ask-row-num num"
-  }, wr = {
+  }, qr = {
     class: "ask-row-stem"
-  }, xr = {
+  }, Ar = {
     class: "ask-row-src"
-  }, kr = {
+  }, _r = {
     class: "ask-strip",
     open: ""
-  }, qr = vue.createElementVNode("span", null, "题号", -1), Ar = {
+  }, Cr = vue.createElementVNode("span", null, "题号", -1), Sr = {
     class: "ask-strip-meta num"
-  }, _r = {
+  }, Tr = {
     class: "ask-cells"
-  }, Cr = [ "aria-label", "onClick" ], Sr = {
+  }, Ir = [ "aria-label", "onClick" ], Er = {
     class: "ask-detail scroll",
     "aria-live": "polite"
-  }, Tr = {
+  }, Ur = {
     key: 0,
     class: "aah-card",
     "aria-label": "AI 任务进度"
-  }, Ir = vue.createElementVNode("p", null, "停止保留已有回填；保存结果请在平台核对。模型调用不自动重试，停止或超时仍可能产生服务商费用。", -1), Er = {
+  }, Pr = vue.createElementVNode("p", null, "停止保留已有回填；保存结果请在平台核对。模型调用不自动重试，停止或超时仍可能产生服务商费用。", -1), $r = {
     key: 1,
     class: "aah-card",
     "aria-label": "本题 AI 质量阶段"
-  }, Ur = vue.createElementVNode("strong", null, "本次 AI 结果", -1), Pr = {
+  }, Lr = vue.createElementVNode("strong", null, "本次 AI 结果", -1), Mr = {
     key: 2,
     class: "aah-alert aah-alert-info"
-  }, $r = {
-    class: "ask-detail-head"
-  }, Lr = {
-    class: "ask-detail-num num"
-  }, Mr = {
-    class: "aah-tag"
   }, Or = {
+    class: "ask-detail-head"
+  }, Hr = {
+    class: "ask-detail-num num"
+  }, zr = {
+    class: "aah-tag"
+  }, jr = {
     class: "ask-detail-actions"
-  }, Hr = [ "disabled" ], jr = [ "disabled" ], zr = [ "innerHTML" ], Nr = [ "innerHTML" ], Dr = {
+  }, Nr = [ "disabled" ], Dr = [ "disabled" ], Rr = [ "innerHTML" ], Fr = [ "innerHTML" ], Br = {
     class: "ask-option-key"
-  }, Rr = [ "innerHTML" ], Fr = [ "innerHTML" ], Br = {
+  }, Gr = [ "innerHTML" ], Kr = [ "innerHTML" ], Vr = {
     class: "ask-option-key"
-  }, Kr = [ "innerHTML" ], Gr = {
+  }, Wr = [ "innerHTML" ], Qr = {
     key: 0,
     class: "ask-match-table"
-  }, Vr = [ "innerHTML" ], Wr = {
+  }, Jr = [ "innerHTML" ], Zr = {
     class: "aah-select"
-  }, Qr = [ "value" ], Jr = {
+  }, Xr = [ "value" ], Yr = {
     key: 5,
     class: "aah-alert aah-alert-danger"
-  }, Zr = {
+  }, ei = {
     key: 6,
     class: "ask-preview",
     "aria-label": "图片发送预览"
-  }, Xr = vue.createElementVNode("div", {
+  }, ti = vue.createElementVNode("div", {
     class: "ask-preview-head"
-  }, [ vue.createElementVNode("strong", null, "核对完整图片后再发送 AI") ], -1), Yr = [ "src", "alt" ], ei = {
+  }, [ vue.createElementVNode("strong", null, "核对完整图片后再发送 AI") ], -1), ni = [ "src", "alt" ], ai = {
     class: "ask-preview-actions"
-  }, ti = [ "disabled" ], ni = {
+  }, ri = [ "disabled" ], ii = {
     key: 7,
     class: "ask-preview"
-  }, ai = {
+  }, si = {
     class: "ask-preview-head"
-  }, ri = vue.createElementVNode("strong", null, "AI 建议", -1), ii = {
+  }, oi = vue.createElementVNode("strong", null, "AI 建议", -1), li = {
     class: "ask-preview-reason"
-  }, si = vue.createElementVNode("p", {
+  }, ci = vue.createElementVNode("p", {
     class: "ask-preview-note"
-  }, "AI 结果仅供参考，确认后才会填入页面。", -1), oi = {
+  }, "AI 结果仅供参考，确认后才会填入页面。", -1), ui = {
     class: "ask-preview-actions"
-  }, li = {
+  }, pi = {
     key: 8,
     class: "aah-alert aah-alert-warning"
-  }, ci = {
+  }, di = {
     class: "ask-sources"
-  }, ui = vue.createElementVNode("h3", {
+  }, hi = vue.createElementVNode("h3", {
     class: "aah-section-title"
-  }, "答案来源", -1), pi = {
+  }, "答案来源", -1), mi = {
     class: "ask-chain",
     "aria-label": "查找链"
-  }, di = vue.createElementVNode("span", {
+  }, fi = vue.createElementVNode("span", {
     class: "ask-chain-dot",
     "aria-hidden": "true"
-  }, null, -1), hi = {
+  }, null, -1), gi = {
     class: "ask-chain-label"
-  }, mi = {
-    class: "ask-chain-state"
-  }, fi = {
-    key: 0,
-    class: "ask-source-empty ask-chain-hint"
-  }, gi = {
-    key: 1,
-    class: "ask-source-table"
   }, vi = {
-    class: "ask-source-name"
+    class: "ask-chain-state"
   }, yi = {
     key: 0,
-    class: "aah-tag aah-tag-primary"
+    class: "ask-source-empty ask-chain-hint"
+  }, wi = {
+    key: 1,
+    class: "ask-source-table"
   }, bi = {
+    class: "ask-source-name"
+  }, xi = {
+    key: 0,
+    class: "aah-tag aah-tag-primary"
+  }, ki = {
     class: "ask-source-answer"
-  }, wi = [ "innerHTML" ], xi = [ "innerHTML" ], ki = [ "innerHTML" ], qi = [ "innerHTML" ], Ai = {
+  }, qi = [ "innerHTML" ], Ai = [ "innerHTML" ], _i = [ "innerHTML" ], Ci = [ "innerHTML" ], Si = {
     class: "ask-source-time num"
-  }, _i = {
+  }, Ti = {
     key: 2,
     class: "ask-source-empty"
-  }, Ci = {
+  }, Ii = {
     key: 9,
     class: "ask-ai"
-  }, Si = {
+  }, Ei = {
     class: "aah-section-title"
-  }, Ti = {
+  }, Ui = {
     key: 0,
     class: "ask-ai-streaming"
-  }, Ii = [ "innerHTML" ], Ei = {
+  }, Pi = [ "innerHTML" ], $i = {
     key: 1,
     class: "ask-source-empty"
-  }, Ui = {
+  }, Li = {
     key: 1,
     class: "ask-empty"
-  }, Pi = vue.createElementVNode("h2", null, "当前页面未识别到题目", -1), $i = vue.createElementVNode("p", null, "打开作业、考试或章节测验页面后会自动识别并开始查找答案。", -1), Li = vue.createElementVNode("li", null, "确认当前网站在支持的平台列表里", -1), Mi = vue.createElementVNode("li", null, "题目在 iframe 里时，等页面完全加载后再打开面板", -1), Oi = vue.createElementVNode("li", null, "识别不到可以先用「搜题」，并把页面地址反馈给作者", -1), Hi = {
+  }, Mi = vue.createElementVNode("h2", null, "当前页面未识别到题目", -1), Oi = vue.createElementVNode("p", null, "打开作业、考试或章节测验页面后会自动识别并开始查找答案。", -1), Hi = vue.createElementVNode("li", null, "确认当前网站在支持的平台列表里", -1), zi = vue.createElementVNode("li", null, "题目在 iframe 里时，等页面完全加载后再打开面板", -1), ji = vue.createElementVNode("li", null, "识别不到可以先用「搜题」，并把页面地址反馈给作者", -1), Ni = {
     class: "ask-empty-actions"
-  }, ji = [ "innerHTML" ], zi = {
+  }, Di = [ "innerHTML" ], Ri = {
     key: 2,
     class: "area-foot"
-  }, Ni = {
+  }, Fi = {
     class: "ask-tally num"
-  }, Di = {
+  }, Bi = {
     class: "is-done",
     title: "已答"
-  }, Ri = vue.createElementVNode("i", null, "已答", -1), Fi = {
+  }, Gi = vue.createElementVNode("i", null, "已答", -1), Ki = {
     class: "is-none",
     title: "无答案"
-  }, Bi = vue.createElementVNode("i", null, "无答案", -1), Ki = {
+  }, Vi = vue.createElementVNode("i", null, "无答案", -1), Wi = {
     key: 0,
     class: "is-wait",
     title: "AI 待确认"
-  }, Gi = vue.createElementVNode("i", null, "待确认", -1), Vi = {
+  }, Qi = vue.createElementVNode("i", null, "待确认", -1), Ji = {
     class: "is-todo",
     title: "未答"
-  }, Wi = vue.createElementVNode("i", null, "未答", -1), Qi = vue.createElementVNode("span", {
+  }, Zi = vue.createElementVNode("i", null, "未答", -1), Xi = vue.createElementVNode("span", {
     class: "area-foot-spacer"
-  }, null, -1), Ji = {
+  }, null, -1), Yi = {
     class: "area-foot-pop"
-  }, Zi = [ "aria-expanded" ], Xi = {
+  }, es = [ "aria-expanded" ], ts = {
     key: 0,
     class: "ask-tips aah-menu scroll",
     role: "note"
-  }, Yi = [ "innerHTML" ], es = {
+  }, ns = [ "innerHTML" ], as = {
     key: 0,
     class: "ask-tips-forms"
-  }, ts = vue.createElementVNode("summary", null, "支持的题型", -1), ns = [ "innerHTML" ], as = vue.defineComponent({
+  }, rs = vue.createElementVNode("summary", null, "支持的题型", -1), is = [ "innerHTML" ], ss = vue.defineComponent({
     __name: "Ask",
     setup(e) {
-      const t = Ta(), a = ya(), s = _a(), l = useAskOverview(), v = vue.ref(null), y = vue.ref(false), q = vue.computed((() => t.questionList.map((e => htmlToPlainText(e.question))))), sourceLabel = (e, n) => {
+      const t = Ua(), a = xa(), s = Ta(), l = useAskOverview(), v = vue.ref(null), y = vue.ref(false), q = vue.computed((() => t.questionList.map((e => {
+        var t;
+        return htmlToPlainText(null == (t = e.question) ? void 0 : t.replace(/<img\b[^>]*>/gi, "〔图〕"));
+      })))), sourceLabel = (e, n) => {
         var a, r;
-        return "done" === n ? (null == (r = null == (a = t.questionList[e]) ? void 0 : a.form) ? void 0 : r.form) || "已作答" : "todo" === n ? "" : ir[n];
+        return "done" === n ? (null == (r = null == (a = t.questionList[e]) ? void 0 : a.form) ? void 0 : r.form) || "已作答" : "todo" === n ? "" : lr[n];
       }, A = vue.computed((() => l.value.marks[t.questionInx] ?? "todo")), _ = vue.computed((() => t.aiLoadingIndex === t.questionInx)), C = vue.computed((() => Boolean(t.current && (t.current.aiMsg || _.value)))), S = vue.computed((() => !!t.aiPreview && t.aiPreview.index === t.questionInx)), T = vue.computed((() => !!t.current && (!t.current.type || "8" == t.current.type && !isTextAnswerUnknownQuestion(t.current)))), I = vue.computed((() => t.current ? typeConvert(t.current.type ?? "", false) : "")), E = vue.computed((() => {
         var e, n;
         return (null == (n = null == (e = t.current) ? void 0 : e.form) ? void 0 : n.form) ?? "";
       })), U = vue.computed((() => {
         var e;
         return function(e) {
-          const t = e.answers.filter((e => e.form === sr)), n = e.answers.filter((e => isAiForm(e.form))), a = e.answers.filter((e => e.form !== sr && !isAiForm(e.form))), settled = e => e.length ? e.some(hasAnswer) ? "hit" : "miss" : null, r = [ {
+          const t = e.answers.filter((e => e.form === cr)), n = e.answers.filter(isAiSource), a = e.answers.filter((e => e.form !== cr && !isAiSource(e))), settled = e => e.length ? e.some(hasAnswer) ? "hit" : "miss" : null, r = [ {
             key: "cache",
             label: "本地缓存",
             state: settled(t) ?? "pending"
@@ -16903,75 +16852,75 @@
           } ] ]),
           "aria-current": n === vue.unref(t).questionInx ? "true" : void 0,
           onClick: e => vue.unref(t).toQuestion(n)
-        }, [ vue.createElementVNode("span", br, vue.toDisplayString(pad(n + 1)), 1), vue.createVNode(vr, {
+        }, [ vue.createElementVNode("span", kr, vue.toDisplayString(pad(n + 1)), 1), vue.createVNode(br, {
           mark: vue.unref(l).marks[n]
-        }, null, 8, [ "mark" ]), vue.createElementVNode("span", wr, vue.toDisplayString(q.value[n] || "（无题干）"), 1), vue.createElementVNode("span", xr, vue.toDisplayString(sourceLabel(n, vue.unref(l).marks[n])), 1) ], 10, yr)))), 128)) ], 512), vue.createElementVNode("details", kr, [ vue.createElementVNode("summary", null, [ qr, vue.createElementVNode("span", Ar, "第 " + vue.toDisplayString(vue.unref(t).questionInx + 1) + " / " + vue.toDisplayString(vue.unref(t).questionList.length) + " 题", 1) ]), vue.createElementVNode("div", _r, [ (vue.openBlock(true), 
+        }, null, 8, [ "mark" ]), vue.createElementVNode("span", qr, vue.toDisplayString(q.value[n] || "（无题干）"), 1), vue.createElementVNode("span", Ar, vue.toDisplayString(sourceLabel(n, vue.unref(l).marks[n])), 1) ], 10, xr)))), 128)) ], 512), vue.createElementVNode("details", _r, [ vue.createElementVNode("summary", null, [ Cr, vue.createElementVNode("span", Sr, "第 " + vue.toDisplayString(vue.unref(t).questionInx + 1) + " / " + vue.toDisplayString(vue.unref(t).questionList.length) + " 题", 1) ]), vue.createElementVNode("div", Tr, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).questionList, ((e, n) => (vue.openBlock(), vue.createElementBlock("button", {
           key: n,
           type: "button",
           class: vue.normalizeClass([ "ask-cell num", [ `is-${vue.unref(l).marks[n]}`, {
             "is-current": n === vue.unref(t).questionInx
           } ] ]),
-          "aria-label": `第 ${n + 1} 题，${vue.unref(ir)[vue.unref(l).marks[n]]}`,
+          "aria-label": `第 ${n + 1} 题，${vue.unref(lr)[vue.unref(l).marks[n]]}`,
           onClick: e => vue.unref(t).toQuestion(n)
-        }, [ vue.createVNode(vr, {
+        }, [ vue.createVNode(br, {
           mark: vue.unref(l).marks[n],
           size: 11
-        }, null, 8, [ "mark" ]), vue.createTextVNode(vue.toDisplayString(n + 1), 1) ], 10, Cr)))), 128)) ]) ]), vue.createElementVNode("section", Sr, [ vue.unref(t).aiProgress ? (vue.openBlock(), 
-        vue.createElementBlock("div", Tr, [ vue.createElementVNode("strong", null, vue.toDisplayString("running" === vue.unref(t).aiProgress.phase ? "AI 任务进行中" : "stopped" === vue.unref(t).aiProgress.phase ? "AI 任务已停止" : "preview" === vue.unref(t).aiProgress.phase ? "AI 等待确认" : "AI 本轮结束"), 1), vue.createElementVNode("p", null, vue.toDisplayString(vue.unref(t).aiProgress.model) + " · 已发送 " + vue.toDisplayString(vue.unref(t).aiProgress.requested) + " 题 · 已处理 " + vue.toDisplayString(vue.unref(t).aiProgress.processed) + " 题 · 实际回填 " + vue.toDisplayString(vue.unref(t).aiProgress.filled) + " 题", 1), Ir, "running" === vue.unref(t).aiProgress.phase || "preview" === vue.unref(t).aiProgress.phase ? (vue.openBlock(), 
+        }, null, 8, [ "mark" ]), vue.createTextVNode(vue.toDisplayString(n + 1), 1) ], 10, Ir)))), 128)) ]) ]), vue.createElementVNode("section", Er, [ vue.unref(t).aiProgress ? (vue.openBlock(), 
+        vue.createElementBlock("div", Ur, [ vue.createElementVNode("strong", null, vue.toDisplayString("running" === vue.unref(t).aiProgress.phase ? "AI 任务进行中" : "stopped" === vue.unref(t).aiProgress.phase ? "AI 任务已停止" : "preview" === vue.unref(t).aiProgress.phase ? "AI 等待确认" : "AI 本轮结束"), 1), vue.createElementVNode("p", null, vue.toDisplayString(vue.unref(t).aiProgress.model) + " · 已发送 " + vue.toDisplayString(vue.unref(t).aiProgress.requested) + " 题 · 已处理 " + vue.toDisplayString(vue.unref(t).aiProgress.processed) + " 题 · 实际回填 " + vue.toDisplayString(vue.unref(t).aiProgress.filled) + " 题", 1), Pr, "running" === vue.unref(t).aiProgress.phase || "preview" === vue.unref(t).aiProgress.phase ? (vue.openBlock(), 
         vue.createElementBlock("button", {
           key: 0,
           class: "aah-btn",
           "aria-label": "停止 AI 任务",
           onClick: n[0] || (n[0] = e => vue.unref(t).pause())
-        }, "停止 AI 任务")) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true), vue.unref(t).current.aiQuality ? (vue.openBlock(), vue.createElementBlock("div", Er, [ Ur, vue.createElementVNode("p", null, "模型返回 " + vue.toDisplayString(vue.unref(t).current.aiQuality.modelReturned ? "是" : "否") + " · 解析成功 " + vue.toDisplayString(vue.unref(t).current.aiQuality.parsed ? "是" : "否") + " · 安全可用 " + vue.toDisplayString(vue.unref(t).current.aiQuality.usable ? "是" : "否") + " · 实际回填 " + vue.toDisplayString(vue.unref(t).current.aiQuality.filled ? "是" : "否"), 1), vue.createElementVNode("p", null, "本机保存：" + vue.toDisplayString({
+        }, "停止 AI 任务")) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true), vue.unref(t).current.aiQuality ? (vue.openBlock(), vue.createElementBlock("div", $r, [ Lr, vue.createElementVNode("p", null, "模型返回 " + vue.toDisplayString(vue.unref(t).current.aiQuality.modelReturned ? "是" : "否") + " · 解析成功 " + vue.toDisplayString(vue.unref(t).current.aiQuality.parsed ? "是" : "否") + " · 安全可用 " + vue.toDisplayString(vue.unref(t).current.aiQuality.usable ? "是" : "否") + " · 实际回填 " + vue.toDisplayString(vue.unref(t).current.aiQuality.filled ? "是" : "否"), 1), vue.createElementVNode("p", null, "本机保存：" + vue.toDisplayString({
           off: "未保存",
           saved: "已保存",
           kept: "保留已有非 AI 缓存",
           failed: "保存失败"
         }[vue.unref(t).current.aiQuality.localSave]) + " · 原生保存待平台核验 · 正确性未认证", 1) ])) : vue.createCommentVNode("", true), (null == (r = vue.unref(t).current.form) ? void 0 : r.aiGenerated) ? (vue.openBlock(), 
-        vue.createElementBlock("p", Pr, "AI 生成" + vue.toDisplayString("本地缓存" === (null == (i = vue.unref(t).current.form) ? void 0 : i.form) ? " · 本地缓存" : "") + "，仅表示来源，正确性未认证。", 1)) : vue.createCommentVNode("", true), vue.createElementVNode("header", $r, [ vue.createElementVNode("span", Lr, vue.toDisplayString(pad(vue.unref(t).questionInx + 1)), 1), vue.createElementVNode("span", Mr, vue.toDisplayString("15" == vue.unref(t).current.type ? "阅读理解" : I.value || "未知题型"), 1), vue.createElementVNode("span", {
+        vue.createElementBlock("p", Mr, "AI 生成" + vue.toDisplayString("本地缓存" === (null == (i = vue.unref(t).current.form) ? void 0 : i.form) ? " · 本地缓存" : "") + "，仅表示来源，正确性未认证。", 1)) : vue.createCommentVNode("", true), vue.createElementVNode("header", Or, [ vue.createElementVNode("span", Hr, vue.toDisplayString(pad(vue.unref(t).questionInx + 1)), 1), vue.createElementVNode("span", zr, vue.toDisplayString("15" == vue.unref(t).current.type ? "阅读理解" : I.value || "未知题型"), 1), vue.createElementVNode("span", {
           class: vue.normalizeClass([ "ask-detail-state", `is-${A.value}` ])
-        }, [ vue.createVNode(vr, {
+        }, [ vue.createVNode(br, {
           mark: A.value
-        }, null, 8, [ "mark" ]), vue.createTextVNode(" " + vue.toDisplayString(vue.unref(t).loading && "run" === A.value ? vue.unref(t).loadingText : vue.unref(ir)[A.value]), 1) ], 2), vue.createElementVNode("span", Or, [ vue.createElementVNode("button", {
+        }, null, 8, [ "mark" ]), vue.createTextVNode(" " + vue.toDisplayString(vue.unref(t).loading && "run" === A.value ? vue.unref(t).loadingText : vue.unref(lr)[A.value]), 1) ], 2), vue.createElementVNode("span", jr, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-small",
           type: "button",
           disabled: vue.unref(t).loading,
           onClick: n[1] || (n[1] = e => vue.unref(t).reAnswer(vue.unref(t).questionInx))
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:refresh"
-        }), vue.createTextVNode("重答 ") ], 8, Hr), vue.createElementVNode("button", {
+        }), vue.createTextVNode("重答 ") ], 8, Nr), vue.createElementVNode("button", {
           class: "aah-btn aah-btn-small",
           type: "button",
           disabled: vue.unref(t).loading || "off" === vue.unref(s).usage,
           onClick: n[2] || (n[2] = e => vue.unref(t).aiAnswer(vue.unref(t).questionInx))
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:creation-outline"
-        }), vue.createTextVNode("AI 作答 ") ], 8, jr) ]) ]), (vue.openBlock(), vue.createBlock(ar, {
+        }), vue.createTextVNode("AI 作答 ") ], 8, Dr) ]) ]), (vue.openBlock(), vue.createBlock(sr, {
           key: vue.unref(t).questionInx
         })), "15" == vue.unref(t).current.type ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
           key: 3
         }, [ vue.createElementVNode("div", {
           class: "ask-stem reading-passage",
           innerHTML: renderSafeQuestionHtml(vue.unref(t).current.question)
-        }, null, 8, zr), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.options, ((e, n) => (vue.openBlock(), vue.createElementBlock("div", {
+        }, null, 8, Rr), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.options, ((e, n) => (vue.openBlock(), vue.createElementBlock("div", {
           key: n,
           class: "ask-sub"
         }, [ vue.createElementVNode("div", {
           class: "ask-sub-title",
           innerHTML: renderSafeQuestionHtml(n + 1 + ". " + e.question)
-        }, null, 8, Nr), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((e, a) => {
+        }, null, 8, Fr), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((e, a) => {
           var r, i, s, o, l, m;
           return vue.openBlock(), vue.createElementBlock("div", {
             key: a,
             class: vue.normalizeClass([ "ask-option", {
               "is-hit": null == (s = null == (i = null == (r = vue.unref(t).current.form) ? void 0 : r.match) ? void 0 : i[n]) ? void 0 : s.includes(a)
             } ])
-          }, [ vue.createElementVNode("span", Dr, vue.toDisplayString(optionKey(a)), 1), vue.createElementVNode("span", {
+          }, [ vue.createElementVNode("span", Br, vue.toDisplayString(optionKey(a)), 1), vue.createElementVNode("span", {
             class: "ask-option-text",
             innerHTML: renderSafeQuestionHtml(e)
-          }, null, 8, Rr), (null == (m = null == (l = null == (o = vue.unref(t).current.form) ? void 0 : o.match) ? void 0 : l[n]) ? void 0 : m.includes(a)) ? (vue.openBlock(), 
+          }, null, 8, Gr), (null == (m = null == (l = null == (o = vue.unref(t).current.form) ? void 0 : o.match) ? void 0 : l[n]) ? void 0 : m.includes(a)) ? (vue.openBlock(), 
           vue.createBlock(vue.unref(vue$1.Icon), {
             key: 0,
             icon: "mdi:check",
@@ -16982,32 +16931,32 @@
         }, [ vue.createElementVNode("div", {
           class: "ask-stem",
           innerHTML: renderSafeQuestionHtml(vue.unref(t).current.question)
-        }, null, 8, Fr), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.options, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
+        }, null, 8, Kr), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.options, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
           key: t,
           class: vue.normalizeClass([ "ask-option", {
             "is-hit": M.value.includes(t)
           } ])
-        }, [ vue.createElementVNode("span", Br, vue.toDisplayString(optionKey(t)), 1), vue.createElementVNode("span", {
+        }, [ vue.createElementVNode("span", Vr, vue.toDisplayString(optionKey(t)), 1), vue.createElementVNode("span", {
           class: "ask-option-text",
           innerHTML: renderSafeQuestionHtml(e)
-        }, null, 8, Kr), M.value.includes(t) ? (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
+        }, null, 8, Wr), M.value.includes(t) ? (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
           key: 0,
           icon: "mdi:check",
           class: "ask-option-check"
-        })) : vue.createCommentVNode("", true) ], 2)))), 128)), "24" == vue.unref(t).current.type ? (vue.openBlock(), vue.createElementBlock("table", Gr, [ (vue.openBlock(true), 
+        })) : vue.createCommentVNode("", true) ], 2)))), 128)), "24" == vue.unref(t).current.type ? (vue.openBlock(), vue.createElementBlock("table", Qr, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.match, ((e, n) => (vue.openBlock(), vue.createElementBlock("tr", {
           key: n
         }, [ vue.createElementVNode("td", {
           innerHTML: renderSafeQuestionHtml(e)
-        }, null, 8, Vr), vue.createElementVNode("td", null, [ vue.createElementVNode("select", Wr, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.selects[n], (e => (vue.openBlock(), 
+        }, null, 8, Jr), vue.createElementVNode("td", null, [ vue.createElementVNode("select", Zr, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.selects[n], (e => (vue.openBlock(), 
         vue.createElementBlock("option", {
           key: e.value,
           value: e.value
-        }, vue.toDisplayString(e.text), 9, Qr)))), 128)) ]) ]) ])))), 128)) ])) : vue.createCommentVNode("", true) ], 64)), T.value ? (vue.openBlock(), 
-        vue.createElementBlock("div", Jr, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }, vue.toDisplayString(e.text), 9, Xr)))), 128)) ]) ]) ])))), 128)) ])) : vue.createCommentVNode("", true) ], 64)), T.value ? (vue.openBlock(), 
+        vue.createElementBlock("div", Yr, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:alert-circle-outline"
         }), vue.createTextVNode("当前题型暂不支持，请把页面地址反馈给作者 ") ])) : vue.createCommentVNode("", true), (null == (o = vue.unref(t).aiImagePreview) ? void 0 : o.index) === vue.unref(t).questionInx ? (vue.openBlock(), 
-        vue.createElementBlock("div", Zr, [ Xr, vue.createElementVNode("p", null, "共 " + vue.toDisplayString(vue.unref(t).aiImagePreview.images.length) + " 个图片位置。当前尚未调用答题模型；确认后可能产生服务商费用。", 1), (vue.openBlock(true), 
+        vue.createElementBlock("div", ei, [ ti, vue.createElementVNode("p", null, "共 " + vue.toDisplayString(vue.unref(t).aiImagePreview.images.length) + " 个图片位置。当前尚未调用答题模型；确认后可能产生服务商费用。", 1), (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).aiImagePreview.images, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
           key: t,
           class: "ai-image-preview-item"
@@ -17021,20 +16970,20 @@
             "object-fit": "contain",
             background: "#fff"
           }
-        }, null, 8, Yr) ])))), 128)), vue.createElementVNode("div", ei, [ vue.createElementVNode("button", {
+        }, null, 8, ni) ])))), 128)), vue.createElementVNode("div", ai, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-primary aah-btn-small",
           disabled: vue.unref(t).loading,
           onClick: n[3] || (n[3] = e => vue.unref(t).confirmAiImageAnswer())
-        }, "确认图片并调用 AI", 8, ti), vue.createElementVNode("button", {
+        }, "确认图片并调用 AI", 8, ri), vue.createElementVNode("button", {
           class: "aah-btn aah-btn-small",
           onClick: n[4] || (n[4] = e => vue.unref(t).pause())
-        }, "取消图片补答") ]) ])) : vue.createCommentVNode("", true), S.value && vue.unref(t).aiPreview ? (vue.openBlock(), vue.createElementBlock("div", ni, [ vue.createElementVNode("div", ai, [ vue.createVNode(vr, {
+        }, "取消图片补答") ]) ])) : vue.createCommentVNode("", true), S.value && vue.unref(t).aiPreview ? (vue.openBlock(), vue.createElementBlock("div", ii, [ vue.createElementVNode("div", si, [ vue.createVNode(br, {
           mark: "wait"
-        }), ri, vue.createElementVNode("span", ii, vue.toDisplayString(vue.unref(t).aiPreview.reason), 1) ]), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).aiPreview.answer, ((e, n) => (vue.openBlock(), 
+        }), oi, vue.createElementVNode("span", li, vue.toDisplayString(vue.unref(t).aiPreview.reason), 1) ]), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).aiPreview.answer, ((e, n) => (vue.openBlock(), 
         vue.createElementBlock("div", {
           class: "ask-preview-answer",
           key: n
-        }, vue.toDisplayString(vue.unref(answerPreviewLabel)(vue.unref(t).current, e)), 1)))), 128)), si, vue.createElementVNode("div", oi, [ vue.createElementVNode("button", {
+        }, vue.toDisplayString(vue.unref(answerPreviewLabel)(vue.unref(t).current, e)), 1)))), 128)), ci, vue.createElementVNode("div", ui, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-primary aah-btn-small",
           type: "button",
           onClick: n[5] || (n[5] = e => vue.unref(t).confirmAiPreview())
@@ -17042,21 +16991,21 @@
           class: "aah-btn aah-btn-small",
           type: "button",
           onClick: n[6] || (n[6] = e => vue.unref(t).skipAiPreview())
-        }, "跳过") ]) ])) : vue.createCommentVNode("", true), vue.unref(t).aiFailureMap[vue.unref(t).questionInx] ? (vue.openBlock(), vue.createElementBlock("div", li, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }, "跳过") ]) ])) : vue.createCommentVNode("", true), vue.unref(t).aiFailureMap[vue.unref(t).questionInx] ? (vue.openBlock(), vue.createElementBlock("div", pi, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:alert-outline"
-        }), vue.createTextVNode(vue.toDisplayString(vue.unref(t).aiFailureMap[vue.unref(t).questionInx]), 1) ])) : vue.createCommentVNode("", true), vue.createElementVNode("section", ci, [ ui, vue.createElementVNode("ol", pi, [ (vue.openBlock(true), 
+        }), vue.createTextVNode(vue.toDisplayString(vue.unref(t).aiFailureMap[vue.unref(t).questionInx]), 1) ])) : vue.createCommentVNode("", true), vue.createElementVNode("section", di, [ hi, vue.createElementVNode("ol", mi, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(U.value, (e => (vue.openBlock(), vue.createElementBlock("li", {
           key: e.key,
           class: vue.normalizeClass([ "ask-chain-step", `is-${e.state}` ])
-        }, [ di, vue.createElementVNode("span", hi, vue.toDisplayString(e.label), 1), vue.createElementVNode("span", mi, vue.toDisplayString(P[e.state]), 1) ], 2)))), 128)) ]), $.value ? (vue.openBlock(), 
-        vue.createElementBlock("p", fi, vue.toDisplayString($.value), 1)) : vue.createCommentVNode("", true), (null == (O = vue.unref(t).current.answer) ? void 0 : O.length) ? (vue.openBlock(), 
-        vue.createElementBlock("div", gi, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.answer, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
+        }, [ fi, vue.createElementVNode("span", gi, vue.toDisplayString(e.label), 1), vue.createElementVNode("span", vi, vue.toDisplayString(P[e.state]), 1) ], 2)))), 128)) ]), $.value ? (vue.openBlock(), 
+        vue.createElementBlock("p", yi, vue.toDisplayString($.value), 1)) : vue.createCommentVNode("", true), (null == (O = vue.unref(t).current.answer) ? void 0 : O.length) ? (vue.openBlock(), 
+        vue.createElementBlock("div", wi, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).current.answer, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
           key: t,
           class: vue.normalizeClass([ "ask-source-row", {
             "is-used": e.form && e.form === E.value
           } ])
-        }, [ vue.createElementVNode("span", vi, [ vue.createTextVNode(vue.toDisplayString(e.form) + " ", 1), e.form && e.form === E.value ? (vue.openBlock(), 
-        vue.createElementBlock("span", yi, "采用")) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", bi, [ "object" == typeof e.answer && e.answer ? (vue.openBlock(true), 
+        }, [ vue.createElementVNode("span", bi, [ vue.createTextVNode(vue.toDisplayString(e.form) + " ", 1), e.form && e.form === E.value ? (vue.openBlock(), 
+        vue.createElementBlock("span", xi, "采用")) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", ki, [ "object" == typeof e.answer && e.answer ? (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, {
           key: 0
         }, vue.renderList(e.answer, ((e, t) => {
@@ -17064,37 +17013,37 @@
             key: t,
             class: "answer-field-html",
             innerHTML: (n = e, createSafeMarkdownHtml(formatAnswerForDisplay(n)))
-          }, null, 8, wi);
+          }, null, 8, qi);
           var n;
         })), 128)) : e.needLogin ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
           key: 1
         }, [ vue.createElementVNode("span", {
           innerHTML: renderSafeHtml(e.msg)
-        }, null, 8, xi), vue.createElementVNode("button", {
+        }, null, 8, Ai), vue.createElementVNode("button", {
           class: "aah-btn aah-btn-small aah-btn-primary",
           type: "button",
           onClick: n[7] || (n[7] = e => vue.unref(a).setPage("settings", "account"))
         }, "去登录") ], 64)) : e.answer ? (vue.openBlock(), vue.createElementBlock("span", {
           key: 2,
           innerHTML: renderSafeQuestionHtml(e.answer)
-        }, null, 8, ki)) : (vue.openBlock(), vue.createElementBlock("span", {
+        }, null, 8, _i)) : (vue.openBlock(), vue.createElementBlock("span", {
           key: 3,
           class: "ask-source-miss",
           innerHTML: renderSafeHtml(e.msg ?? "未命中")
-        }, null, 8, qi)) ]), vue.createElementVNode("span", Ai, vue.toDisplayString(e.duration ? `${e.duration}ms` : ""), 1) ], 2)))), 128)) ])) : (vue.openBlock(), 
-        vue.createElementBlock("p", _i, vue.toDisplayString("run" === A.value ? "正在查找，各来源的结果会逐条出现在这里。" : "还没有查询这道题。点「开始答题」或「重答」开始查找。"), 1)) ]), C.value ? (vue.openBlock(), 
-        vue.createElementBlock("section", Ci, [ vue.createElementVNode("h3", Si, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }, null, 8, Ci)) ]), vue.createElementVNode("span", Si, vue.toDisplayString(e.duration ? `${e.duration}ms` : ""), 1) ], 2)))), 128)) ])) : (vue.openBlock(), 
+        vue.createElementBlock("p", Ti, vue.toDisplayString("run" === A.value ? "正在查找，各来源的结果会逐条出现在这里。" : "还没有查询这道题。点「开始答题」或「重答」开始查找。"), 1)) ]), C.value ? (vue.openBlock(), 
+        vue.createElementBlock("section", Ii, [ vue.createElementVNode("h3", Ei, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:creation-outline"
-        }), vue.createTextVNode("AI 解析 "), _.value ? (vue.openBlock(), vue.createElementBlock("span", Ti, "生成中…")) : vue.createCommentVNode("", true) ]), vue.unref(t).current.aiMsg ? (vue.openBlock(), 
+        }), vue.createTextVNode("AI 解析 "), _.value ? (vue.openBlock(), vue.createElementBlock("span", Ui, "生成中…")) : vue.createCommentVNode("", true) ]), vue.unref(t).current.aiMsg ? (vue.openBlock(), 
         vue.createElementBlock("div", {
           key: 0,
           innerHTML: vue.unref(t).currentAiMd,
           class: "ai-answer-markdown"
-        }, null, 8, Ii)) : (vue.openBlock(), vue.createElementBlock("p", Ei, "AI 正在思考，内容会实时出现在这里。")) ])) : vue.createCommentVNode("", true) ]) ], 64)) : (vue.openBlock(), 
-        vue.createElementBlock("div", Ui, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }, null, 8, Pi)) : (vue.openBlock(), vue.createElementBlock("p", $i, "AI 正在思考，内容会实时出现在这里。")) ])) : vue.createCommentVNode("", true) ]) ], 64)) : (vue.openBlock(), 
+        vue.createElementBlock("div", Li, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:text-box-search-outline",
           class: "ask-empty-icon"
-        }), Pi, $i, vue.createElementVNode("ul", null, [ vue.createElementVNode("li", null, [ vue.createTextVNode("按 "), vue.createElementVNode("kbd", null, vue.toDisplayString(vue.unref(a).app.hotkey), 1), vue.createTextVNode(" 可以随时呼出或收起面板") ]), Li, Mi, Oi ]), vue.createElementVNode("div", Hi, [ vue.createElementVNode("button", {
+        }), Mi, Oi, vue.createElementVNode("ul", null, [ vue.createElementVNode("li", null, [ vue.createTextVNode("按 "), vue.createElementVNode("kbd", null, vue.toDisplayString(vue.unref(a).app.hotkey), 1), vue.createTextVNode(" 可以随时呼出或收起面板") ]), Hi, zi, ji ]), vue.createElementVNode("div", Ni, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-primary",
           type: "button",
           onClick: n[8] || (n[8] = e => vue.unref(a).openSearch())
@@ -17108,19 +17057,19 @@
           key: 0,
           class: "ask-empty-types",
           innerHTML: renderSafeHtml(vue.unref(t).typesMd)
-        }, null, 8, ji)) : vue.createCommentVNode("", true) ])), vue.unref(t).questionList.length ? (vue.openBlock(), vue.createElementBlock("footer", zi, [ vue.createElementVNode("div", Ni, [ vue.createElementVNode("span", Di, [ vue.createVNode(vr, {
+        }, null, 8, Di)) : vue.createCommentVNode("", true) ])), vue.unref(t).questionList.length ? (vue.openBlock(), vue.createElementBlock("footer", Ri, [ vue.createElementVNode("div", Fi, [ vue.createElementVNode("span", Bi, [ vue.createVNode(br, {
           mark: "done",
           size: 12
-        }), Ri, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.done), 1) ]), vue.createElementVNode("span", Fi, [ vue.createVNode(vr, {
+        }), Gi, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.done), 1) ]), vue.createElementVNode("span", Ki, [ vue.createVNode(br, {
           mark: "none",
           size: 12
-        }), Bi, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.none), 1) ]), vue.unref(l).tally.wait ? (vue.openBlock(), vue.createElementBlock("span", Ki, [ vue.createVNode(vr, {
+        }), Vi, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.none), 1) ]), vue.unref(l).tally.wait ? (vue.openBlock(), vue.createElementBlock("span", Wi, [ vue.createVNode(br, {
           mark: "wait",
           size: 12
-        }), Gi, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.wait), 1) ])) : vue.createCommentVNode("", true), vue.createElementVNode("span", Vi, [ vue.createVNode(vr, {
+        }), Qi, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.wait), 1) ])) : vue.createCommentVNode("", true), vue.createElementVNode("span", Ji, [ vue.createVNode(br, {
           mark: "todo",
           size: 12
-        }), Wi, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.todo), 1) ]) ]), Qi, vue.createElementVNode("div", Ji, [ vue.createElementVNode("button", {
+        }), Zi, vue.createTextVNode(), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(l).tally.todo), 1) ]) ]), Xi, vue.createElementVNode("div", Yi, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-plain aah-btn-icon",
           type: "button",
           "aria-label": "使用提示",
@@ -17129,16 +17078,16 @@
           onClick: n[10] || (n[10] = e => y.value = !y.value)
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:help-circle-outline"
-        }) ], 8, Zi), y.value ? (vue.openBlock(), vue.createElementBlock("div", Xi, [ vue.createElementVNode("div", {
+        }) ], 8, es), y.value ? (vue.openBlock(), vue.createElementBlock("div", ts, [ vue.createElementVNode("div", {
           class: "ask-tips-body",
           innerHTML: renderSafeHtml(vue.unref(t).tipsMd)
-        }, null, 8, Yi), Object.keys(vue.unref(t).formMap || {}).length ? (vue.openBlock(), vue.createElementBlock("div", es, [ (vue.openBlock(true), 
+        }, null, 8, ns), Object.keys(vue.unref(t).formMap || {}).length ? (vue.openBlock(), vue.createElementBlock("div", as, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(t).formMap, ((e, t) => (vue.openBlock(), vue.createElementBlock("span", {
           class: "aah-tag",
           key: t
-        }, vue.toDisplayString(t) + " · " + vue.toDisplayString(e) + " 次", 1)))), 128)) ])) : vue.createCommentVNode("", true), vue.createElementVNode("details", null, [ ts, vue.createElementVNode("div", {
+        }, vue.toDisplayString(t) + " · " + vue.toDisplayString(e) + " 次", 1)))), 128)) ])) : vue.createCommentVNode("", true), vue.createElementVNode("details", null, [ rs, vue.createElementVNode("div", {
           innerHTML: renderSafeHtml(vue.unref(t).typesMd)
-        }, null, 8, ns) ]) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("button", {
+        }, null, 8, is) ]) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("button", {
           class: "aah-btn",
           type: "button",
           onClick: n[11] || (n[11] = e => vue.unref(t).restart())
@@ -17280,7 +17229,7 @@
 
   const nowMs = () => "undefined" != typeof performance && "function" == typeof performance.now ? performance.now() : Date.now(), yieldToEventLoop = () => new Promise((e => setTimeout(e, 0)));
 
-  const rs = [ {
+  const os = [ {
     value: "0",
     label: "单选"
   }, {
@@ -17295,9 +17244,9 @@
   }, {
     value: "15",
     label: "阅读理解"
-  } ], is = [ "对", "错" ], withNoReferrer = e => e && e.trim() ? sanitizeDisplayHtml(e, {
+  } ], ls = [ "对", "错" ], withNoReferrer = e => e && e.trim() ? sanitizeDisplayHtml(e, {
     noReferrer: true
-  }) : "", normalizeAnswer$1 = e => null == e ? [] : Array.isArray(e) ? e.length > 0 && Array.isArray(e[0]) ? [] : e.map((e => String(e))) : [ String(e) ], visibleOptions = e => "3" === e.type ? Array.isArray(e.options) && 2 === e.options.length && "string" == typeof e.options[0] ? e.options : is : "2" === e.type ? [] : Array.isArray(e.options) && e.options.length > 0 && "string" == typeof e.options[0] ? e.options : [], isCorrectOption = (e, t, n) => {
+  }) : "", normalizeAnswer$1 = e => null == e ? [] : Array.isArray(e) ? e.length > 0 && Array.isArray(e[0]) ? [] : e.map((e => String(e))) : [ String(e) ], visibleOptions = e => "3" === e.type ? Array.isArray(e.options) && 2 === e.options.length && "string" == typeof e.options[0] ? e.options : ls : "2" === e.type ? [] : Array.isArray(e.options) && e.options.length > 0 && "string" == typeof e.options[0] ? e.options : [], isCorrectOption = (e, t, n) => {
     const a = normalizeAnswer$1(e.answer);
     return 0 !== a.length && (!!a.includes(String(t)) || (!!a.includes(n) || a.includes(String.fromCharCode(65 + t))));
   }, answerSummary = e => {
@@ -17315,7 +17264,7 @@
     const t = buildExportQuestionsHtml(e, (() => {
       let e;
       try {
-        e = it.script.updateURL.match(/scripts\/(\d+)/)[1];
+        e = lt.script.updateURL.match(/scripts\/(\d+)/)[1];
       } catch (t) {
         e = "492563";
       }
@@ -17362,35 +17311,35 @@
   }(e, t, {
     threshold: .3,
     signal: n
-  }), ss = {
+  }), cs = {
     class: "lib-detail"
-  }, os = {
+  }, us = {
     class: "lib-detail-head"
-  }, ls = {
+  }, ps = {
     class: "aah-tag"
-  }, cs = vue.createElementVNode("span", {
+  }, ds = vue.createElementVNode("span", {
     class: "lib-detail-spacer"
-  }, null, -1), us = {
+  }, null, -1), hs = {
     key: 0,
     class: "aah-alert aah-alert-info"
-  }, ps = [ "innerHTML" ], ds = [ "innerHTML" ], hs = {
-    class: "ask-option-key"
-  }, ms = [ "innerHTML" ], fs = {
-    key: 2,
-    class: "aah-alert aah-alert-info"
-  }, gs = {
+  }, ms = [ "innerHTML" ], fs = [ "innerHTML" ], gs = {
     class: "ask-option-key"
   }, vs = [ "innerHTML" ], ys = {
+    key: 2,
+    class: "aah-alert aah-alert-info"
+  }, ws = {
+    class: "ask-option-key"
+  }, bs = [ "innerHTML" ], xs = {
     class: "lib-detail-answer"
-  }, bs = vue.createElementVNode("h3", {
+  }, ks = vue.createElementVNode("h3", {
     class: "aah-section-title"
-  }, "答案", -1), ws = {
+  }, "答案", -1), qs = {
     key: 0,
     class: "lib-detail-answer-list"
-  }, xs = [ "innerHTML" ], ks = {
+  }, As = [ "innerHTML" ], _s = {
     key: 2,
     class: "ask-source-empty"
-  }, qs = vue.defineComponent({
+  }, Cs = vue.defineComponent({
     __name: "LibraryDetail",
     props: {
       item: {},
@@ -17401,7 +17350,7 @@
     emits: [ "edit", "remove" ],
     setup(e) {
       const optionKey = e => String.fromCharCode(65 + e);
-      return (e, t) => (vue.openBlock(), vue.createElementBlock("div", ss, [ vue.createElementVNode("header", os, [ vue.createElementVNode("span", ls, vue.toDisplayString(vue.unref(typeLabel)(e.item)), 1), cs, vue.createElementVNode("button", {
+      return (e, t) => (vue.openBlock(), vue.createElementBlock("div", cs, [ vue.createElementVNode("header", us, [ vue.createElementVNode("span", ps, vue.toDisplayString(vue.unref(typeLabel)(e.item)), 1), ds, vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-small",
         onClick: t[0] || (t[0] = t => e.$emit("edit"))
@@ -17414,10 +17363,10 @@
         onClick: t[1] || (t[1] = t => e.$emit("remove"))
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:trash-can-outline"
-      }), vue.createTextVNode("删除 ") ])) : vue.createCommentVNode("", true) ]), true === e.item.aiGenerated ? (vue.openBlock(), vue.createElementBlock("p", us, "AI 生成 · " + vue.toDisplayString("local" === e.item.aiOrigin ? "本机网关" : "AI 服务") + " · 正确性未认证。此记录仅保存在本机。", 1)) : vue.createCommentVNode("", true), vue.createElementVNode("div", {
+      }), vue.createTextVNode("删除 ") ])) : vue.createCommentVNode("", true) ]), true === e.item.aiGenerated ? (vue.openBlock(), vue.createElementBlock("p", hs, "AI 生成 · " + vue.toDisplayString("local" === e.item.aiOrigin ? "本机网关" : "AI 服务") + " · 正确性未认证。此记录仅保存在本机。", 1)) : vue.createCommentVNode("", true), vue.createElementVNode("div", {
         class: "lib-detail-stem",
         innerHTML: vue.unref(withNoReferrer)(e.item.question1 || e.item.question)
-      }, null, 8, ps), "15" === e.item.type && Array.isArray(e.item.options) && "object" == typeof e.item.options[0] ? (vue.openBlock(true), 
+      }, null, 8, ms), "15" === e.item.type && Array.isArray(e.item.options) && "object" == typeof e.item.options[0] ? (vue.openBlock(true), 
       vue.createElementBlock(vue.Fragment, {
         key: 1
       }, vue.renderList(e.item.options, ((e, t) => (vue.openBlock(), vue.createElementBlock("div", {
@@ -17426,16 +17375,16 @@
       }, [ vue.createElementVNode("div", {
         class: "lib-detail-sub-title",
         innerHTML: vue.unref(withNoReferrer)(`${t + 1}. ${e.question ?? ""}`)
-      }, null, 8, ds), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options || [], ((t, n) => (vue.openBlock(), vue.createElementBlock("div", {
+      }, null, 8, fs), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options || [], ((t, n) => (vue.openBlock(), vue.createElementBlock("div", {
         key: n,
         class: vue.normalizeClass([ "ask-option", {
           "is-hit": vue.unref(isCorrectOption)(e, n, t)
         } ])
-      }, [ vue.createElementVNode("span", hs, vue.toDisplayString(optionKey(n)), 1), vue.createElementVNode("span", {
+      }, [ vue.createElementVNode("span", gs, vue.toDisplayString(optionKey(n)), 1), vue.createElementVNode("span", {
         class: "ask-option-text",
         innerHTML: vue.unref(withNoReferrer)(t)
-      }, null, 8, ms) ], 2)))), 128)) ])))), 128)) : Array.isArray(e.item.options) && "object" == typeof e.item.options[0] ? (vue.openBlock(), 
-      vue.createElementBlock("div", fs, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      }, null, 8, vs) ], 2)))), 128)) ])))), 128)) : Array.isArray(e.item.options) && "object" == typeof e.item.options[0] ? (vue.openBlock(), 
+      vue.createElementBlock("div", ys, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:information-outline"
       }), vue.createTextVNode("复合题型，点「编辑」查看完整内容 ") ])) : (vue.openBlock(true), vue.createElementBlock(vue.Fragment, {
         key: 3
@@ -17444,44 +17393,44 @@
         class: vue.normalizeClass([ "ask-option", {
           "is-hit": vue.unref(isCorrectOption)(e.item, n, t)
         } ])
-      }, [ vue.createElementVNode("span", gs, vue.toDisplayString(optionKey(n)), 1), vue.createElementVNode("span", {
+      }, [ vue.createElementVNode("span", ws, vue.toDisplayString(optionKey(n)), 1), vue.createElementVNode("span", {
         class: "ask-option-text",
         innerHTML: vue.unref(withNoReferrer)(t)
-      }, null, 8, vs), vue.unref(isCorrectOption)(e.item, n, t) ? (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
+      }, null, 8, bs), vue.unref(isCorrectOption)(e.item, n, t) ? (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
         key: 0,
         icon: "mdi:check",
         class: "ask-option-check"
-      })) : vue.createCommentVNode("", true) ], 2)))), 128)), vue.createElementVNode("section", ys, [ bs, Array.isArray(e.item.answer) && e.item.answer.length ? (vue.openBlock(), 
-      vue.createElementBlock("div", ws, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.item.answer, ((e, t) => (vue.openBlock(), vue.createElementBlock("span", {
+      })) : vue.createCommentVNode("", true) ], 2)))), 128)), vue.createElementVNode("section", xs, [ ks, Array.isArray(e.item.answer) && e.item.answer.length ? (vue.openBlock(), 
+      vue.createElementBlock("div", qs, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.item.answer, ((e, t) => (vue.openBlock(), vue.createElementBlock("span", {
         key: t,
         class: "lib-answer-chip"
       }, vue.toDisplayString(Array.isArray(e) ? e.join(", ") : e), 1)))), 128)) ])) : e.item.answer && !Array.isArray(e.item.answer) ? (vue.openBlock(), 
       vue.createElementBlock("div", {
         key: 1,
         innerHTML: vue.unref(withNoReferrer)(String(e.item.answer))
-      }, null, 8, xs)) : (vue.openBlock(), vue.createElementBlock("p", ks, "暂无答案")) ]) ]));
+      }, null, 8, As)) : (vue.openBlock(), vue.createElementBlock("p", _s, "暂无答案")) ]) ]));
     }
-  }), As = {
+  }), Ss = {
     class: "modal-panel"
-  }, _s = {
-    class: "modal-header"
-  }, Cs = vue.createElementVNode("h3", null, "编辑题目", -1), Ss = {
-    class: "modal-body"
   }, Ts = {
+    class: "modal-header"
+  }, Is = vue.createElementVNode("h3", null, "编辑题目", -1), Es = {
+    class: "modal-body"
+  }, Us = {
     class: "form-row"
-  }, Is = vue.createElementVNode("label", null, "题型", -1), Es = [ "value" ], Us = {
+  }, Ps = vue.createElementVNode("label", null, "题型", -1), $s = [ "value" ], Ls = {
     class: "form-row"
-  }, Ps = vue.createElementVNode("label", null, "题干", -1), $s = {
+  }, Ms = vue.createElementVNode("label", null, "题干", -1), Os = {
     key: 0,
     class: "form-row"
-  }, Ls = vue.createElementVNode("label", null, [ vue.createTextVNode("选项 "), vue.createElementVNode("small", null, "点字母标记正确答案") ], -1), Ms = {
+  }, Hs = vue.createElementVNode("label", null, [ vue.createTextVNode("选项 "), vue.createElementVNode("small", null, "点字母标记正确答案") ], -1), zs = {
     class: "option-list"
-  }, Os = [ "onClick" ], Hs = [ "onUpdate:modelValue" ], js = [ "onClick" ], zs = {
+  }, js = [ "onClick" ], Ns = [ "onUpdate:modelValue" ], Ds = [ "onClick" ], Rs = {
     key: 1,
     class: "form-row"
-  }, Ns = vue.createElementVNode("label", null, "答案", -1), Ds = {
+  }, Fs = vue.createElementVNode("label", null, "答案", -1), Bs = {
     class: "option-list"
-  }, Rs = [ "onUpdate:modelValue" ], Fs = [ "onClick" ], Bs = vue.defineComponent({
+  }, Gs = [ "onUpdate:modelValue" ], Ks = [ "onClick" ], Vs = vue.defineComponent({
     __name: "QuestionEdit",
     props: {
       ques: {},
@@ -17510,25 +17459,25 @@
         key: 0,
         class: "modal-mask",
         onClick: vue.withModifiers(handleCancel, [ "self" ])
-      }, [ vue.createElementVNode("div", As, [ vue.createElementVNode("div", _s, [ Cs, vue.createElementVNode("button", {
+      }, [ vue.createElementVNode("div", Ss, [ vue.createElementVNode("div", Ts, [ Is, vue.createElementVNode("button", {
         class: "aah-btn aah-btn-plain aah-btn-icon",
         type: "button",
         "aria-label": "关闭",
         onClick: handleCancel
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:close"
-      }) ]) ]), vue.createElementVNode("div", Ss, [ vue.createElementVNode("div", Ts, [ Is, vue.withDirectives(vue.createElementVNode("select", {
+      }) ]) ]), vue.createElementVNode("div", Es, [ vue.createElementVNode("div", Us, [ Ps, vue.withDirectives(vue.createElementVNode("select", {
         "onUpdate:modelValue": t[0] || (t[0] = t => e.ques.type = t),
         class: "base-select"
-      }, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(rt), ((e, t) => (vue.openBlock(), vue.createElementBlock("option", {
+      }, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(ot), ((e, t) => (vue.openBlock(), vue.createElementBlock("option", {
         key: e,
         value: e
-      }, vue.toDisplayString(t), 9, Es)))), 128)) ], 512), [ [ vue.vModelSelect, e.ques.type ] ]) ]), vue.createElementVNode("div", Us, [ Ps, vue.withDirectives(vue.createElementVNode("textarea", {
+      }, vue.toDisplayString(t), 9, $s)))), 128)) ], 512), [ [ vue.vModelSelect, e.ques.type ] ]) ]), vue.createElementVNode("div", Ls, [ Ms, vue.withDirectives(vue.createElementVNode("textarea", {
         "onUpdate:modelValue": t[1] || (t[1] = t => e.ques.question = t),
         class: "base-input",
         rows: "5"
       }, null, 512), [ [ vue.vModelText, e.ques.question ] ]) ]), e.ques.options && Array.isArray(e.ques.options) && e.ques.options.length > 0 ? (vue.openBlock(), 
-      vue.createElementBlock("div", $s, [ Ls, vue.createElementVNode("div", Ms, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.ques.options, ((t, a) => (vue.openBlock(), 
+      vue.createElementBlock("div", Os, [ Hs, vue.createElementVNode("div", zs, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.ques.options, ((t, a) => (vue.openBlock(), 
       vue.createElementBlock("div", {
         key: a,
         class: "option-row"
@@ -17541,30 +17490,30 @@
           n.ques.answer = n.ques.answer.includes(e) ? n.ques.answer.filter((t => t !== e)) : [ ...n.ques.answer, e ], 
           n.ques.answer.sort(((e, t) => n.ques.options.indexOf(e) - n.ques.options.indexOf(t)));
         })(t)
-      }, vue.toDisplayString(String.fromCharCode(65 + a)), 11, Os), vue.withDirectives(vue.createElementVNode("input", {
+      }, vue.toDisplayString(String.fromCharCode(65 + a)), 11, js), vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": t => e.ques.options[a] = t,
         class: "base-input flex-grow"
-      }, null, 8, Hs), [ [ vue.vModelText, e.ques.options[a] ] ]), vue.createElementVNode("button", {
+      }, null, 8, Ns), [ [ vue.vModelText, e.ques.options[a] ] ]), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
         onClick: e => 0 !== a ? handleDeleteAnswer(a) : handleAddAnswer()
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: 0 !== a ? "mdi:minus" : "mdi:plus"
-      }, null, 8, [ "icon" ]) ], 8, js) ])))), 128)) ]) ])) : Array.isArray(e.ques.answer) && 0 === e.ques.options.length ? (vue.openBlock(), 
-      vue.createElementBlock("div", zs, [ Ns, vue.createElementVNode("div", Ds, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.ques.answer, ((t, n) => (vue.openBlock(), 
+      }, null, 8, [ "icon" ]) ], 8, Ds) ])))), 128)) ]) ])) : Array.isArray(e.ques.answer) && 0 === e.ques.options.length ? (vue.openBlock(), 
+      vue.createElementBlock("div", Rs, [ Fs, vue.createElementVNode("div", Bs, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.ques.answer, ((t, n) => (vue.openBlock(), 
       vue.createElementBlock("div", {
         key: n,
         class: "option-row"
       }, [ vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": t => e.ques.answer[n] = t,
         class: "base-input flex-grow"
-      }, null, 8, Rs), [ [ vue.vModelText, e.ques.answer[n] ] ]), vue.createElementVNode("button", {
+      }, null, 8, Gs), [ [ vue.vModelText, e.ques.answer[n] ] ]), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
         onClick: e => 0 !== n ? handleDeleteAnswer(n) : handleAddAnswer()
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: 0 !== n ? "mdi:minus" : "mdi:plus"
-      }, null, 8, [ "icon" ]) ], 8, Fs) ])))), 128)) ]) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", {
+      }, null, 8, [ "icon" ]) ], 8, Ks) ])))), 128)) ]) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", {
         class: "modal-footer"
       }, [ vue.createElementVNode("button", {
         class: "aah-btn",
@@ -17576,41 +17525,41 @@
         onClick: handleSave
       }, "保存") ]) ]) ])) : vue.createCommentVNode("", true);
     }
-  }), Ks = {
+  }), Ws = {
     class: "modal-panel modal-panel-large"
-  }, Gs = {
-    class: "modal-header"
-  }, Vs = vue.createElementVNode("h3", null, "编辑阅读理解题", -1), Ws = {
-    class: "modal-body"
   }, Qs = {
+    class: "modal-header"
+  }, Js = vue.createElementVNode("h3", null, "编辑阅读理解题", -1), Zs = {
+    class: "modal-body"
+  }, Xs = {
     class: "reading-form-section"
-  }, Js = {
+  }, Ys = {
     class: "reading-section-header"
-  }, Zs = vue.createElementVNode("h4", null, "阅读材料", -1), Xs = {
+  }, eo = vue.createElementVNode("h4", null, "阅读材料", -1), to = {
     class: "form-row"
-  }, Ys = vue.createElementVNode("label", null, "题干内容", -1), eo = {
+  }, no = vue.createElementVNode("label", null, "题干内容", -1), ao = {
     class: "reading-form-section"
-  }, to = {
-    class: "reading-section-header"
-  }, no = vue.createElementVNode("h4", null, "子题目列表", -1), ao = {
-    class: "reading-sub-questions-editor"
   }, ro = {
+    class: "reading-section-header"
+  }, io = vue.createElementVNode("h4", null, "子题目列表", -1), so = {
+    class: "reading-sub-questions-editor"
+  }, oo = {
     class: "reading-sub-question-header"
-  }, io = {
+  }, lo = {
     class: "reading-sub-question-number"
-  }, so = [ "onUpdate:modelValue" ], oo = [ "value" ], lo = [ "onClick", "disabled" ], co = {
+  }, co = [ "onUpdate:modelValue" ], uo = [ "value" ], po = [ "onClick", "disabled" ], ho = {
     class: "form-row"
-  }, uo = vue.createElementVNode("label", null, "题目内容", -1), po = [ "onUpdate:modelValue", "placeholder" ], ho = {
+  }, mo = vue.createElementVNode("label", null, "题目内容", -1), fo = [ "onUpdate:modelValue", "placeholder" ], go = {
     key: 0,
     class: "form-row"
-  }, mo = vue.createElementVNode("label", null, "选项设置", -1), fo = {
+  }, vo = vue.createElementVNode("label", null, "选项设置", -1), yo = {
     class: "option-list"
-  }, go = [ "onClick" ], vo = [ "onUpdate:modelValue", "placeholder" ], yo = [ "onClick" ], bo = {
+  }, wo = [ "onClick" ], bo = [ "onUpdate:modelValue", "placeholder" ], xo = [ "onClick" ], ko = {
     key: 1,
     class: "form-row"
-  }, wo = vue.createElementVNode("label", null, "参考答案", -1), xo = {
+  }, qo = vue.createElementVNode("label", null, "参考答案", -1), Ao = {
     class: "reading-answer-list"
-  }, ko = [ "onUpdate:modelValue", "placeholder" ], qo = [ "onClick" ], Ao = vue.defineComponent({
+  }, _o = [ "onUpdate:modelValue", "placeholder" ], Co = [ "onClick" ], So = vue.defineComponent({
     __name: "ReadingComprehensionEdit",
     props: {
       ques: {},
@@ -17662,54 +17611,54 @@
         key: 0,
         class: "modal-mask",
         onClick: vue.withModifiers(handleCancel, [ "self" ])
-      }, [ vue.createElementVNode("div", Ks, [ vue.createElementVNode("div", Gs, [ Vs, vue.createElementVNode("button", {
+      }, [ vue.createElementVNode("div", Ws, [ vue.createElementVNode("div", Qs, [ Js, vue.createElementVNode("button", {
         class: "aah-btn aah-btn-plain aah-btn-icon",
         type: "button",
         "aria-label": "关闭",
         onClick: handleCancel
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:close"
-      }) ]) ]), vue.createElementVNode("div", Ws, [ vue.createElementVNode("div", Qs, [ vue.createElementVNode("div", Js, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      }) ]) ]), vue.createElementVNode("div", Zs, [ vue.createElementVNode("div", Xs, [ vue.createElementVNode("div", Ys, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:book-open-variant",
         class: "reading-section-icon"
-      }), Zs ]), vue.createElementVNode("div", Xs, [ Ys, vue.withDirectives(vue.createElementVNode("textarea", {
+      }), eo ]), vue.createElementVNode("div", to, [ no, vue.withDirectives(vue.createElementVNode("textarea", {
         "onUpdate:modelValue": t[0] || (t[0] = e => s.value.question = e),
         class: "base-input",
         rows: "8",
         placeholder: "请输入阅读理解的主要材料内容..."
-      }, "\n            ", 512), [ [ vue.vModelText, s.value.question ] ]) ]) ]), vue.createElementVNode("div", eo, [ vue.createElementVNode("div", to, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      }, "\n            ", 512), [ [ vue.vModelText, s.value.question ] ]) ]) ]), vue.createElementVNode("div", ao, [ vue.createElementVNode("div", ro, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:help-circle",
         class: "reading-section-icon"
-      }), no, vue.createElementVNode("button", {
+      }), io, vue.createElementVNode("button", {
         class: "aah-btn aah-btn-primary aah-btn-small",
         type: "button",
         onClick: addSubQuestion
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:plus"
-      }), vue.createTextVNode(" 添加题目 ") ]) ]), vue.createElementVNode("div", ao, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(s.value.options, ((e, t) => (vue.openBlock(), 
+      }), vue.createTextVNode(" 添加题目 ") ]) ]), vue.createElementVNode("div", so, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(s.value.options, ((e, t) => (vue.openBlock(), 
       vue.createElementBlock("div", {
         key: t,
         class: "reading-sub-question-editor"
-      }, [ vue.createElementVNode("div", ro, [ vue.createElementVNode("span", io, vue.toDisplayString(t + 1), 1), vue.withDirectives(vue.createElementVNode("select", {
+      }, [ vue.createElementVNode("div", oo, [ vue.createElementVNode("span", lo, vue.toDisplayString(t + 1), 1), vue.withDirectives(vue.createElementVNode("select", {
         "onUpdate:modelValue": t => e.type = t,
         class: "base-select reading-base-select-small"
-      }, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(rt), ((e, t) => (vue.openBlock(), vue.createElementBlock("option", {
+      }, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(ot), ((e, t) => (vue.openBlock(), vue.createElementBlock("option", {
         key: e,
         value: e
-      }, vue.toDisplayString(t), 9, oo)))), 128)) ], 8, so), [ [ vue.vModelSelect, e.type ] ]), vue.createElementVNode("button", {
+      }, vue.toDisplayString(t), 9, uo)))), 128)) ], 8, co), [ [ vue.vModelSelect, e.type ] ]), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-danger aah-btn-small",
         type: "button",
         onClick: e => (e => {
           s.value.options.length > 1 && s.value.options.splice(e, 1);
         })(t),
         disabled: s.value.options.length <= 1
-      }, " 删除 ", 8, lo) ]), vue.createElementVNode("div", co, [ uo, vue.withDirectives(vue.createElementVNode("textarea", {
+      }, " 删除 ", 8, po) ]), vue.createElementVNode("div", ho, [ mo, vue.withDirectives(vue.createElementVNode("textarea", {
         "onUpdate:modelValue": t => e.question = t,
         class: "base-input",
         rows: "3",
         placeholder: `请输入第 ${t + 1} 题的题目内容...`
-      }, "\n                ", 8, po), [ [ vue.vModelText, e.question ] ]) ]), [ "0", "1" ].includes(e.type) ? (vue.openBlock(), 
-      vue.createElementBlock("div", ho, [ mo, vue.createElementVNode("div", fo, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((n, a) => (vue.openBlock(), 
+      }, "\n                ", 8, fo), [ [ vue.vModelText, e.question ] ]) ]), [ "0", "1" ].includes(e.type) ? (vue.openBlock(), 
+      vue.createElementBlock("div", go, [ vo, vue.createElementVNode("div", yo, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((n, a) => (vue.openBlock(), 
       vue.createElementBlock("div", {
         key: a,
         class: "option-row"
@@ -17723,11 +17672,11 @@
           a > -1 ? n.answer.splice(a, 1) : "0" === n.type ? n.answer = [ t ] : (n.answer.push(t), 
           n.answer.sort(((e, t) => n.options.indexOf(e) - n.options.indexOf(t))));
         })(t, n)
-      }, vue.toDisplayString(String.fromCharCode(65 + a)), 11, go), vue.withDirectives(vue.createElementVNode("input", {
+      }, vue.toDisplayString(String.fromCharCode(65 + a)), 11, wo), vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": t => e.options[a] = t,
         class: "base-input flex-grow",
         placeholder: `选项 ${String.fromCharCode(65 + a)}`
-      }, null, 8, vo), [ [ vue.vModelText, e.options[a] ] ]), vue.createElementVNode("button", {
+      }, null, 8, bo), [ [ vue.vModelText, e.options[a] ] ]), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
         onClick: e => {
@@ -17741,7 +17690,7 @@
         }
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: 0 === a ? "mdi:plus" : "mdi:minus"
-      }, null, 8, [ "icon" ]) ], 8, yo) ])))), 128)) ]) ])) : (vue.openBlock(), vue.createElementBlock("div", bo, [ wo, vue.createElementVNode("div", xo, [ (vue.openBlock(true), 
+      }, null, 8, [ "icon" ]) ], 8, xo) ])))), 128)) ]) ])) : (vue.openBlock(), vue.createElementBlock("div", ko, [ qo, vue.createElementVNode("div", Ao, [ (vue.openBlock(true), 
       vue.createElementBlock(vue.Fragment, null, vue.renderList(e.answer, ((n, a) => (vue.openBlock(), vue.createElementBlock("div", {
         key: a,
         class: "reading-answer-row"
@@ -17749,7 +17698,7 @@
         "onUpdate:modelValue": t => e.answer[a] = t,
         class: "base-input flex-grow",
         placeholder: `答案 ${a + 1}`
-      }, null, 8, ko), [ [ vue.vModelText, e.answer[a] ] ]), vue.createElementVNode("button", {
+      }, null, 8, _o), [ [ vue.vModelText, e.answer[a] ] ]), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
         onClick: e => {
@@ -17760,7 +17709,7 @@
         }
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: 0 === a ? "mdi:plus" : "mdi:minus"
-      }, null, 8, [ "icon" ]) ], 8, qo) ])))), 128)) ]) ])) ])))), 128)) ]) ]) ]), vue.createElementVNode("div", {
+      }, null, 8, [ "icon" ]) ], 8, Co) ])))), 128)) ]) ])) ])))), 128)) ]) ]) ]), vue.createElementVNode("div", {
         class: "modal-footer"
       }, [ vue.createElementVNode("button", {
         class: "aah-btn",
@@ -17772,14 +17721,14 @@
         onClick: handleSave
       }, "保存修改") ]) ]) ])) : vue.createCommentVNode("", true);
     }
-  }), _o = {
+  }), To = {
     0: "单选题",
     1: "多选题",
     2: "填空题",
     3: "判断题",
     4: "简答题",
     8: "其它"
-  }, Co = /^\s*(?:(\d+)[.、．)]|[（(](\d+)[）)])\s*(.*)$/, So = /^(?:[\[【]\s*)?(?:参考答案|标准答案|正确答案|答案)(?:\s*[\]】])?\s*[：:]\s*(.*)$/, To = /^\s*([\[【]\s*([^\]】]+?)\s*[\]】])\s*/, Io = /^\s*(单选题|单项选择题|多选题|多项选择题|判断题|填空题|简答题|简答|问答题|问答|其它|其他)\s*[：:]\s*/, Eo = /([A-Za-z])\s*[.、．)）]\s*/g, splitQuestionBlocks = e => {
+  }, Io = /^\s*(?:(\d+)[.、．)]|[（(](\d+)[）)])\s*(.*)$/, Eo = /^(?:[\[【]\s*)?(?:参考答案|标准答案|正确答案|答案)(?:\s*[\]】])?\s*[：:]\s*(.*)$/, Uo = /^\s*([\[【]\s*([^\]】]+?)\s*[\]】])\s*/, Po = /^\s*(单选题|单项选择题|多选题|多项选择题|判断题|填空题|简答题|简答|问答题|问答|其它|其他)\s*[：:]\s*/, $o = /([A-Za-z])\s*[.、．)）]\s*/g, splitQuestionBlocks = e => {
     const t = [];
     let n = null;
     const pushCurrent = () => {
@@ -17793,14 +17742,14 @@
     for (const a of e.replace(/\r\n?/g, "\n").split("\n")) {
       const e = normalizeSpaces(a);
       if (!e) {
-        (null == n ? void 0 : n.lines.some((e => So.test(e)))) && pushCurrent();
+        (null == n ? void 0 : n.lines.some((e => Eo.test(e)))) && pushCurrent();
         continue;
       }
-      const t = e.match(Co);
+      const t = e.match(Io);
       t ? (pushCurrent(), n = {
         titleNo: t[1] || t[2] || "",
         lines: [ normalizeSpaces(t[3] || "") ]
-      }) : (n ? n.lines.some((e => So.test(e))) && (pushCurrent(), n = {
+      }) : (n ? n.lines.some((e => Eo.test(e))) && (pushCurrent(), n = {
         titleNo: "",
         lines: []
       }) : n = {
@@ -17817,7 +17766,7 @@
     };
     e.lines.forEach(((e, t) => {
       var n;
-      const o = e.match(So);
+      const o = e.match(Eo);
       if (o) return void (i = (null == (n = o[1]) ? void 0 : n.trim()) || "");
       let l = e;
       if (0 === t) {
@@ -17833,7 +17782,7 @@
       sourceIndex: t,
       titleNo: e.titleNo,
       type: c,
-      typeLabel: c !== l ? _o[c] : s.label || _o[c],
+      typeLabel: c !== l ? To[c] : s.label || To[c],
       question: o,
       options: a,
       answer: u,
@@ -17850,7 +17799,7 @@
     let t = normalizeSpaces(e);
     const n = [];
     for (;t; ) {
-      const e = t.match(To);
+      const e = t.match(Uo);
       if (e) {
         const a = (e[2] || "").trim(), r = typeFromLabel(a);
         if (t = normalizeSpaces(t.slice(e[0].length)), r) return {
@@ -17863,7 +17812,7 @@
         n.push((e[1] || "").trim());
         continue;
       }
-      const a = t.match(Io);
+      const a = t.match(Po);
       if (a) {
         const e = (a[1] || "").trim(), r = typeFromLabel(e);
         if (t = normalizeSpaces(t.slice(a[0].length)), r) return {
@@ -17901,7 +17850,7 @@
         t.push([ e, e + n[0].length ]);
       }
       return t;
-    })(e), n = Array.from(e.matchAll(Eo)).filter((n => {
+    })(e), n = Array.from(e.matchAll($o)).filter((n => {
       const a = n.index || 0;
       return r = a, !t.some((([e, t]) => r >= e && r < t)) && (0 === a || !/[A-Za-z0-9]/.test(e[a - 1] || ""));
       var r;
@@ -17967,7 +17916,7 @@
       var n;
       return !!t && (!!/^data:image\/(?:png|jpe?g|gif|webp|bmp|avif);base64,/i.test(t) || /^https?:\/\//i.test(t));
     })(t) ? e : ""));
-  }, isChoiceType = e => "0" === e || "1" === e, normalizeImportText = e => cleanImportHtml(e).replace(/\s+/g, " ").trim(), Uo = "ques1_", Po = "AiAsk_ques1_", buildQuestionImportPlan = (e, t, n) => {
+  }, isChoiceType = e => "0" === e || "1" === e, normalizeImportText = e => cleanImportHtml(e).replace(/\s+/g, " ").trim(), Lo = "ques1_", Mo = "AiAsk_ques1_", buildQuestionImportPlan = (e, t, n) => {
     const a = new Set(t.map(getHashFromCacheKey).filter(Boolean)), r = {
       total: e.length,
       valid: 0,
@@ -18000,7 +17949,7 @@
         errors: e.errors.length > 0 ? e.errors : [ "题干或答案为空" ]
       };
       r.valid += 1;
-      const i = (e => questionHash(e.type, e.question, e.options))(t), s = `${Uo}${i}`, o = a.has(i) ? n : "create";
+      const i = (e => questionHash(e.type, e.question, e.options))(t), s = `${Lo}${i}`, o = a.has(i) ? n : "create";
       return r[o] += 1, a.add(i), {
         parsed: e,
         question: t,
@@ -18014,61 +17963,61 @@
       items: i,
       stats: r
     };
-  }, getHashFromCacheKey = e => e.startsWith(Po) ? e.slice(12) : e.startsWith(Uo) ? e.slice(6) : "", $o = {
+  }, getHashFromCacheKey = e => e.startsWith(Mo) ? e.slice(12) : e.startsWith(Lo) ? e.slice(6) : "", Oo = {
     class: "question-tool"
-  }, Lo = vue.createElementVNode("p", {
+  }, Ho = vue.createElementVNode("p", {
     class: "qt-hint"
-  }, "粘贴题目文本，右侧实时预览解析结果；导入后写入本地题库，答题时优先匹配。题干要和平台上的一致才能匹配上。", -1), Mo = {
+  }, "粘贴题目文本，右侧实时预览解析结果；导入后写入本地题库，答题时优先匹配。题干要和平台上的一致才能匹配上。", -1), zo = {
     class: "qt-toolbar"
-  }, Oo = {
+  }, jo = {
     class: "qt-strategy",
     role: "radiogroup",
     "aria-label": "重复题处理"
-  }, Ho = vue.createElementVNode("span", {
+  }, No = vue.createElementVNode("span", {
     class: "qt-strategy-label"
-  }, "已存在的题", -1), jo = {
+  }, "已存在的题", -1), Do = {
     class: "qt-radio"
-  }, zo = {
+  }, Ro = {
     class: "qt-radio"
-  }, No = {
+  }, Fo = {
     class: "qt-stats num"
-  }, Do = {
+  }, Bo = {
     class: "qt-stat-error"
-  }, Ro = vue.createElementVNode("span", {
+  }, Go = vue.createElementVNode("span", {
     class: "area-foot-spacer"
-  }, null, -1), Fo = [ "disabled" ], Bo = [ "disabled" ], Ko = {
+  }, null, -1), Ko = [ "disabled" ], Vo = [ "disabled" ], Wo = {
     class: "qt-grid"
-  }, Go = {
+  }, Qo = {
     class: "qt-preview scroll",
     "aria-label": "解析预览"
-  }, Vo = {
+  }, Jo = {
     key: 0,
     class: "qt-empty"
-  }, Wo = {
-    class: "qt-row-head"
-  }, Qo = {
-    class: "qt-title-no num"
-  }, Jo = {
-    class: "aah-tag"
   }, Zo = {
-    class: "qt-status"
+    class: "qt-row-head"
   }, Xo = {
-    class: "qt-question"
+    class: "qt-title-no num"
   }, Yo = {
+    class: "aah-tag"
+  }, el = {
+    class: "qt-status"
+  }, tl = {
+    class: "qt-question"
+  }, nl = {
     key: 0,
     class: "qt-options"
-  }, el = {
+  }, al = {
     key: 1,
     class: "qt-answer"
-  }, tl = {
+  }, rl = {
     key: 2,
     class: "qt-error"
-  }, nl = vue.defineComponent({
+  }, il = vue.defineComponent({
     __name: "QuestionTool",
     setup(e) {
-      const t = vue.ref(""), n = _a(), a = vue.ref(false);
+      const t = vue.ref(""), n = Ta(), a = vue.ref(false);
       vue.onBeforeUnmount((() => n.cancelOperation("repair")));
-      const s = vue.ref("overwrite"), o = vue.ref(Cache.match("ques1_")), d = vue.computed((() => (e => splitQuestionBlocks(e).map(((e, t) => parseQuestionBlock(e, t))))(t.value))), w = vue.computed((() => buildQuestionImportPlan(d.value, o.value, s.value))), k = vue.computed((() => w.value.items.filter((e => e.question && "skip" !== e.status)))), q = {
+      const s = vue.ref("overwrite"), o = vue.ref(Cache.match("ques1_")), d = vue.computed((() => (e => splitQuestionBlocks(e).map(((e, t) => parseQuestionBlock(e, t))))(t.value))), b = vue.computed((() => buildQuestionImportPlan(d.value, o.value, s.value))), k = vue.computed((() => b.value.items.filter((e => e.question && "skip" !== e.status)))), q = {
         create: "将新增",
         overwrite: "将覆盖",
         skip: "将跳过",
@@ -18142,7 +18091,7 @@
           }
         } else msg("请先输入需要整理的题库文本", "warning");
       }, importQuestion = () => {
-        const e = w.value, t = e.items.filter((e => e.question && "skip" !== e.status));
+        const e = b.value, t = e.items.filter((e => e.question && "skip" !== e.status));
         if (0 === t.length) return void msg("暂无可导入题目，请先修正错误题或调整重复题策略", "warning");
         t.forEach((e => {
           e.question && Answer.cacheAnswer(e.question);
@@ -18150,49 +18099,49 @@
         const n = e.stats;
         msg(`导入完成：新增 ${n.create} 题，覆盖 ${n.overwrite} 题，跳过 ${n.skip} 题，错误 ${n.error} 题`, "success");
       };
-      return (e, n) => (vue.openBlock(), vue.createElementBlock("div", $o, [ Lo, vue.createElementVNode("div", Mo, [ vue.createElementVNode("div", Oo, [ Ho, vue.createElementVNode("label", jo, [ vue.withDirectives(vue.createElementVNode("input", {
+      return (e, n) => (vue.openBlock(), vue.createElementBlock("div", Oo, [ Ho, vue.createElementVNode("div", zo, [ vue.createElementVNode("div", jo, [ No, vue.createElementVNode("label", Do, [ vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": n[0] || (n[0] = e => s.value = e),
         type: "radio",
         value: "overwrite"
-      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("覆盖") ]), vue.createElementVNode("label", zo, [ vue.withDirectives(vue.createElementVNode("input", {
+      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("覆盖") ]), vue.createElementVNode("label", Ro, [ vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": n[1] || (n[1] = e => s.value = e),
         type: "radio",
         value: "skip"
-      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("跳过") ]) ]), vue.createElementVNode("span", No, [ vue.createTextVNode(" 共 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.total), 1), vue.createTextVNode(" · 新增 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.create), 1), vue.createTextVNode(" · 覆盖 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.overwrite), 1), vue.createTextVNode(" · 跳过 "), vue.createElementVNode("b", null, vue.toDisplayString(w.value.stats.skip), 1), w.value.stats.error ? (vue.openBlock(), 
+      }, null, 512), [ [ vue.vModelRadio, s.value ] ]), vue.createTextVNode("跳过") ]) ]), vue.createElementVNode("span", Fo, [ vue.createTextVNode(" 共 "), vue.createElementVNode("b", null, vue.toDisplayString(b.value.stats.total), 1), vue.createTextVNode(" · 新增 "), vue.createElementVNode("b", null, vue.toDisplayString(b.value.stats.create), 1), vue.createTextVNode(" · 覆盖 "), vue.createElementVNode("b", null, vue.toDisplayString(b.value.stats.overwrite), 1), vue.createTextVNode(" · 跳过 "), vue.createElementVNode("b", null, vue.toDisplayString(b.value.stats.skip), 1), b.value.stats.error ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 0
-      }, [ vue.createTextVNode(" · "), vue.createElementVNode("b", Do, "错误 " + vue.toDisplayString(w.value.stats.error), 1) ], 64)) : vue.createCommentVNode("", true) ]), Ro, vue.createElementVNode("button", {
+      }, [ vue.createTextVNode(" · "), vue.createElementVNode("b", Bo, "错误 " + vue.toDisplayString(b.value.stats.error), 1) ], 64)) : vue.createCommentVNode("", true) ]), Go, vue.createElementVNode("button", {
         class: "aah-btn",
         type: "button",
         disabled: a.value || !t.value.trim(),
         onClick: repairQuestionText
-      }, vue.toDisplayString(a.value ? "AI 整理中…" : "AI 整理格式"), 9, Fo), vue.createElementVNode("button", {
+      }, vue.toDisplayString(a.value ? "AI 整理中…" : "AI 整理格式"), 9, Ko), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-primary",
         type: "button",
         disabled: 0 === k.value.length,
         onClick: importQuestion
-      }, vue.toDisplayString(k.value.length ? `导入 ${k.value.length} 题` : "导入"), 9, Bo) ]), vue.createElementVNode("div", Ko, [ vue.withDirectives(vue.createElementVNode("textarea", {
+      }, vue.toDisplayString(k.value.length ? `导入 ${k.value.length} 题` : "导入"), 9, Vo) ]), vue.createElementVNode("div", Wo, [ vue.withDirectives(vue.createElementVNode("textarea", {
         "onUpdate:modelValue": n[2] || (n[2] = e => t.value = e),
         class: "qt-textarea",
         placeholder: "支持题型：单选、多选、判断、填空、简答\n\n基础规则：\n1. 推荐使用题号，如 1. 1、1．（1）或 (1)\n2. 无题号时，系统会按空行和答案行推断题块\n3. 答案行支持：答案：参考答案：正确答案：标准答案：\n4. 选项支持：A. A、A．A) A）\n5. 支持行内选项：A.甲 B.乙 C.丙 D.丁\n6. 填空题多个答案用 | 分隔\n7. 判断题支持：正确、错误、对、错、是、否、√、×、T、F\n\n示例：\n1. [单选题] 驾驶人有下列哪种违法行为一次记6分？\nA、使用其他车辆行驶证\nB、饮酒后驾驶机动车\nC、车速超过规定时速50%以上\nD、违法占用应急车道行驶\n答案:D\n\n2、【多选题】 下列属于春季的月份是？\nA.一月 B.三月 C.四月 D.十二月\n参考答案：BC\n\n3．国际象棋起源于英国吗？\n答案: 对\n\n（4）我国古典四大名著是（）（）（）（）\n答案: 红楼梦|水浒传|三国演义|西游记\n\n(5) 如何保持身体健康？\n标准答案: 规律饮食、坚持锻炼，早睡早起，定期体检。",
         "aria-label": "题目文本"
-      }, null, 512), [ [ vue.vModelText, t.value ] ]), vue.createElementVNode("ol", Go, [ 0 === w.value.items.length ? (vue.openBlock(), 
-      vue.createElementBlock("li", Vo, "输入题目后会在这里逐题预览")) : vue.createCommentVNode("", true), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(w.value.items, (e => (vue.openBlock(), 
+      }, null, 512), [ [ vue.vModelText, t.value ] ]), vue.createElementVNode("ol", Qo, [ 0 === b.value.items.length ? (vue.openBlock(), 
+      vue.createElementBlock("li", Jo, "输入题目后会在这里逐题预览")) : vue.createCommentVNode("", true), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(b.value.items, (e => (vue.openBlock(), 
       vue.createElementBlock("li", {
         key: e.parsed.id,
         class: vue.normalizeClass([ "qt-row", `is-${e.status}` ])
-      }, [ vue.createElementVNode("div", Wo, [ vue.createElementVNode("span", Qo, vue.toDisplayString(e.parsed.titleNo || e.parsed.sourceIndex + 1), 1), vue.createElementVNode("span", Jo, vue.toDisplayString(e.parsed.typeLabel), 1), vue.createElementVNode("span", Zo, vue.toDisplayString(q[e.status]), 1) ]), vue.createElementVNode("p", Xo, vue.toDisplayString(e.parsed.question), 1), e.parsed.options.length ? (vue.openBlock(), 
-      vue.createElementBlock("div", Yo, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(formatOptions(e), (e => (vue.openBlock(), vue.createElementBlock("span", {
+      }, [ vue.createElementVNode("div", Zo, [ vue.createElementVNode("span", Xo, vue.toDisplayString(e.parsed.titleNo || e.parsed.sourceIndex + 1), 1), vue.createElementVNode("span", Yo, vue.toDisplayString(e.parsed.typeLabel), 1), vue.createElementVNode("span", el, vue.toDisplayString(q[e.status]), 1) ]), vue.createElementVNode("p", tl, vue.toDisplayString(e.parsed.question), 1), e.parsed.options.length ? (vue.openBlock(), 
+      vue.createElementBlock("div", nl, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(formatOptions(e), (e => (vue.openBlock(), vue.createElementBlock("span", {
         key: e.label,
         class: vue.normalizeClass({
           "is-true": e.isTrue
         })
-      }, vue.toDisplayString(e.label), 3)))), 128)) ])) : vue.createCommentVNode("", true), e.parsed.answer.length ? (vue.openBlock(), vue.createElementBlock("p", el, "答案：" + vue.toDisplayString(e.parsed.answer.join(" | ")), 1)) : vue.createCommentVNode("", true), e.errors.length ? (vue.openBlock(), 
-      vue.createElementBlock("ul", tl, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.errors, (e => (vue.openBlock(), vue.createElementBlock("li", {
+      }, vue.toDisplayString(e.label), 3)))), 128)) ])) : vue.createCommentVNode("", true), e.parsed.answer.length ? (vue.openBlock(), vue.createElementBlock("p", al, "答案：" + vue.toDisplayString(e.parsed.answer.join(" | ")), 1)) : vue.createCommentVNode("", true), e.errors.length ? (vue.openBlock(), 
+      vue.createElementBlock("ul", rl, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.errors, (e => (vue.openBlock(), vue.createElementBlock("li", {
         key: e
       }, vue.toDisplayString(e), 1)))), 128)) ])) : vue.createCommentVNode("", true) ], 2)))), 128)) ]) ]) ]));
     }
-  }), al = Cache.get("apiList", []), rl = [ {
+  }), sl = Cache.get("apiList", []), ol = [ {
     name: "一之题库",
     url: "http://cx.icodef.com/wyn-nb?v=4",
     method: "POST",
@@ -18209,10 +18158,10 @@
       value: "data"
     },
     weight: 0
-  } ], il = pinia.defineStore("api", {
+  } ], ll = pinia.defineStore("api", {
     state: () => ({
-      apiList: al,
-      defApiList: rl
+      apiList: sl,
+      defApiList: ol
     }),
     actions: {},
     getters: {
@@ -18222,17 +18171,17 @@
         })), this.apiList.concat(this.defApiList);
       }
     }
-  }), sl = vue.ref(Cache.match("ques1_").length);
+  }), cl = vue.ref(Cache.match("ques1_").length);
 
   function refreshLibraryCount() {
-    sl.value = Cache.match("ques1_").length;
+    cl.value = Cache.match("ques1_").length;
   }
 
   function useLibraryCount() {
-    return sl;
+    return cl;
   }
 
-  const ol = vue.reactive({
+  const ul = vue.reactive({
     open: false,
     title: "",
     message: "",
@@ -18243,8 +18192,8 @@
 
   function confirmAction(e) {
     var t;
-    return null == (t = ol.resolve) || t.call(ol, false), new Promise((t => {
-      Object.assign(ol, {
+    return null == (t = ul.resolve) || t.call(ul, false), new Promise((t => {
+      Object.assign(ul, {
         open: true,
         title: e.title,
         message: e.message ?? "",
@@ -18256,94 +18205,94 @@
   }
 
   function settleConfirm(e) {
-    const t = ol.resolve;
-    ol.open = false, ol.resolve = null, null == t || t(e);
+    const t = ul.resolve;
+    ul.open = false, ul.resolve = null, null == t || t(e);
   }
 
-  const ll = {
+  const pl = {
     class: "lib-toolbar"
-  }, cl = {
+  }, dl = {
     class: "lib-search"
-  }, ul = {
+  }, hl = {
     key: 0,
     class: "lib-search-state"
-  }, pl = {
+  }, ml = {
     class: "lib-chips",
     role: "group",
     "aria-label": "筛选"
-  }, dl = [ "aria-pressed" ], hl = {
+  }, fl = [ "aria-pressed" ], gl = {
     class: "num"
-  }, ml = [ "onClick" ], fl = {
-    class: "lib-split"
-  }, gl = {
-    class: "lib-list scroll"
   }, vl = [ "onClick" ], yl = {
-    class: "lib-row-type"
-  }, bl = {
-    class: "lib-row-stem"
+    class: "lib-split"
   }, wl = {
+    class: "lib-list scroll"
+  }, bl = [ "onClick" ], xl = {
+    class: "lib-row-type"
+  }, kl = {
+    class: "lib-row-stem"
+  }, ql = {
     class: "lib-row-answer"
-  }, xl = {
+  }, Al = {
     key: 1,
     class: "lib-empty"
-  }, kl = vue.createElementVNode("p", null, "没有匹配的题目", -1), ql = vue.createElementVNode("p", null, "本地题库还是空的", -1), Al = vue.createElementVNode("span", null, "在支持收录的平台做完题、查看答案后会自动收录，也可以从底栏「导入」。", -1), _l = {
+  }, _l = vue.createElementVNode("p", null, "没有匹配的题目", -1), Cl = vue.createElementVNode("p", null, "本地题库还是空的", -1), Sl = vue.createElementVNode("span", null, "在支持收录的平台做完题、查看答案后会自动收录，也可以从底栏「导入」。", -1), Tl = {
     class: "lib-pane scroll"
-  }, Cl = {
+  }, Il = {
     key: 1,
     class: "lib-pane-empty"
-  }, Sl = {
+  }, El = {
     class: "area-foot"
-  }, Tl = {
+  }, Ul = {
     class: "lib-count num"
-  }, Il = {
+  }, Pl = {
     key: 2,
     class: "lib-uploading"
-  }, El = vue.createElementVNode("span", {
+  }, $l = vue.createElementVNode("span", {
     class: "area-foot-spacer"
-  }, null, -1), Ul = {
+  }, null, -1), Ll = {
     class: "lib-menu-wrap"
-  }, Pl = [ "aria-expanded" ], $l = {
+  }, Ml = [ "aria-expanded" ], Ol = {
     key: 0,
     class: "aah-menu lib-menu",
     role: "menu"
-  }, Ll = [ "disabled" ], Ml = vue.createElementVNode("small", null, "也可以直接把文件拖进页面", -1), Ol = vue.createElementVNode("small", null, "粘贴题目文本，可用 AI 整理格式", -1), Hl = {
+  }, Hl = [ "disabled" ], zl = vue.createElementVNode("small", null, "也可以直接把文件拖进页面", -1), jl = vue.createElementVNode("small", null, "粘贴题目文本，可用 AI 整理格式", -1), Nl = {
     class: "lib-menu-wrap"
-  }, jl = [ "aria-expanded" ], zl = {
+  }, Dl = [ "aria-expanded" ], Rl = {
     key: 0,
     class: "aah-menu lib-menu",
     role: "menu"
-  }, Nl = vue.createElementVNode("small", null, "加密文件，可在其他浏览器导入", -1), Dl = {
+  }, Fl = vue.createElementVNode("small", null, "加密文件，可在其他浏览器导入", -1), Bl = {
     key: 0,
     class: "area-sheet",
     role: "dialog",
     "aria-label": "文本导入"
-  }, Rl = {
+  }, Gl = {
     class: "area-sheet-head"
-  }, Fl = vue.createElementVNode("h2", null, "文本导入", -1), Bl = {
+  }, Kl = vue.createElementVNode("h2", null, "文本导入", -1), Vl = {
     class: "area-sheet-body scroll"
-  }, Kl = {
+  }, Wl = {
     key: 1,
     class: "lib-drop"
-  }, Gl = vue.createElementVNode("p", null, "松开导入备份文件（.bak）", -1), Vl = 100, Wl = vue.defineComponent({
+  }, Ql = vue.createElementVNode("p", null, "松开导入备份文件（.bak）", -1), Jl = 100, Zl = vue.defineComponent({
     __name: "Library",
     setup(e) {
-      const t = ya(), n = Ta(), a = useLibraryCount(), q = vue.shallowRef(Cache.matchGet("ques1_") || []), A = vue.shallowRef(null), _ = vue.ref(""), C = vue.ref(false), T = vue.ref(""), I = vue.ref(Vl), E = vue.ref(0), U = vue.ref(""), P = vue.ref(false), $ = vue.ref(false), M = vue.ref(null), O = vue.ref(false);
+      const t = xa(), n = Ua(), a = useLibraryCount(), q = vue.shallowRef(Cache.matchGet("ques1_") || []), A = vue.shallowRef(null), _ = vue.ref(""), C = vue.ref(false), T = vue.ref(""), I = vue.ref(Jl), E = vue.ref(0), U = vue.ref(""), P = vue.ref(false), $ = vue.ref(false), M = vue.ref(null), O = vue.ref(false);
       let H = 0;
-      const j = vue.computed((() => n.saveQuestionData.length > 0)), z = vue.ref("saved" === t.subPage && j.value ? "saved" : "all");
-      vue.watch(j, (e => {
-        e || (z.value = "all");
+      const z = vue.computed((() => n.saveQuestionData.length > 0)), j = vue.ref("saved" === t.subPage && z.value ? "saved" : "all");
+      vue.watch(z, (e => {
+        e || (j.value = "all");
       })), vue.watch((() => t.subPage), (e => {
-        "saved" === e && j.value && (z.value = "saved");
+        "saved" === e && z.value && (j.value = "saved");
       }));
       const reload = () => {
         q.value = Cache.matchGet("ques1_") || [], refreshLibraryCount(), _.value.trim() && runSearch();
-      }, N = vue.computed((() => "saved" === z.value ? n.saveQuestionData : q.value));
+      }, N = vue.computed((() => "saved" === j.value ? n.saveQuestionData : q.value));
       let D = null;
       const runSearch = async () => {
         null == D || D.abort(), D = null;
         const e = _.value.trim();
         if (!e) return C.value = false, void (A.value = null);
-        if ("saved" === z.value) return C.value = false, void (A.value = ((e, t) => {
+        if ("saved" === j.value) return C.value = false, void (A.value = ((e, t) => {
           const n = t.toLowerCase(), hit = e => ("string" == typeof e ? e : JSON.stringify(e)).toLowerCase().includes(n);
           return e.filter((e => {
             var t;
@@ -18361,18 +18310,18 @@
           D === t && (C.value = false, D = null);
         }
       };
-      vue.watch([ _, z ], (() => {
-        I.value = Vl, E.value = 0, runSearch();
+      vue.watch([ _, j ], (() => {
+        I.value = Jl, E.value = 0, runSearch();
       })), vue.watch(T, (() => {
-        I.value = Vl, E.value = 0;
+        I.value = Jl, E.value = 0;
       }));
       const R = vue.computed((() => {
         const e = A.value ?? N.value;
         return T.value ? e.filter((e => e.type === T.value)) : e;
-      })), F = vue.computed((() => R.value.slice(0, I.value))), B = vue.computed((() => R.value[E.value] ?? null)), K = vue.ref(null), G = vue.ref(false), V = vue.ref(false), editItem = e => {
-        K.value = e, "15" === e.type ? V.value = true : G.value = true;
+      })), F = vue.computed((() => R.value.slice(0, I.value))), B = vue.computed((() => R.value[E.value] ?? null)), G = vue.ref(null), K = vue.ref(false), V = vue.ref(false), editItem = e => {
+        G.value = e, "15" === e.type ? V.value = true : K.value = true;
       }, closeEdit = () => {
-        G.value = false, V.value = false, reload();
+        K.value = false, V.value = false, reload();
       }, removeItem = async e => {
         if (!(null == e ? void 0 : e.key)) return;
         await confirmAction({
@@ -18466,47 +18415,47 @@
       })), (e, r) => (vue.openBlock(), vue.createElementBlock("div", {
         class: "area lib-area",
         onClick: closeMenus
-      }, [ vue.createVNode(Bs, {
-        visible: G.value,
-        ques: K.value,
+      }, [ vue.createVNode(Vs, {
+        visible: K.value,
+        ques: G.value,
         onHandleClose: closeEdit
-      }, null, 8, [ "visible", "ques" ]), vue.createVNode(Ao, {
+      }, null, 8, [ "visible", "ques" ]), vue.createVNode(So, {
         visible: V.value,
-        ques: K.value,
+        ques: G.value,
         onHandleClose: closeEdit
-      }, null, 8, [ "visible", "ques" ]), vue.createElementVNode("div", ll, [ vue.createElementVNode("label", cl, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      }, null, 8, [ "visible", "ques" ]), vue.createElementVNode("div", pl, [ vue.createElementVNode("label", dl, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:magnify"
       }), vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": r[0] || (r[0] = e => _.value = e),
         type: "search",
         placeholder: "搜索题干、选项或答案",
         "aria-label": "搜索题库"
-      }, null, 512), [ [ vue.vModelText, _.value ] ]), C.value ? (vue.openBlock(), vue.createElementBlock("span", ul, "搜索中…")) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", pl, [ j.value ? (vue.openBlock(), 
+      }, null, 512), [ [ vue.vModelText, _.value ] ]), C.value ? (vue.openBlock(), vue.createElementBlock("span", hl, "搜索中…")) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", ml, [ z.value ? (vue.openBlock(), 
       vue.createElementBlock("button", {
         key: 0,
         type: "button",
         class: vue.normalizeClass([ "lib-chip is-scope", {
-          "is-on": "saved" === z.value
+          "is-on": "saved" === j.value
         } ]),
-        "aria-pressed": "saved" === z.value,
+        "aria-pressed": "saved" === j.value,
         onClick: r[1] || (r[1] = e => {
-          return n = "saved" === z.value ? "all" : "saved", z.value = n, void t.setPage("library", "saved" === n ? "saved" : "");
+          return n = "saved" === j.value ? "all" : "saved", j.value = n, void t.setPage("library", "saved" === n ? "saved" : "");
           var n;
         })
-      }, [ vue.createTextVNode("本页收录 "), vue.createElementVNode("span", hl, vue.toDisplayString(vue.unref(n).saveQuestionData.length), 1) ], 10, dl)) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
+      }, [ vue.createTextVNode("本页收录 "), vue.createElementVNode("span", gl, vue.toDisplayString(vue.unref(n).saveQuestionData.length), 1) ], 10, fl)) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
         type: "button",
         class: vue.normalizeClass([ "lib-chip", {
           "is-on": !T.value
         } ]),
         onClick: r[2] || (r[2] = e => T.value = "")
-      }, "全部", 2), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(rs), (e => (vue.openBlock(), vue.createElementBlock("button", {
+      }, "全部", 2), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(os), (e => (vue.openBlock(), vue.createElementBlock("button", {
         key: e.value,
         type: "button",
         class: vue.normalizeClass([ "lib-chip", {
           "is-on": T.value === e.value
         } ]),
         onClick: t => T.value = T.value === e.value ? "" : e.value
-      }, vue.toDisplayString(e.label), 11, ml)))), 128)) ]) ]), vue.createElementVNode("div", fl, [ vue.createElementVNode("div", gl, [ F.value.length ? (vue.openBlock(), 
+      }, vue.toDisplayString(e.label), 11, vl)))), 128)) ]) ]), vue.createElementVNode("div", yl, [ vue.createElementVNode("div", wl, [ F.value.length ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 0
       }, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(F.value, ((e, t) => {
@@ -18519,9 +18468,9 @@
           type: "button",
           class: "lib-row-main",
           onClick: e => E.value = t
-        }, [ vue.createElementVNode("span", yl, vue.toDisplayString(vue.unref(typeLabel)(e)) + vue.toDisplayString(true === e.aiGenerated ? " · AI" : ""), 1), vue.createElementVNode("span", bl, vue.toDisplayString((n = e.question, 
-        htmlToPlainText(n) || "（无题干）")), 1), vue.createElementVNode("span", wl, vue.toDisplayString(vue.unref(answerSummary)(e) || "暂无答案"), 1) ], 8, vl), t === E.value ? (vue.openBlock(), 
-        vue.createBlock(qs, {
+        }, [ vue.createElementVNode("span", xl, vue.toDisplayString(vue.unref(typeLabel)(e)) + vue.toDisplayString(true === e.aiGenerated ? " · AI" : ""), 1), vue.createElementVNode("span", kl, vue.toDisplayString((n = e.question, 
+        htmlToPlainText(n) || "（无题干）")), 1), vue.createElementVNode("span", ql, vue.toDisplayString(vue.unref(answerSummary)(e) || "暂无答案"), 1) ], 8, bl), t === E.value ? (vue.openBlock(), 
+        vue.createBlock(Cs, {
           key: 0,
           class: "lib-row-inline",
           item: e,
@@ -18534,14 +18483,14 @@
         key: 0,
         type: "button",
         class: "aah-btn aah-btn-plain lib-more",
-        onClick: r[3] || (r[3] = e => I.value += Vl)
-      }, "再显示 " + vue.toDisplayString(Math.min(Vl, R.value.length - F.value.length)) + " 条（还剩 " + vue.toDisplayString(R.value.length - F.value.length) + " 条）", 1)) : vue.createCommentVNode("", true) ], 64)) : (vue.openBlock(), 
-      vue.createElementBlock("div", xl, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        onClick: r[3] || (r[3] = e => I.value += Jl)
+      }, "再显示 " + vue.toDisplayString(Math.min(Jl, R.value.length - F.value.length)) + " 条（还剩 " + vue.toDisplayString(R.value.length - F.value.length) + " 条）", 1)) : vue.createCommentVNode("", true) ], 64)) : (vue.openBlock(), 
+      vue.createElementBlock("div", Al, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:database-search-outline",
         class: "lib-empty-icon"
       }), _.value || T.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 0
-      }, [ kl, vue.createElementVNode("button", {
+      }, [ _l, vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-small",
         onClick: r[4] || (r[4] = e => {
@@ -18549,57 +18498,57 @@
         })
       }, "清除筛选") ], 64)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 1
-      }, [ ql, Al ], 64)) ])) ]), vue.createElementVNode("aside", _l, [ B.value ? (vue.openBlock(), vue.createBlock(qs, {
+      }, [ Cl, Sl ], 64)) ])) ]), vue.createElementVNode("aside", Tl, [ B.value ? (vue.openBlock(), vue.createBlock(Cs, {
         key: 0,
         item: B.value,
         deletable: !!B.value.key,
         onEdit: r[5] || (r[5] = e => editItem(B.value)),
         onRemove: r[6] || (r[6] = e => removeItem(B.value))
-      }, null, 8, [ "item", "deletable" ])) : (vue.openBlock(), vue.createElementBlock("p", Cl, "在左侧选一道题查看详情")) ]) ]), vue.createElementVNode("footer", Sl, [ vue.createElementVNode("div", Tl, [ vue.createTextVNode(" 共 "), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(a).toLocaleString()), 1), vue.createTextVNode(" 题 "), "saved" === z.value ? (vue.openBlock(), 
+      }, null, 8, [ "item", "deletable" ])) : (vue.openBlock(), vue.createElementBlock("p", Il, "在左侧选一道题查看详情")) ]) ]), vue.createElementVNode("footer", El, [ vue.createElementVNode("div", Ul, [ vue.createTextVNode(" 共 "), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(a).toLocaleString()), 1), vue.createTextVNode(" 题 "), "saved" === j.value ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 0
       }, [ vue.createTextVNode(" · 本页收录 "), vue.createElementVNode("b", null, vue.toDisplayString(vue.unref(n).saveQuestionData.length), 1) ], 64)) : vue.createCommentVNode("", true), _.value || T.value ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 1
       }, [ vue.createTextVNode(" · 筛选后 "), vue.createElementVNode("b", null, vue.toDisplayString(R.value.length), 1) ], 64)) : vue.createCommentVNode("", true), $.value ? (vue.openBlock(), 
-      vue.createElementBlock("span", Il, "导入中…")) : vue.createCommentVNode("", true) ]), El, vue.createElementVNode("input", {
+      vue.createElementBlock("span", Pl, "导入中…")) : vue.createCommentVNode("", true) ]), $l, vue.createElementVNode("input", {
         ref_key: "uploadInput",
         ref: M,
         type: "file",
         accept: ".bak",
         class: "lib-file-input",
         onChange: handleFileChange
-      }, null, 544), vue.createElementVNode("div", Ul, [ vue.createElementVNode("button", {
+      }, null, 544), vue.createElementVNode("div", Ll, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn",
         "aria-expanded": "import" === U.value,
         onClick: r[7] || (r[7] = e => U.value = "import" === U.value ? "" : "import")
       }, [ vue.createTextVNode(" 导入"), vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:chevron-down"
-      }) ], 8, Pl), "import" === U.value ? (vue.openBlock(), vue.createElementBlock("div", $l, [ vue.createElementVNode("button", {
+      }) ], 8, Ml), "import" === U.value ? (vue.openBlock(), vue.createElementBlock("div", Ol, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-menu-item",
         role: "menuitem",
         disabled: $.value,
         onClick: startImportFile
-      }, [ vue.createTextVNode(" 备份文件（.bak）"), Ml ], 8, Ll), vue.createElementVNode("button", {
+      }, [ vue.createTextVNode(" 备份文件（.bak）"), zl ], 8, Hl), vue.createElementVNode("button", {
         type: "button",
         class: "aah-menu-item",
         role: "menuitem",
         onClick: openTool
-      }, [ vue.createTextVNode(" 文本导入"), Ol ]) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", Hl, [ vue.createElementVNode("button", {
+      }, [ vue.createTextVNode(" 文本导入"), jl ]) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", Nl, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn",
         "aria-expanded": "export" === U.value,
         onClick: r[8] || (r[8] = e => U.value = "export" === U.value ? "" : "export")
       }, [ vue.createTextVNode(" 导出"), vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:chevron-down"
-      }) ], 8, jl), "export" === U.value ? (vue.openBlock(), vue.createElementBlock("div", zl, [ vue.createElementVNode("button", {
+      }) ], 8, Dl), "export" === U.value ? (vue.openBlock(), vue.createElementBlock("div", Rl, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-menu-item",
         role: "menuitem",
         onClick: r[9] || (r[9] = e => doExport("backup"))
-      }, [ vue.createTextVNode(" 导出备份（.bak）"), Nl ]), W.value > 10 ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+      }, [ vue.createTextVNode(" 导出备份（.bak）"), Fl ]), W.value > 10 ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 0
       }, [ vue.createElementVNode("button", {
         type: "button",
@@ -18611,28 +18560,28 @@
         class: "aah-menu-item",
         role: "menuitem",
         onClick: r[11] || (r[11] = e => doExport("doc-all"))
-      }, "导出 Word · 全部") ], 64)) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true) ]) ]), P.value ? (vue.openBlock(), vue.createElementBlock("section", Dl, [ vue.createElementVNode("header", Rl, [ vue.createElementVNode("button", {
+      }, "导出 Word · 全部") ], 64)) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true) ]) ]), P.value ? (vue.openBlock(), vue.createElementBlock("section", Bl, [ vue.createElementVNode("header", Gl, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-plain aah-btn-small",
         onClick: closeTool
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:arrow-left"
-      }), vue.createTextVNode("返回题库 ") ]), Fl ]), vue.createElementVNode("div", Bl, [ vue.createVNode(nl) ]) ])) : vue.createCommentVNode("", true), O.value ? (vue.openBlock(), 
-      vue.createElementBlock("div", Kl, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      }), vue.createTextVNode("返回题库 ") ]), Kl ]), vue.createElementVNode("div", Vl, [ vue.createVNode(il) ]) ])) : vue.createCommentVNode("", true), O.value ? (vue.openBlock(), 
+      vue.createElementBlock("div", Wl, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:tray-arrow-down"
-      }), Gl ])) : vue.createCommentVNode("", true) ]));
+      }), Ql ])) : vue.createCommentVNode("", true) ]));
     }
-  }), Ql = {
+  }), Xl = {
     class: "segmented",
     role: "tablist"
-  }, Jl = [ "aria-selected", "onClick" ], Zl = vue.defineComponent({
+  }, Yl = [ "aria-selected", "onClick" ], ec = vue.defineComponent({
     __name: "SegmentedControl",
     props: {
       segments: {},
       modelValue: {}
     },
     emits: [ "update:modelValue" ],
-    setup: e => (e, t) => (vue.openBlock(), vue.createElementBlock("div", Ql, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.segments, (t => (vue.openBlock(), 
+    setup: e => (e, t) => (vue.openBlock(), vue.createElementBlock("div", Xl, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.segments, (t => (vue.openBlock(), 
     vue.createElementBlock("button", {
       key: t.key,
       type: "button",
@@ -18642,11 +18591,11 @@
         active: e.modelValue === t.key
       } ]),
       onClick: n => e.$emit("update:modelValue", t.key)
-    }, vue.toDisplayString(t.label), 11, Jl)))), 128)) ]))
-  }), Xl = [ "checked", "disabled" ], Yl = vue.createElementVNode("span", {
+    }, vue.toDisplayString(t.label), 11, Yl)))), 128)) ]))
+  }), tc = [ "checked", "disabled" ], nc = vue.createElementVNode("span", {
     class: "switch-slider",
     "aria-hidden": "true"
-  }, null, -1), ec = vue.defineComponent({
+  }, null, -1), ac = vue.defineComponent({
     __name: "Switch",
     props: {
       modelValue: {
@@ -18666,38 +18615,38 @@
       checked: e.modelValue,
       disabled: e.disabled,
       onChange: t[0] || (t[0] = t => e.$emit("update:modelValue", t.target.checked))
-    }, null, 40, Xl), Yl ], 2))
-  }), tc = {
+    }, null, 40, tc), nc ], 2))
+  }), rc = {
     class: "config-item"
-  }, nc = {
-    class: "config-item-content"
-  }, ac = {
-    class: "config-label"
-  }, rc = {
-    class: "label-wrapper"
   }, ic = {
-    class: "label-text"
+    class: "config-item-content"
   }, sc = {
+    class: "config-label"
+  }, oc = {
+    class: "label-wrapper"
+  }, lc = {
+    class: "label-text"
+  }, cc = {
     key: 0,
     class: "label-desc"
-  }, oc = {
+  }, uc = {
     class: "config-control"
-  }, lc = [ "value" ], cc = {
+  }, pc = [ "value" ], dc = {
     key: 4,
     class: "hotkey-input-wrapper"
-  }, uc = [ "value", "placeholder" ], pc = {
+  }, hc = [ "value", "placeholder" ], mc = {
     key: 0,
     class: "hotkey-hint danger"
-  }, dc = {
+  }, fc = {
     key: 1,
     class: "hotkey-hint"
-  }, hc = {
+  }, gc = {
     key: 5,
     class: "checkbox-group"
-  }, mc = [ "value" ], fc = {
+  }, vc = [ "value" ], yc = {
     key: 6,
     class: "radio-group"
-  }, gc = [ "value" ], vc = [ "min", "max", "step" ], yc = vue.defineComponent({
+  }, wc = [ "value" ], bc = [ "min", "max", "step" ], xc = vue.defineComponent({
     __name: "ConfigItem",
     props: {
       item: {},
@@ -18710,9 +18659,9 @@
       }, handleHotkeyKeydown = e => {
         a("hotkey-keydown", e, n.item);
       };
-      return (e, t) => (vue.openBlock(), vue.createElementBlock("div", tc, [ vue.createElementVNode("div", nc, [ vue.createElementVNode("div", ac, [ vue.createElementVNode("div", rc, [ vue.createElementVNode("span", ic, vue.toDisplayString(e.item.label), 1), e.item.desc ? (vue.openBlock(), 
-      vue.createElementBlock("span", sc, vue.toDisplayString(e.item.desc), 1)) : vue.createCommentVNode("", true) ]) ]), vue.createElementVNode("div", oc, [ "switch" === r.value ? (vue.openBlock(), 
-      vue.createBlock(ec, {
+      return (e, t) => (vue.openBlock(), vue.createElementBlock("div", rc, [ vue.createElementVNode("div", ic, [ vue.createElementVNode("div", sc, [ vue.createElementVNode("div", oc, [ vue.createElementVNode("span", lc, vue.toDisplayString(e.item.label), 1), e.item.desc ? (vue.openBlock(), 
+      vue.createElementBlock("span", cc, vue.toDisplayString(e.item.desc), 1)) : vue.createCommentVNode("", true) ]) ]), vue.createElementVNode("div", uc, [ "switch" === r.value ? (vue.openBlock(), 
+      vue.createBlock(ac, {
         key: 0,
         modelValue: e.item.value,
         "onUpdate:modelValue": t[0] || (t[0] = t => e.item.value = t)
@@ -18735,8 +18684,8 @@
       }, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.item.options, (e => (vue.openBlock(), vue.createElementBlock("option", {
         key: e.value,
         value: e.value
-      }, vue.toDisplayString(e.label), 9, lc)))), 128)) ], 512)), [ [ vue.vModelSelect, e.item.value ] ]) : "hotkey" === r.value ? (vue.openBlock(), 
-      vue.createElementBlock("div", cc, [ vue.createElementVNode("input", {
+      }, vue.toDisplayString(e.label), 9, pc)))), 128)) ], 512)), [ [ vue.vModelSelect, e.item.value ] ]) : "hotkey" === r.value ? (vue.openBlock(), 
+      vue.createElementBlock("div", dc, [ vue.createElementVNode("input", {
         class: vue.normalizeClass([ "aah-input", {
           recording: e.recordingHotkey === e.item.name
         } ]),
@@ -18745,8 +18694,8 @@
         readonly: "",
         onFocus: handleStartRecording,
         onKeydown: handleHotkeyKeydown
-      }, null, 42, uc), e.recordingHotkey === e.item.name ? (vue.openBlock(), vue.createElementBlock("span", pc, "录制中...")) : (vue.openBlock(), 
-      vue.createElementBlock("span", dc, "点击录制")) ])) : "checkbox" === r.value ? (vue.openBlock(), vue.createElementBlock("div", hc, [ (vue.openBlock(true), 
+      }, null, 42, hc), e.recordingHotkey === e.item.name ? (vue.openBlock(), vue.createElementBlock("span", mc, "录制中...")) : (vue.openBlock(), 
+      vue.createElementBlock("span", fc, "点击录制")) ])) : "checkbox" === r.value ? (vue.openBlock(), vue.createElementBlock("div", gc, [ (vue.openBlock(true), 
       vue.createElementBlock(vue.Fragment, null, vue.renderList(e.item.options, (n => (vue.openBlock(), vue.createElementBlock("label", {
         key: n.value,
         class: "checkbox-item"
@@ -18754,16 +18703,16 @@
         type: "checkbox",
         value: n.value,
         "onUpdate:modelValue": t[4] || (t[4] = t => e.item.value = t)
-      }, null, 8, mc), [ [ vue.vModelCheckbox, e.item.value ] ]), vue.createElementVNode("span", null, vue.toDisplayString(n.label), 1) ])))), 128)) ])) : "radio" === r.value ? (vue.openBlock(), 
-      vue.createElementBlock("div", fc, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.item.options, (n => (vue.openBlock(), vue.createElementBlock("label", {
+      }, null, 8, vc), [ [ vue.vModelCheckbox, e.item.value ] ]), vue.createElementVNode("span", null, vue.toDisplayString(n.label), 1) ])))), 128)) ])) : "radio" === r.value ? (vue.openBlock(), 
+      vue.createElementBlock("div", yc, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.item.options, (n => (vue.openBlock(), vue.createElementBlock("label", {
         key: n.value,
         class: "radio-item"
       }, [ vue.withDirectives(vue.createElementVNode("input", {
         type: "radio",
         value: n.value,
         "onUpdate:modelValue": t[5] || (t[5] = t => e.item.value = t)
-      }, null, 8, gc), [ [ vue.vModelRadio, e.item.value ] ]), vue.createElementVNode("span", null, vue.toDisplayString(n.label), 1) ])))), 128)) ])) : "segment" === r.value ? (vue.openBlock(), 
-      vue.createBlock(Zl, {
+      }, null, 8, wc), [ [ vue.vModelRadio, e.item.value ] ]), vue.createElementVNode("span", null, vue.toDisplayString(n.label), 1) ])))), 128)) ])) : "segment" === r.value ? (vue.openBlock(), 
+      vue.createBlock(ec, {
         key: 7,
         modelValue: e.item.value,
         "onUpdate:modelValue": t[6] || (t[6] = t => e.item.value = t),
@@ -18779,104 +18728,104 @@
         max: e.item.max ?? 100,
         step: e.item.step ?? 1,
         class: "aah-slider"
-      }, null, 8, vc)), [ [ vue.vModelText, e.item.value, void 0, {
+      }, null, 8, bc)), [ [ vue.vModelText, e.item.value, void 0, {
         number: true
       } ] ]) : vue.createCommentVNode("", true) ]) ]) ]));
     }
-  }), bc = {
+  }), kc = {
     class: "ai-config-field",
     "aria-label": "图片能力测试"
-  }, wc = vue.createElementVNode("span", null, "图片能力", -1), xc = {
+  }, Ac = vue.createElementVNode("span", null, "图片能力", -1), _c = {
     class: "ai-config-field-help"
-  }, kc = {
+  }, Cc = {
     class: "ai-wizard-actions"
-  }, Ac = [ "disabled" ], _c = {
+  }, Sc = [ "disabled" ], Tc = {
     role: "status",
     class: "ai-config-field-help"
-  }, Cc = vue.createElementVNode("p", {
+  }, Ic = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "发送本机生成的数字图片，可能产生服务商费用。结果仅本页有效，切换连接、协议、模型或密钥后需重测。", -1), Sc = vue.defineComponent({
+  }, "发送本机生成的数字图片，可能产生服务商费用。结果仅本页有效，切换连接、协议、模型或密钥后需重测。", -1), Ec = vue.defineComponent({
     __name: "AiImageCapability",
     props: {
       configId: {}
     },
     setup(e) {
-      const t = e, n = _a(), a = vue.computed((() => n.imageStatus(t.configId))), r = vue.computed((() => {
+      const t = e, n = Ta(), a = vue.computed((() => n.imageStatus(t.configId))), r = vue.computed((() => {
         var e, a;
         const r = null == (e = n.selectTargetById(t.configId)) ? void 0 : e.config;
         return (null == r ? void 0 : r.local) ? "本机目录不推测图片能力" : (null == (a = null == r ? void 0 : r.capabilities) ? void 0 : a.image) ? "目录声明支持图片" : "当前模型没有图片能力声明";
       }));
       return vue.onBeforeUnmount((() => n.cancelOperation(`image-test:${t.configId}`))), (e, t) => (vue.openBlock(), 
-      vue.createElementBlock("section", bc, [ wc, vue.createElementVNode("p", xc, vue.toDisplayString(r.value) + "。连接成功不能代替图片测试。", 1), vue.createElementVNode("div", kc, [ vue.createElementVNode("button", {
+      vue.createElementBlock("section", kc, [ Ac, vue.createElementVNode("p", _c, vue.toDisplayString(r.value) + "。连接成功不能代替图片测试。", 1), vue.createElementVNode("div", Cc, [ vue.createElementVNode("button", {
         class: "aah-btn",
         disabled: "testing" === a.value.status,
         onClick: t[0] || (t[0] = t => vue.unref(n).testImageCapability(e.configId))
-      }, vue.toDisplayString("testing" === a.value.status ? "图片测试中…" : "测试图片能力"), 9, Ac), "testing" === a.value.status ? (vue.openBlock(), 
+      }, vue.toDisplayString("testing" === a.value.status ? "图片测试中…" : "测试图片能力"), 9, Sc), "testing" === a.value.status ? (vue.openBlock(), 
       vue.createElementBlock("button", {
         key: 0,
         class: "aah-btn",
         onClick: t[1] || (t[1] = t => vue.unref(n).cancelOperation(`image-test:${e.configId}`))
-      }, "停止图片测试")) : vue.createCommentVNode("", true) ]), vue.createElementVNode("p", _c, vue.toDisplayString(a.value.message), 1), Cc ]));
+      }, "停止图片测试")) : vue.createCommentVNode("", true) ]), vue.createElementVNode("p", Tc, vue.toDisplayString(a.value.message), 1), Ic ]));
     }
-  }), Tc = {
+  }), Uc = {
     class: "ai-config-global-body",
     "aria-label": "本机 AI 网关配置"
-  }, Ic = vue.createElementVNode("h4", null, "本机网关", -1), Ec = vue.createElementVNode("p", {
+  }, Pc = vue.createElementVNode("h4", null, "本机网关", -1), $c = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "题目直接发送到本机网关，不经爱问答后端、不要求爱问答登录。网关仍可能转发到云端模型或搜索服务，费用由所选服务结算。", -1), Uc = {
+  }, "题目直接发送到本机网关，不经爱问答后端、不要求爱问答登录。网关仍可能转发到云端模型或搜索服务，费用由所选服务结算。", -1), Lc = {
     class: "ai-config-field"
-  }, Pc = vue.createElementVNode("span", null, "网关地址", -1), $c = {
+  }, Mc = vue.createElementVNode("span", null, "网关地址", -1), Oc = {
     key: 0,
     class: "ai-config-field-help"
-  }, Lc = {
+  }, Hc = {
     class: "ai-config-field"
-  }, Mc = vue.createElementVNode("span", null, "接口", -1), Oc = vue.createElementVNode("option", {
+  }, zc = vue.createElementVNode("span", null, "接口", -1), jc = vue.createElementVNode("option", {
     value: "anthropic-messages"
-  }, "Claude 兼容 · Magpie 推荐", -1), Hc = vue.createElementVNode("option", {
+  }, "Claude 兼容 · Magpie 推荐", -1), Nc = vue.createElementVNode("option", {
     value: "openai-compatible"
-  }, "OpenAI 兼容", -1), jc = [ Oc, Hc ], zc = {
+  }, "OpenAI 兼容", -1), Dc = [ jc, Nc ], Rc = {
     class: "ai-config-field"
-  }, Nc = vue.createElementVNode("span", null, "独立网关密钥（可选）", -1), Dc = [ "placeholder" ], Rc = {
+  }, Fc = vue.createElementVNode("span", null, "独立网关密钥（可选）", -1), Bc = [ "placeholder" ], Gc = {
     class: "ai-wizard-actions"
-  }, Fc = [ "disabled" ], Bc = {
+  }, Kc = [ "disabled" ], Vc = {
     key: 1,
     class: "ai-config-field"
-  }, Kc = vue.createElementVNode("span", null, "目录模型", -1), Gc = vue.createElementVNode("option", {
+  }, Wc = vue.createElementVNode("span", null, "目录模型", -1), Qc = vue.createElementVNode("option", {
     value: ""
-  }, "选择模型", -1), Vc = [ "value" ], Wc = {
+  }, "选择模型", -1), Jc = [ "value" ], Zc = {
     class: "ai-config-field"
-  }, Qc = vue.createElementVNode("span", null, "模型 ID", -1), Jc = vue.createElementVNode("p", {
+  }, Xc = vue.createElementVNode("span", null, "模型 ID", -1), Yc = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "图片补答需先通过本页图片测试，自动图片批次另行开启。联网尚未启用。测试连接会调用模型，可能产生服务商费用。", -1), Zc = {
+  }, "图片补答需先通过本页图片测试，自动图片批次另行开启。联网尚未启用。测试连接会调用模型，可能产生服务商费用。", -1), eu = {
     class: "ai-wizard-actions"
-  }, Xc = [ "disabled" ], Yc = {
+  }, tu = [ "disabled" ], nu = {
     key: 2,
     class: "ai-config-field-help"
-  }, eu = {
+  }, au = {
     key: 3,
     role: "status",
     class: "ai-config-field-help"
-  }, tu = {
+  }, ru = {
     key: 4,
     role: "status",
     class: "ai-config-field-help"
-  }, nu = vue.defineComponent({
+  }, iu = vue.defineComponent({
     __name: "LocalGatewayConfig",
     setup(e) {
       var t, n, a;
-      const s = _a(), b = vue.ref((null == (t = s.settings.gateway) ? void 0 : t.baseUrl) || Ae), w = vue.ref((null == (n = s.settings.gateway) ? void 0 : n.model) || ""), x = vue.ref((null == (a = s.settings.gateway) ? void 0 : a.providerKind) || "anthropic-messages"), q = vue.ref(""), _ = vue.ref(""), C = vue.ref([]), S = vue.ref(false);
+      const s = Ta(), w = vue.ref((null == (t = s.settings.gateway) ? void 0 : t.baseUrl) || Ae), b = vue.ref((null == (n = s.settings.gateway) ? void 0 : n.model) || ""), x = vue.ref((null == (a = s.settings.gateway) ? void 0 : a.providerKind) || "anthropic-messages"), q = vue.ref(""), _ = vue.ref(""), C = vue.ref([]), S = vue.ref(false);
       let T = 0;
       const draft = () => ({
-        baseUrl: b.value,
-        model: w.value,
+        baseUrl: w.value,
+        model: b.value,
         providerKind: x.value
       }), I = vue.computed((() => {
         var e, t, n;
-        return normalizeGatewayUrl(b.value) !== (null == (e = s.settings.gateway) ? void 0 : e.baseUrl) || w.value.trim() !== (null == (t = s.settings.gateway) ? void 0 : t.model) || x.value !== (null == (n = s.settings.gateway) ? void 0 : n.providerKind) || !!q.value;
-      })), E = vue.computed((() => !!normalizeGatewayUrl(b.value) && !!w.value.trim())), U = vue.computed((() => (s.gatewayKeyVersion, 
-      !!s.gatewayCredential(b.value)))), P = vue.computed((() => !!s.connectionTestingIds["local-gateway"]));
+        return normalizeGatewayUrl(w.value) !== (null == (e = s.settings.gateway) ? void 0 : e.baseUrl) || b.value.trim() !== (null == (t = s.settings.gateway) ? void 0 : t.model) || x.value !== (null == (n = s.settings.gateway) ? void 0 : n.providerKind) || !!q.value;
+      })), E = vue.computed((() => !!normalizeGatewayUrl(w.value) && !!b.value.trim())), U = vue.computed((() => (s.gatewayKeyVersion, 
+      !!s.gatewayCredential(w.value)))), P = vue.computed((() => !!s.connectionTestingIds["local-gateway"]));
       async function loadModels() {
-        if (S.value || !normalizeGatewayUrl(b.value)) return;
+        if (S.value || !normalizeGatewayUrl(w.value)) return;
         const e = ++T, t = JSON.stringify(draft());
         S.value = true, _.value = "";
         try {
@@ -18891,31 +18840,31 @@
       }
       function save() {
         try {
-          s.saveGateway(draft(), q.value), b.value = s.settings.gateway.baseUrl, w.value = s.settings.gateway.model, 
+          s.saveGateway(draft(), q.value), w.value = s.settings.gateway.baseUrl, b.value = s.settings.gateway.model, 
           q.value = "", _.value = "本机网关配置已保存。";
         } catch (e) {
           _.value = e instanceof Error ? e.message : "保存失败，请检查脚本存储权限。";
         }
       }
-      return vue.watch([ b, x ], (() => {
+      return vue.watch([ w, x ], (() => {
         T++, C.value = [], S.value = false, _.value = "", s.cancelOperation("gateway-models"), 
         s.cancelOperation("test:local-gateway"), delete s.connectionMessages["local-gateway"];
-      })), vue.watch(b, (() => {
+      })), vue.watch(w, (() => {
         q.value = "";
       })), vue.onBeforeUnmount((() => {
         T++, s.cancelOperation("gateway-models"), s.cancelOperation("test:local-gateway"), 
         q.value = "";
-      })), (e, t) => (vue.openBlock(), vue.createElementBlock("section", Tc, [ Ic, Ec, vue.createElementVNode("label", Uc, [ Pc, vue.withDirectives(vue.createElementVNode("input", {
-        "onUpdate:modelValue": t[0] || (t[0] = e => b.value = e),
+      })), (e, t) => (vue.openBlock(), vue.createElementBlock("section", Uc, [ Pc, $c, vue.createElementVNode("label", Lc, [ Mc, vue.withDirectives(vue.createElementVNode("input", {
+        "onUpdate:modelValue": t[0] || (t[0] = e => w.value = e),
         class: "aah-input",
         "aria-label": "本机网关地址",
         maxlength: "512"
-      }, null, 512), [ [ vue.vModelText, b.value ] ]) ]), vue.unref(normalizeGatewayUrl)(b.value) ? vue.createCommentVNode("", true) : (vue.openBlock(), 
-      vue.createElementBlock("p", $c, "仅支持 localhost 或 127.0.0.1 的 HTTP(S) /v1 地址，不含凭证、查询参数或片段。")), vue.createElementVNode("label", Lc, [ Mc, vue.withDirectives(vue.createElementVNode("select", {
+      }, null, 512), [ [ vue.vModelText, w.value ] ]) ]), vue.unref(normalizeGatewayUrl)(w.value) ? vue.createCommentVNode("", true) : (vue.openBlock(), 
+      vue.createElementBlock("p", Oc, "仅支持 localhost 或 127.0.0.1 的 HTTP(S) /v1 地址，不含凭证、查询参数或片段。")), vue.createElementVNode("label", Hc, [ zc, vue.withDirectives(vue.createElementVNode("select", {
         "onUpdate:modelValue": t[1] || (t[1] = e => x.value = e),
         class: "aah-select",
         "aria-label": "本机网关接口"
-      }, jc, 512), [ [ vue.vModelSelect, x.value ] ]) ]), vue.createElementVNode("label", zc, [ Nc, vue.withDirectives(vue.createElementVNode("input", {
+      }, Dc, 512), [ [ vue.vModelSelect, x.value ] ]) ]), vue.createElementVNode("label", Rc, [ Fc, vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": t[2] || (t[2] = e => q.value = e),
         class: "aah-input",
         "aria-label": "本机网关密钥",
@@ -18923,315 +18872,321 @@
         autocomplete: "off",
         maxlength: "1024",
         placeholder: U.value ? "已保存 · 输入新值可替换" : "同机通常可留空，勿填云端服务商 Key"
-      }, null, 8, Dc), [ [ vue.vModelText, q.value ] ]) ]), vue.createElementVNode("div", Rc, [ vue.createElementVNode("button", {
+      }, null, 8, Bc), [ [ vue.vModelText, q.value ] ]) ]), vue.createElementVNode("div", Gc, [ vue.createElementVNode("button", {
         class: "aah-btn",
-        disabled: S.value || !vue.unref(normalizeGatewayUrl)(b.value),
+        disabled: S.value || !vue.unref(normalizeGatewayUrl)(w.value),
         onClick: loadModels
-      }, vue.toDisplayString(S.value ? "读取中…" : "读取模型"), 9, Fc), U.value ? (vue.openBlock(), vue.createElementBlock("button", {
+      }, vue.toDisplayString(S.value ? "读取中…" : "读取模型"), 9, Kc), U.value ? (vue.openBlock(), vue.createElementBlock("button", {
         key: 0,
         class: "aah-btn",
         onClick: t[3] || (t[3] = e => vue.unref(s).removeGatewayCredential())
-      }, "删除网关密钥")) : vue.createCommentVNode("", true) ]), C.value.length ? (vue.openBlock(), vue.createElementBlock("label", Bc, [ Kc, vue.withDirectives(vue.createElementVNode("select", {
-        "onUpdate:modelValue": t[4] || (t[4] = e => w.value = e),
+      }, "删除网关密钥")) : vue.createCommentVNode("", true) ]), C.value.length ? (vue.openBlock(), vue.createElementBlock("label", Vc, [ Wc, vue.withDirectives(vue.createElementVNode("select", {
+        "onUpdate:modelValue": t[4] || (t[4] = e => b.value = e),
         class: "aah-select",
         "aria-label": "本机网关模型"
-      }, [ Gc, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(C.value, (e => (vue.openBlock(), vue.createElementBlock("option", {
+      }, [ Qc, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(C.value, (e => (vue.openBlock(), vue.createElementBlock("option", {
         key: e.id,
         value: e.id
-      }, vue.toDisplayString(e.label), 9, Vc)))), 128)) ], 512), [ [ vue.vModelSelect, w.value ] ]) ])) : vue.createCommentVNode("", true), vue.createElementVNode("label", Wc, [ Qc, vue.withDirectives(vue.createElementVNode("input", {
-        "onUpdate:modelValue": t[5] || (t[5] = e => w.value = e),
+      }, vue.toDisplayString(e.label), 9, Jc)))), 128)) ], 512), [ [ vue.vModelSelect, b.value ] ]) ])) : vue.createCommentVNode("", true), vue.createElementVNode("label", Zc, [ Xc, vue.withDirectives(vue.createElementVNode("input", {
+        "onUpdate:modelValue": t[5] || (t[5] = e => b.value = e),
         class: "aah-input",
         "aria-label": "本机网关模型 ID",
         maxlength: "128",
         placeholder: "读取模型后选择，或填写网关提供的模型 ID"
-      }, null, 512), [ [ vue.vModelText, w.value ] ]) ]), Jc, vue.createElementVNode("div", Zc, [ vue.createElementVNode("button", {
+      }, null, 512), [ [ vue.vModelText, b.value ] ]) ]), Yc, vue.createElementVNode("div", eu, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-primary",
         onClick: save
       }, "保存本机配置"), vue.createElementVNode("button", {
         class: "aah-btn",
         disabled: !E.value || I.value || P.value,
         onClick: t[6] || (t[6] = e => vue.unref(s).testConfig("local-gateway"))
-      }, vue.toDisplayString(P.value ? "测试中…" : "测试网关连接"), 9, Xc), P.value ? (vue.openBlock(), vue.createElementBlock("button", {
+      }, vue.toDisplayString(P.value ? "测试中…" : "测试网关连接"), 9, tu), P.value ? (vue.openBlock(), vue.createElementBlock("button", {
         key: 0,
         class: "aah-btn",
         onClick: t[7] || (t[7] = e => vue.unref(s).cancelOperation("test:local-gateway"))
-      }, "停止测试")) : vue.createCommentVNode("", true) ]), I.value ? (vue.openBlock(), vue.createElementBlock("p", Yc, "配置尚未保存，保存后才能测试和补答。")) : vue.createCommentVNode("", true), _.value ? (vue.openBlock(), 
-      vue.createElementBlock("p", eu, vue.toDisplayString(_.value), 1)) : vue.createCommentVNode("", true), !I.value && vue.unref(s).connectionMessages["local-gateway"] ? (vue.openBlock(), 
-      vue.createElementBlock("p", tu, vue.toDisplayString(vue.unref(s).connectionMessages["local-gateway"]), 1)) : vue.createCommentVNode("", true), E.value && !I.value ? (vue.openBlock(), 
-      vue.createBlock(Sc, {
+      }, "停止测试")) : vue.createCommentVNode("", true) ]), I.value ? (vue.openBlock(), vue.createElementBlock("p", nu, "配置尚未保存，保存后才能测试和补答。")) : vue.createCommentVNode("", true), _.value ? (vue.openBlock(), 
+      vue.createElementBlock("p", au, vue.toDisplayString(_.value), 1)) : vue.createCommentVNode("", true), !I.value && vue.unref(s).connectionMessages["local-gateway"] ? (vue.openBlock(), 
+      vue.createElementBlock("p", ru, vue.toDisplayString(vue.unref(s).connectionMessages["local-gateway"]), 1)) : vue.createCommentVNode("", true), E.value && !I.value ? (vue.openBlock(), 
+      vue.createBlock(Ec, {
         key: 5,
         "config-id": "local-gateway"
       })) : vue.createCommentVNode("", true) ]));
     }
-  }), au = {
+  }), su = {
     class: "ai-config-panel"
-  }, ru = {
+  }, ou = {
     class: "aah-card ai-config-global-body"
-  }, iu = {
+  }, lu = {
     class: "ai-config-field"
-  }, su = vue.createElementVNode("span", null, "答题 AI 使用方式", -1), ou = [ "value" ], lu = vue.createElementVNode("option", {
+  }, cu = vue.createElementVNode("span", null, "答题 AI 使用方式", -1), uu = [ "value" ], pu = vue.createElementVNode("option", {
     value: "off"
-  }, "关闭补答", -1), cu = vue.createElementVNode("option", {
+  }, "关闭补答", -1), du = vue.createElementVNode("option", {
     value: "manual"
-  }, "仅手动", -1), uu = vue.createElementVNode("option", {
+  }, "仅手动", -1), hu = vue.createElementVNode("option", {
     value: "auto"
-  }, "自动补答", -1), pu = [ lu, cu, uu ], du = {
+  }, "自动补答", -1), mu = [ pu, du, hu ], fu = {
     class: "ai-config-field"
-  }, hu = vue.createElementVNode("span", null, "保存 AI 答案到本机", -1), mu = vue.createElementVNode("p", {
+  }, gu = vue.createElementVNode("span", null, "保存 AI 答案到本机", -1), vu = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "默认关闭；只保存已通过安全闸且实际回填的答案，标记为 AI 生成、正确性未认证。开启后不覆盖已有的非 AI 缓存；关闭不删除旧缓存，可在题库中编辑或删除。", -1), fu = vue.createElementVNode("p", {
+  }, "默认关闭；只保存已通过安全闸且实际回填的答案，标记为 AI 生成、正确性未认证。开启后不覆盖已有的非 AI 缓存；关闭不删除旧缓存，可在题库中编辑或删除。", -1), yu = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "AI 后端共享：未接入。保存到本机不会上传答案；原有公布答案收录保持原行为。网关仍可能转发题目到云端。", -1), gu = vue.createElementVNode("p", {
+  }, "AI 后端共享：未接入。保存到本机不会上传答案；原有公布答案收录保持原行为。网关仍可能转发题目到云端。", -1), wu = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "关闭时不调用答题 AI；仅手动只响应单题按钮；自动补答接续题库未完成项。手动任务不触发整卷完成动作。配置变更会停止当前 AI 任务。", -1), vu = {
+  }, "关闭时不调用答题 AI；仅手动只响应单题按钮；自动补答接续题库未完成项。手动任务不触发整卷完成动作。配置变更会停止当前 AI 任务。", -1), bu = {
     class: "ai-config-field"
-  }, yu = vue.createElementVNode("span", null, "连接方式", -1), bu = [ "value" ], wu = vue.createElementVNode("option", {
+  }, xu = vue.createElementVNode("span", null, "连接方式", -1), ku = [ "value" ], qu = vue.createElementVNode("option", {
     value: "cloud"
-  }, "云端渠道", -1), xu = vue.createElementVNode("option", {
+  }, "云端渠道", -1), Au = vue.createElementVNode("option", {
     value: "local"
-  }, "本地网关", -1), ku = [ wu, xu ], qu = {
+  }, "本地网关", -1), _u = [ qu, Au ], Cu = {
     class: "ai-config-field"
-  }, Au = vue.createElementVNode("span", null, "AI 采纳策略", -1), _u = vue.createElementVNode("option", {
+  }, Su = vue.createElementVNode("span", null, "AI 采纳策略", -1), Tu = vue.createElementVNode("option", {
     value: "conservative"
-  }, "保守填", -1), Cu = vue.createElementVNode("option", {
+  }, "保守填", -1), Iu = vue.createElementVNode("option", {
     value: "direct"
-  }, "直接填", -1), Su = vue.createElementVNode("option", {
+  }, "直接填", -1), Eu = vue.createElementVNode("option", {
     value: "preview"
-  }, "预览确认", -1), Tu = [ _u, Cu, Su ], Iu = {
+  }, "预览确认", -1), Uu = [ Tu, Iu, Eu ], Pu = {
     class: "ai-config-field",
     "aria-label": "图片自动补答设置"
-  }, Eu = {
+  }, $u = {
     class: "native-checkbox"
-  }, Uu = [ "checked", "disabled" ], Pu = vue.createElementVNode("span", null, "允许图片自动补答", -1), $u = vue.createElementVNode("p", {
+  }, Lu = [ "checked", "disabled" ], Mu = vue.createElementVNode("span", null, "允许图片自动补答", -1), Ou = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "默认关闭。当前图片模型通过实测后可开启；逐题收齐题干与选项图片，再调用模型，准备与调用共用时限。单题可先预览图片再确认发送。", -1), Lu = {
+  }, "默认关闭。当前图片模型通过实测后可开启；逐题收齐题干与选项图片，再调用模型，准备与调用共用时限。单题可先预览图片再确认发送。", -1), Hu = {
     key: 0,
     class: "aah-card ai-wizard"
-  }, Mu = {
+  }, zu = {
     class: "ai-wizard-head"
-  }, Ou = vue.createElementVNode("div", null, [ vue.createElementVNode("h4", null, "开始使用 AI"), vue.createElementVNode("p", null, "三步配好，之后随时能改") ], -1), Hu = {
+  }, ju = vue.createElementVNode("div", null, [ vue.createElementVNode("h4", null, "开始使用 AI"), vue.createElementVNode("p", null, "三步配好，之后随时能改") ], -1), Nu = {
     class: "ai-wizard-count"
-  }, ju = {
+  }, Du = {
     class: "ai-wizard-steps",
     "aria-label": "配置进度"
-  }, zu = vue.createElementVNode("span", {
+  }, Ru = vue.createElementVNode("span", {
     class: "ai-wizard-dot",
     "aria-hidden": "true"
-  }, null, -1), Nu = {
+  }, null, -1), Fu = {
     key: 0,
     class: "ai-wizard-body"
-  }, Du = vue.createElementVNode("p", {
+  }, Bu = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, " 任选一家，用它自己的 API Key。带「有免费额度」的注册后即可领取，不用充值。 ", -1), Ru = {
+  }, " 任选一家，用它自己的 API Key。带「有免费额度」的注册后即可领取，不用充值。 ", -1), Gu = {
     class: "ai-config-channel-grid"
-  }, Fu = [ "onClick" ], Bu = {
+  }, Ku = [ "onClick" ], Vu = {
     class: "ai-config-card-head"
-  }, Ku = {
+  }, Wu = {
     class: "ai-config-card-tags"
-  }, Gu = {
+  }, Qu = {
     key: 0,
     class: "ai-config-card-promo"
-  }, Vu = {
+  }, Ju = {
     class: "ai-wizard-actions"
-  }, Wu = {
+  }, Zu = {
     key: 1,
     class: "ai-wizard-body"
-  }, Qu = {
+  }, Xu = {
     class: "ai-wizard-subject"
-  }, Ju = {
+  }, Yu = {
     class: "ai-config-field-help"
-  }, Zu = {
+  }, ep = {
     key: 0,
     class: "ai-config-card-promo"
-  }, Xu = [ "href" ], Yu = {
+  }, tp = [ "href" ], np = {
     class: "ai-wizard-actions"
-  }, ep = {
+  }, ap = {
     key: 2,
     class: "ai-wizard-body"
-  }, tp = {
+  }, rp = {
     class: "ai-wizard-subject"
-  }, np = {
+  }, ip = {
     class: "ai-config-field"
-  }, ap = vue.createElementVNode("span", null, "把 API Key 粘到这里", -1), rp = [ "value" ], ip = {
+  }, sp = vue.createElementVNode("span", null, "把 API Key 粘到这里", -1), op = [ "value" ], lp = {
     class: "ai-wizard-actions"
-  }, sp = [ "disabled" ], op = [ "disabled" ], lp = {
+  }, cp = [ "disabled" ], up = [ "disabled" ], pp = {
     key: 0,
     class: "aah-alert aah-alert-info"
-  }, cp = {
+  }, dp = {
     key: 1,
     class: "ai-config-manager"
-  }, up = {
+  }, hp = {
     class: "ai-config-side"
-  }, pp = {
+  }, mp = {
     class: "aah-card ai-config-list-panel"
-  }, dp = vue.createElementVNode("header", {
+  }, fp = vue.createElementVNode("header", {
     class: "ai-config-section-head"
-  }, [ vue.createElementVNode("h4", null, "我的渠道") ], -1), hp = {
+  }, [ vue.createElementVNode("h4", null, "我的渠道") ], -1), gp = {
     key: 0,
     class: "ai-config-channel-list"
-  }, mp = [ "onClick" ], fp = {
+  }, vp = [ "onClick" ], yp = {
     class: "ai-config-channel-text"
-  }, gp = {
-    key: 0
-  }, vp = {
-    key: 1
-  }, yp = {
-    key: 2
-  }, bp = {
-    key: 3
   }, wp = {
+    key: 0
+  }, bp = {
+    key: 1
+  }, xp = {
+    key: 2
+  }, kp = {
+    key: 3
+  }, qp = {
     key: 0,
     class: "aah-tag aah-tag-primary"
-  }, xp = {
+  }, Ap = {
     key: 1,
     class: "ai-config-field-help"
-  }, kp = {
+  }, _p = {
     class: "ai-config-side-actions"
-  }, qp = {
+  }, Cp = {
     class: "aah-card ai-config-global"
-  }, Ap = [ "aria-expanded" ], _p = vue.createElementVNode("span", null, "全局设置", -1), Cp = {
+  }, Sp = [ "aria-expanded" ], Tp = vue.createElementVNode("span", null, "全局设置", -1), Ip = {
     key: 0,
     class: "ai-config-global-body"
-  }, Sp = {
+  }, Ep = {
     class: "ai-config-field"
-  }, Tp = vue.createElementVNode("span", null, "图片题渠道", -1), Ip = vue.createElementVNode("option", {
+  }, Up = vue.createElementVNode("span", null, "图片题渠道", -1), Pp = vue.createElementVNode("option", {
     value: ""
-  }, "自动选择", -1), Ep = [ "value" ], Up = {
+  }, "自动选择", -1), $p = [ "value" ], Lp = {
     key: 0,
     class: "ai-config-field-help"
-  }, Pp = {
+  }, Mp = {
     class: "ai-config-field"
-  }, $p = vue.createElementVNode("span", null, "调用方式", -1), Lp = vue.createElementVNode("option", {
+  }, Op = vue.createElementVNode("span", null, "调用方式", -1), Hp = vue.createElementVNode("option", {
     value: "auto"
-  }, "自动（登录后优先中转，未登录直连）", -1), Mp = vue.createElementVNode("option", {
+  }, "自动（登录后优先中转，未登录直连）", -1), zp = vue.createElementVNode("option", {
     value: "direct"
-  }, "仅直连（不经爱问答服务器）", -1), Op = [ Lp, Mp ], Hp = vue.createElementVNode("p", {
+  }, "仅直连（不经爱问答服务器）", -1), jp = [ Hp, zp ], Np = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, " 选「自动」时，登录后你的 API Key 会经爱问答服务器转发给厂商；我们不保存它。当前任务失败不自动重发，可主动切换链路后重试。 介意的话选「仅直连」。 ", -1), jp = {
+  }, " 选「自动」时，登录后你的 API Key 会经爱问答服务器转发给厂商；我们不保存它。当前任务失败不自动重发，可主动切换链路后重试。 介意的话选「仅直连」。 ", -1), Dp = {
     key: 0,
     class: "aah-card ai-config-detail"
-  }, zp = {
+  }, Rp = {
     class: "ai-config-section-head"
-  }, Np = {
+  }, Fp = {
     class: "ai-config-card-tags"
-  }, Dp = {
+  }, Bp = {
     key: 0,
     class: "aah-tag aah-tag-success"
-  }, Rp = {
+  }, Gp = {
     key: 1,
     class: "aah-tag"
-  }, Fp = {
+  }, Kp = {
     key: 0
-  }, Bp = {
+  }, Vp = {
     class: "ai-config-field-help"
-  }, Kp = vue.createElementVNode("p", {
+  }, Wp = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "自定义 API 仅支持公网 HTTPS OpenAI 兼容格式。需登录，经爱问答转发，不回落直连。后端不保存 Key。", -1), Gp = {
+  }, "自定义 API 仅支持公网 HTTPS OpenAI 兼容格式。需登录，经爱问答转发，不回落直连。后端不保存 Key。", -1), Qp = {
     key: 1,
     class: "ai-config-field"
-  }, Vp = vue.createElementVNode("span", null, "API Key", -1), Wp = [ "value" ], Qp = {
+  }, Jp = vue.createElementVNode("span", null, "API Key", -1), Zp = [ "value" ], Xp = {
     class: "ai-config-field-help"
-  }, Jp = [ "href" ], Zp = {
+  }, Yp = [ "href" ], ed = {
     key: 2,
     class: "ai-config-field"
-  }, Xp = vue.createElementVNode("span", null, "模型", -1), Yp = [ "value" ], ed = [ "value" ], td = {
+  }, td = vue.createElementVNode("span", null, "模型", -1), nd = [ "value" ], ad = [ "value" ], rd = {
     key: 0,
     class: "ai-config-field-help"
-  }, nd = {
+  }, id = {
     key: 1,
     class: "ai-config-field-help"
-  }, ad = {
+  }, sd = {
     class: "native-checkbox"
-  }, rd = [ "checked" ], id = vue.createElementVNode("span", null, "启用该渠道", -1), sd = {
+  }, od = [ "checked" ], ld = vue.createElementVNode("span", null, "启用该渠道", -1), cd = {
     key: 3,
     class: "ai-config-field-help"
-  }, od = {
+  }, ud = {
     key: 4,
     class: "ai-config-field-help"
-  }, ld = {
+  }, pd = {
     class: "ai-config-instance-actions"
-  }, cd = [ "disabled" ], ud = {
+  }, dd = [ "disabled" ], hd = {
     key: 5,
     class: "aah-alert aah-alert-info"
-  }, pd = {
+  }, md = {
     key: 1,
     class: "aah-card ai-config-detail ai-config-detail-empty"
-  }, dd = {
+  }, fd = {
     class: "ai-config-field-help"
-  }, hd = {
+  }, gd = {
     class: "modal-panel ai-config-add-modal"
-  }, md = {
-    class: "modal-header"
-  }, fd = vue.createElementVNode("h3", {
-    id: "ai-add-channel-title"
-  }, "添加渠道", -1), gd = {
-    class: "modal-body"
   }, vd = {
-    class: "ai-config-channel-grid"
-  }, yd = {
-    class: "ai-config-card-head"
+    class: "modal-header"
+  }, yd = vue.createElementVNode("h3", {
+    id: "ai-add-channel-title"
+  }, "添加渠道", -1), wd = {
+    class: "modal-body"
   }, bd = {
+    class: "ai-config-channel-grid"
+  }, xd = {
+    class: "ai-config-card-head"
+  }, kd = {
     class: "ai-config-card-tags"
-  }, wd = {
+  }, qd = {
     key: 0,
     class: "ai-config-card-promo"
-  }, xd = {
+  }, Ad = {
     class: "ai-config-card-actions"
-  }, kd = [ "href" ], qd = [ "onClick" ], Ad = {
+  }, _d = [ "href" ], Cd = [ "onClick" ], Sd = {
     key: 0,
     class: "ai-config-field-help"
-  }, _d = {
-    class: "modal-footer"
-  }, Cd = [ "disabled" ], Sd = {
-    class: "modal-panel ai-config-add-modal"
   }, Td = {
+    class: "modal-footer"
+  }, Id = [ "disabled" ], Ed = {
+    class: "modal-panel ai-config-add-modal"
+  }, Ud = {
     class: "modal-header"
-  }, Id = {
+  }, Pd = {
     id: "ai-custom-title"
-  }, Ed = {
+  }, $d = {
     class: "modal-body"
-  }, Ud = vue.createElementVNode("p", {
+  }, Ld = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "OpenAI Chat Completions 兼容格式。配置保存在本机；使用时 Key 和题目经爱问答转发到填写的地址，后端不留存 Key。", -1), Pd = {
+  }, "OpenAI Chat Completions 兼容格式。配置保存在本机；使用时 Key 和题目经爱问答转发到填写的地址，后端不留存 Key。", -1), Md = {
     class: "ai-config-field"
-  }, $d = vue.createElementVNode("span", null, "API 地址（Base URL）", -1), Ld = vue.createElementVNode("p", {
+  }, Od = vue.createElementVNode("span", null, "API 地址（Base URL）", -1), Hd = vue.createElementVNode("p", {
     class: "ai-config-field-help"
-  }, "仅公网 HTTPS，不含 /chat/completions。", -1), Md = {
+  }, "仅公网 HTTPS，不含 /chat/completions。", -1), zd = {
     class: "ai-config-field"
-  }, Od = vue.createElementVNode("span", null, "模型名称", -1), Hd = {
+  }, jd = vue.createElementVNode("span", null, "模型名称", -1), Nd = {
     class: "ai-config-field"
-  }, jd = vue.createElementVNode("span", null, "API Key", -1), zd = [ "placeholder" ], Nd = {
+  }, Dd = vue.createElementVNode("span", null, "API Key", -1), Rd = [ "placeholder" ], Fd = {
     key: 0,
     class: "aah-alert aah-alert-error",
     role: "alert"
-  }, Dd = {
+  }, Bd = {
     class: "modal-panel ai-config-delete-modal"
-  }, Rd = {
-    class: "modal-header"
-  }, Fd = vue.createElementVNode("h3", {
-    id: "ai-channel-delete-title"
-  }, "确认移除", -1), Bd = {
-    class: "modal-body"
-  }, Kd = {
-    class: "ai-config-delete-text"
   }, Gd = {
+    class: "modal-header"
+  }, Kd = vue.createElementVNode("h3", {
+    id: "ai-channel-delete-title"
+  }, "确认移除", -1), Vd = {
+    class: "modal-body"
+  }, Wd = {
+    class: "ai-config-delete-text"
+  }, Qd = {
     class: "modal-footer"
-  }, Vd = vue.defineComponent({
+  }, Jd = vue.defineComponent({
     __name: "AiConfigPanel",
     setup(e) {
-      const t = _a(), n = vue.computed((() => "local" === t.settings.connection)), a = vue.ref(!t.settings.instances.some((e => {
+      const t = Ta(), refreshCatalog = async () => {
+        try {
+          await t.loadCatalog(!0);
+        } catch {
+          msg("刷新失败，已保留当前模型列表", "error");
+        }
+      }, n = vue.computed((() => "local" === t.settings.connection)), a = vue.ref(!t.settings.instances.some((e => {
         var t;
         return null == (t = e.credential) ? void 0 : t.value;
       })));
-      const s = t.settings.instances[0], l = vue.ref(s ? 2 : 1), _ = vue.ref((null == s ? void 0 : s.channelId) ?? ""), C = vue.ref(false), I = vue.ref(t.settings.defaultChannelId || (null == s ? void 0 : s.channelId) || ""), E = vue.ref(false), U = vue.ref(false), P = vue.ref(false), $ = vue.ref(""), M = vue.ref(""), O = vue.ref(""), H = vue.ref(""), j = vue.ref(""), z = vue.ref(null), channelOf2 = e => {
+      const s = t.settings.instances[0], l = vue.ref(s ? 2 : 1), _ = vue.ref((null == s ? void 0 : s.channelId) ?? ""), C = vue.ref(false), I = vue.ref(t.settings.defaultChannelId || (null == s ? void 0 : s.channelId) || ""), E = vue.ref(false), U = vue.ref(false), P = vue.ref(false), $ = vue.ref(""), M = vue.ref(""), O = vue.ref(""), H = vue.ref(""), z = vue.ref(""), j = vue.ref(null), channelOf2 = e => {
         const n = resolveChannel(t.catalog, t.settings.customChannels, e);
         return n ? asChannel(n) : void 0;
       }, isCustom = e => t.settings.customChannels.some((t => t.id === e)), N = vue.computed((() => t.catalogForDisplay().filter((e => !t.settings.instances.some((t => t.channelId === e.id)))))), D = vue.computed((() => C.value ? N.value : N.value.slice(0, 6))), R = vue.computed((() => t.settings.instances.map((e => ({
         instance: e,
         channel: channelOf2(e.channelId)
-      }))))), F = vue.computed((() => t.settings.instances.find((e => e.channelId === I.value)))), B = vue.computed((() => channelOf2(I.value))), K = vue.computed((() => channelOf2(_.value))), G = vue.computed((() => t.settings.instances.find((e => e.channelId === _.value)))), V = vue.computed((() => {
+      }))))), F = vue.computed((() => t.settings.instances.find((e => e.channelId === I.value)))), B = vue.computed((() => channelOf2(I.value))), G = vue.computed((() => channelOf2(_.value))), K = vue.computed((() => t.settings.instances.find((e => e.channelId === _.value)))), V = vue.computed((() => {
         var e, t;
-        return Boolean(null == (t = null == (e = G.value) ? void 0 : e.credential) ? void 0 : t.value);
+        return Boolean(null == (t = null == (e = K.value) ? void 0 : e.credential) ? void 0 : t.value);
       })), W = vue.computed((() => R.value.filter((e => e.channel && hasVisionModel(e.channel))).map((e => ({
         ...e,
         readiness: imageReadiness(e.channel, e.instance)
@@ -19246,7 +19201,7 @@
         });
       }, backToPick = () => {
         var e;
-        const n = G.value;
+        const n = K.value;
         n && !(null == (e = n.credential) ? void 0 : e.value) && t.removeInstance(n.channelId), 
         _.value = "", l.value = 1;
       }, finishWizard = () => {
@@ -19258,7 +19213,7 @@
       }, editCustom = (e = "") => {
         const n = t.settings.customChannels.find((t => t.id === e));
         $.value = e, M.value = (null == n ? void 0 : n.baseUrl) ?? "", O.value = (null == n ? void 0 : n.model) ?? "", 
-        H.value = "", j.value = "", P.value = true, E.value = false;
+        H.value = "", z.value = "", P.value = true, E.value = false;
       }, closeCustom = () => {
         H.value = "", P.value = false;
       }, saveCustom = () => {
@@ -19270,7 +19225,7 @@
             credential: H.value
           }), I.value = e, a.value = !1, closeCustom(), msg("已保存自定义接口，使用时经爱问答转发。", "success");
         } catch (e) {
-          j.value = e instanceof Error ? e.message : "保存失败，检查脚本存储权限。";
+          z.value = e instanceof Error ? e.message : "保存失败，检查脚本存储权限。";
         }
       }, updateModel = e => {
         const t = F.value;
@@ -19282,53 +19237,53 @@
         I.value && (t.settings.defaultChannelId = I.value, save(), msg("已设为默认渠道", "success"));
       }, confirmDelete = () => {
         var e;
-        const n = z.value;
+        const n = j.value;
         n && (t.removeInstance(n.id), I.value === n.id && (I.value = (null == (e = t.settings.instances[0]) ? void 0 : e.channelId) || ""), 
-        z.value = null, msg("渠道已移除", "success"));
+        j.value = null, msg("渠道已移除", "success"));
       };
       return vue.watch(n, (e => {
         e || t.loadCatalog(), closeCustom();
       })), vue.onMounted((() => {
         n.value || t.loadCatalog();
       })), (e, r) => {
-        var i, s, o, S, J, Z, X, Y;
-        return vue.openBlock(), vue.createElementBlock("div", au, [ vue.createElementVNode("section", ru, [ vue.createElementVNode("label", iu, [ su, vue.createElementVNode("select", {
+        var i, s, o, S, J, Z, X, Y, ee;
+        return vue.openBlock(), vue.createElementBlock("div", su, [ vue.createElementVNode("section", ou, [ vue.createElementVNode("label", lu, [ cu, vue.createElementVNode("select", {
           class: "aah-select",
           "aria-label": "AI 使用方式",
           value: vue.unref(t).usage,
           onChange: r[0] || (r[0] = e => vue.unref(t).setUsage(e.target.value))
-        }, pu, 40, ou) ]), vue.createElementVNode("label", du, [ hu, vue.withDirectives(vue.createElementVNode("input", {
+        }, mu, 40, uu) ]), vue.createElementVNode("label", fu, [ gu, vue.withDirectives(vue.createElementVNode("input", {
           type: "checkbox",
           "aria-label": "保存 AI 答案到本机",
           "onUpdate:modelValue": r[1] || (r[1] = e => vue.unref(t).settings.saveAiLocally = e),
           onChange: save
-        }, null, 544), [ [ vue.vModelCheckbox, vue.unref(t).settings.saveAiLocally ] ]) ]), mu, fu, gu, vue.createElementVNode("label", vu, [ yu, vue.createElementVNode("select", {
+        }, null, 544), [ [ vue.vModelCheckbox, vue.unref(t).settings.saveAiLocally ] ]) ]), vu, yu, wu, vue.createElementVNode("label", bu, [ xu, vue.createElementVNode("select", {
           class: "aah-select",
           "aria-label": "AI 连接方式",
           value: n.value ? "local" : "cloud",
           onChange: r[2] || (r[2] = e => vue.unref(t).changeConnection(e.target.value))
-        }, ku, 40, bu) ]), vue.createElementVNode("label", qu, [ Au, vue.withDirectives(vue.createElementVNode("select", {
+        }, _u, 40, ku) ]), vue.createElementVNode("label", Cu, [ Su, vue.withDirectives(vue.createElementVNode("select", {
           "onUpdate:modelValue": r[3] || (r[3] = e => vue.unref(t).settings.adoptionStrategy = e),
           class: "aah-select",
           "aria-label": "AI 采纳策略",
           onChange: save
-        }, Tu, 544), [ [ vue.vModelSelect, vue.unref(t).settings.adoptionStrategy ] ]) ]) ]), n.value ? (vue.openBlock(), vue.createBlock(nu, {
+        }, Uu, 544), [ [ vue.vModelSelect, vue.unref(t).settings.adoptionStrategy ] ]) ]) ]), n.value ? (vue.openBlock(), vue.createBlock(iu, {
           key: 0
-        })) : vue.createCommentVNode("", true), vue.createElementVNode("section", Iu, [ vue.createElementVNode("label", Eu, [ vue.createElementVNode("input", {
+        })) : vue.createCommentVNode("", true), vue.createElementVNode("section", Pu, [ vue.createElementVNode("label", $u, [ vue.createElementVNode("input", {
           type: "checkbox",
           checked: true === vue.unref(t).settings.autoImages,
           disabled: true !== vue.unref(t).settings.autoImages && !vue.unref(t).selectTarget("ask", "image"),
           onChange: r[4] || (r[4] = e => vue.unref(t).setAutoImages(e.target.checked))
-        }, null, 40, Uu), Pu ]), $u ]), n.value ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+        }, null, 40, Lu), Mu ]), Ou ]), n.value ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
           key: 1
-        }, [ a.value ? (vue.openBlock(), vue.createElementBlock("section", Lu, [ vue.createElementVNode("header", Mu, [ Ou, vue.createElementVNode("span", Hu, vue.toDisplayString(l.value) + " / 3", 1) ]), vue.createElementVNode("ol", ju, [ (vue.openBlock(), 
+        }, [ a.value ? (vue.openBlock(), vue.createElementBlock("section", Hu, [ vue.createElementVNode("header", zu, [ ju, vue.createElementVNode("span", Nu, vue.toDisplayString(l.value) + " / 3", 1) ]), vue.createElementVNode("ol", Du, [ (vue.openBlock(), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList([ "选平台", "领 Key", "粘回来" ], ((e, t) => vue.createElementVNode("li", {
           key: e,
           class: vue.normalizeClass({
             done: l.value > t + 1,
             current: l.value === t + 1
           })
-        }, [ zu, vue.createElementVNode("span", null, vue.toDisplayString(e), 1) ], 2))), 64)) ]), 1 === l.value ? (vue.openBlock(), vue.createElementBlock("div", Nu, [ Du, vue.createElementVNode("div", Ru, [ (vue.openBlock(true), 
+        }, [ Ru, vue.createElementVNode("span", null, vue.toDisplayString(e), 1) ], 2))), 64)) ]), 1 === l.value ? (vue.openBlock(), vue.createElementBlock("div", Fu, [ Bu, vue.createElementVNode("div", Gu, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(D.value, (e => (vue.openBlock(), vue.createElementBlock("button", {
           key: e.id,
           type: "button",
@@ -19339,11 +19294,11 @@
             return a = e.id, t.addChannel(a), _.value = a, I.value = a, void (l.value = 2);
             var a;
           }
-        }, [ vue.createElementVNode("span", Bu, [ vue.createElementVNode("strong", null, vue.toDisplayString(e.name), 1) ]), vue.createElementVNode("span", Ku, [ (vue.openBlock(true), 
+        }, [ vue.createElementVNode("span", Vu, [ vue.createElementVNode("strong", null, vue.toDisplayString(e.name), 1) ]), vue.createElementVNode("span", Wu, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(channelTags)(e), (e => (vue.openBlock(), vue.createElementBlock("span", {
           key: e.label,
           class: vue.normalizeClass([ "aah-tag", e.cls ])
-        }, vue.toDisplayString(e.label), 3)))), 128)) ]), e.promoText ? (vue.openBlock(), vue.createElementBlock("span", Gu, vue.toDisplayString(e.promoText), 1)) : vue.createCommentVNode("", true) ], 10, Fu)))), 128)) ]), vue.createElementVNode("div", Vu, [ vue.createElementVNode("button", {
+        }, vue.toDisplayString(e.label), 3)))), 128)) ]), e.promoText ? (vue.openBlock(), vue.createElementBlock("span", Qu, vue.toDisplayString(e.promoText), 1)) : vue.createCommentVNode("", true) ], 10, Ku)))), 128)) ]), vue.createElementVNode("div", Ju, [ vue.createElementVNode("button", {
           class: "aah-btn",
           type: "button",
           onClick: r[5] || (r[5] = e => editCustom())
@@ -19356,17 +19311,17 @@
           class: "aah-btn aah-btn-plain aah-btn-small",
           type: "button",
           onClick: skipWizard
-        }, " 跳过，直接进设置 ") ]) ])) : 2 === l.value && K.value ? (vue.openBlock(), vue.createElementBlock("div", Wu, [ vue.createElementVNode("h5", Qu, vue.toDisplayString(K.value.name), 1), vue.createElementVNode("p", Ju, vue.toDisplayString(K.value.keyHelp), 1), K.value.promoText ? (vue.openBlock(), 
-        vue.createElementBlock("p", Zu, vue.toDisplayString(K.value.promoText), 1)) : vue.createCommentVNode("", true), K.value.signupUrl ? (vue.openBlock(), vue.createElementBlock("a", {
+        }, " 跳过，直接进设置 ") ]) ])) : 2 === l.value && G.value ? (vue.openBlock(), vue.createElementBlock("div", Zu, [ vue.createElementVNode("h5", Xu, vue.toDisplayString(G.value.name), 1), vue.createElementVNode("p", Yu, vue.toDisplayString(G.value.keyHelp), 1), G.value.promoText ? (vue.openBlock(), 
+        vue.createElementBlock("p", ep, vue.toDisplayString(G.value.promoText), 1)) : vue.createCommentVNode("", true), G.value.signupUrl ? (vue.openBlock(), vue.createElementBlock("a", {
           key: 1,
           class: "aah-btn aah-btn-primary",
-          href: K.value.signupUrl,
+          href: G.value.signupUrl,
           target: "_blank",
           rel: "noopener noreferrer"
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:open-in-new",
           class: "icon-inline"
-        }), vue.createTextVNode("去 " + vue.toDisplayString(K.value.name) + " 领取 API Key ", 1) ], 8, Xu)) : vue.createCommentVNode("", true), vue.createElementVNode("div", Yu, [ vue.createElementVNode("button", {
+        }), vue.createTextVNode("去 " + vue.toDisplayString(G.value.name) + " 领取 API Key ", 1) ], 8, tp)) : vue.createCommentVNode("", true), vue.createElementVNode("div", np, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-plain",
           type: "button",
           onClick: backToPick
@@ -19374,14 +19329,14 @@
           class: "aah-btn",
           type: "button",
           onClick: r[7] || (r[7] = e => l.value = 3)
-        }, "我已经有 Key 了") ]) ])) : 3 === l.value && K.value ? (vue.openBlock(), vue.createElementBlock("div", ep, [ vue.createElementVNode("h5", tp, vue.toDisplayString(K.value.name), 1), vue.createElementVNode("label", np, [ ap, vue.createElementVNode("input", {
-          value: (null == (s = null == (i = G.value) ? void 0 : i.credential) ? void 0 : s.value) || "",
+        }, "我已经有 Key 了") ]) ])) : 3 === l.value && G.value ? (vue.openBlock(), vue.createElementBlock("div", ap, [ vue.createElementVNode("h5", rp, vue.toDisplayString(G.value.name), 1), vue.createElementVNode("label", ip, [ sp, vue.createElementVNode("input", {
+          value: (null == (s = null == (i = K.value) ? void 0 : i.credential) ? void 0 : s.value) || "",
           class: "aah-input",
           type: "password",
           autocomplete: "off",
           placeholder: "粘贴后会自动保存到本地",
           onInput: r[8] || (r[8] = e => setCredential(_.value, e.target.value))
-        }, null, 40, rp) ]), vue.createElementVNode("div", ip, [ vue.createElementVNode("button", {
+        }, null, 40, op) ]), vue.createElementVNode("div", lp, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-plain",
           type: "button",
           onClick: r[9] || (r[9] = e => l.value = 2)
@@ -19390,18 +19345,18 @@
           type: "button",
           disabled: !V.value || testingFor(_.value),
           onClick: r[10] || (r[10] = e => vue.unref(t).testConfig(_.value))
-        }, vue.toDisplayString(testingFor(_.value) ? "测试中..." : "测试连接"), 9, sp), vue.createElementVNode("button", {
+        }, vue.toDisplayString(testingFor(_.value) ? "测试中..." : "测试连接"), 9, cp), vue.createElementVNode("button", {
           class: "aah-btn aah-btn-primary",
           type: "button",
           disabled: !V.value,
           onClick: finishWizard
-        }, " 完成 ", 8, op) ]), messageFor(_.value) ? (vue.openBlock(), vue.createElementBlock("div", lp, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }, " 完成 ", 8, up) ]), messageFor(_.value) ? (vue.openBlock(), vue.createElementBlock("div", pp, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:information-outline",
           class: "alert-icon"
         }), vue.createElementVNode("span", null, vue.toDisplayString(messageFor(_.value)), 1) ])) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true) ])) : (vue.openBlock(), 
-        vue.createElementBlock("div", cp, [ vue.createElementVNode("aside", up, [ vue.createElementVNode("section", pp, [ dp, R.value.length ? (vue.openBlock(), vue.createElementBlock("div", hp, [ (vue.openBlock(true), 
+        vue.createElementBlock("div", dp, [ vue.createElementVNode("aside", hp, [ vue.createElementVNode("section", mp, [ fp, R.value.length ? (vue.openBlock(), vue.createElementBlock("div", gp, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(R.value, (e => {
-          var n, a;
+          var n, a, r;
           return vue.openBlock(), vue.createElementBlock("button", {
             key: e.instance.channelId,
             type: "button",
@@ -19413,11 +19368,11 @@
           }, [ vue.createVNode(vue.unref(vue$1.Icon), {
             icon: "mdi:robot",
             class: "icon-inline"
-          }), vue.createElementVNode("span", fp, [ vue.createElementVNode("strong", null, vue.toDisplayString((null == (n = e.channel) ? void 0 : n.name) ?? e.instance.channelId), 1), e.channel ? (null == (a = e.instance.credential) ? void 0 : a.value) ? e.instance.enabled ? (vue.openBlock(), 
-          vue.createElementBlock("small", bp, vue.toDisplayString(e.instance.modelId || e.channel.defaultModelId), 1)) : (vue.openBlock(), vue.createElementBlock("small", yp, "已停用")) : (vue.openBlock(), 
-          vue.createElementBlock("small", vp, "待填 API Key")) : (vue.openBlock(), vue.createElementBlock("small", gp, "渠道已下线，请重新选择")) ]), e.instance.channelId === vue.unref(t).settings.defaultChannelId ? (vue.openBlock(), 
-          vue.createElementBlock("span", wp, "默认")) : vue.createCommentVNode("", true) ], 10, mp);
-        })), 128)) ])) : (vue.openBlock(), vue.createElementBlock("p", xp, "还没有任何渠道。")), vue.createElementVNode("div", kp, [ vue.createElementVNode("button", {
+          }), vue.createElementVNode("span", yp, [ vue.createElementVNode("strong", null, vue.toDisplayString((null == (n = e.channel) ? void 0 : n.name) ?? e.instance.channelId), 1), e.channel ? (null == (a = e.instance.credential) ? void 0 : a.value) ? e.instance.enabled ? (vue.openBlock(), 
+          vue.createElementBlock("small", kp, vue.toDisplayString(null == (r = vue.unref(resolveModel)(e.channel, e.instance)) ? void 0 : r.id), 1)) : (vue.openBlock(), 
+          vue.createElementBlock("small", xp, "已停用")) : (vue.openBlock(), vue.createElementBlock("small", bp, "待填 API Key")) : (vue.openBlock(), vue.createElementBlock("small", wp, "渠道已下线，请重新选择")) ]), e.instance.channelId === vue.unref(t).settings.defaultChannelId ? (vue.openBlock(), 
+          vue.createElementBlock("span", qp, "默认")) : vue.createCommentVNode("", true) ], 10, vp);
+        })), 128)) ])) : (vue.openBlock(), vue.createElementBlock("p", Ap, "还没有任何渠道。")), vue.createElementVNode("div", _p, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-primary aah-btn-small",
           type: "button",
           onClick: r[11] || (r[11] = e => E.value = true)
@@ -19429,77 +19384,77 @@
           class: "aah-btn aah-btn-plain aah-btn-small",
           type: "button",
           onClick: restartWizard
-        }, " 跟着引导走 ")) ]) ]), vue.createElementVNode("section", qp, [ vue.createElementVNode("button", {
+        }, " 跟着引导走 ")) ]) ]), vue.createElementVNode("section", Cp, [ vue.createElementVNode("button", {
           type: "button",
           class: "ai-config-collapse",
           "aria-expanded": U.value,
           onClick: r[12] || (r[12] = e => U.value = !U.value)
-        }, [ _p, vue.createVNode(vue.unref(vue$1.Icon), {
+        }, [ Tp, vue.createVNode(vue.unref(vue$1.Icon), {
           icon: U.value ? "mdi:chevron-up" : "mdi:chevron-down",
           class: "icon-inline"
-        }, null, 8, [ "icon" ]) ], 8, Ap), U.value ? (vue.openBlock(), vue.createElementBlock("div", Cp, [ vue.createElementVNode("label", Sp, [ Tp, vue.withDirectives(vue.createElementVNode("select", {
+        }, null, 8, [ "icon" ]) ], 8, Sp), U.value ? (vue.openBlock(), vue.createElementBlock("div", Ip, [ vue.createElementVNode("label", Ep, [ Up, vue.withDirectives(vue.createElementVNode("select", {
           "onUpdate:modelValue": r[13] || (r[13] = e => vue.unref(t).settings.defaultVisionChannelId = e),
           class: "aah-select",
           onChange: save
-        }, [ Ip, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(W.value, (e => {
+        }, [ Pp, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(W.value, (e => {
           var t;
           return vue.openBlock(), vue.createElementBlock("option", {
             key: e.instance.channelId,
             value: e.instance.channelId
-          }, vue.toDisplayString(null == (t = e.channel) ? void 0 : t.name) + vue.toDisplayString("switchable" === e.readiness.state ? "（当前模型不支持图片）" : ""), 9, Ep);
+          }, vue.toDisplayString(null == (t = e.channel) ? void 0 : t.name) + vue.toDisplayString("switchable" === e.readiness.state ? "（当前模型不支持图片）" : ""), 9, $p);
         })), 128)) ], 544), [ [ vue.vModelSelect, vue.unref(t).settings.defaultVisionChannelId ] ]), W.value.length ? vue.createCommentVNode("", true) : (vue.openBlock(), 
-        vue.createElementBlock("p", Up, " 已添加的渠道都没有视觉模型，必要图片不完整时不会调用模型。 ")) ]), vue.createElementVNode("label", Pp, [ $p, vue.withDirectives(vue.createElementVNode("select", {
+        vue.createElementBlock("p", Lp, " 已添加的渠道都没有视觉模型，必要图片不完整时不会调用模型。 ")) ]), vue.createElementVNode("label", Mp, [ Op, vue.withDirectives(vue.createElementVNode("select", {
           "onUpdate:modelValue": r[14] || (r[14] = e => vue.unref(t).settings.transport = e),
           class: "aah-select",
           onChange: save
-        }, Op, 544), [ [ vue.vModelSelect, vue.unref(t).settings.transport ] ]), Hp ]) ])) : vue.createCommentVNode("", true) ]) ]), B.value && F.value ? (vue.openBlock(), 
-        vue.createElementBlock("section", jp, [ (vue.openBlock(), vue.createBlock(Sc, {
+        }, jp, 544), [ [ vue.vModelSelect, vue.unref(t).settings.transport ] ]), Np ]) ])) : vue.createCommentVNode("", true) ]) ]), B.value && F.value ? (vue.openBlock(), 
+        vue.createElementBlock("section", Dp, [ (vue.openBlock(), vue.createBlock(Ec, {
           key: I.value,
           "config-id": I.value
-        }, null, 8, [ "config-id" ])), vue.createElementVNode("header", zp, [ vue.createElementVNode("div", null, [ vue.createElementVNode("h4", null, vue.toDisplayString(B.value.name), 1), vue.createElementVNode("p", null, vue.toDisplayString(B.value.providerKind) + " · " + vue.toDisplayString(B.value.baseUrl), 1) ]), vue.createElementVNode("span", {
+        }, null, 8, [ "config-id" ])), vue.createElementVNode("header", Rp, [ vue.createElementVNode("div", null, [ vue.createElementVNode("h4", null, vue.toDisplayString(B.value.name), 1), vue.createElementVNode("p", null, vue.toDisplayString(B.value.providerKind) + " · " + vue.toDisplayString(B.value.baseUrl), 1) ]), vue.createElementVNode("span", {
           class: vue.normalizeClass([ "aah-tag", (null == (o = F.value.credential) ? void 0 : o.value) ? "aah-tag-success" : "aah-tag-warning" ])
-        }, vue.toDisplayString((null == (S = F.value.credential) ? void 0 : S.value) ? isCustom(B.value.id) ? "已配置" : "可用" : "待填 API Key"), 3) ]), vue.createElementVNode("div", Np, [ (vue.openBlock(true), 
+        }, vue.toDisplayString((null == (S = F.value.credential) ? void 0 : S.value) ? isCustom(B.value.id) ? "已配置" : "可用" : "待填 API Key"), 3) ]), vue.createElementVNode("div", Fp, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(channelTags)(B.value), (e => (vue.openBlock(), vue.createElementBlock("span", {
           key: e.label,
           class: vue.normalizeClass([ "aah-tag", e.cls ])
         }, vue.toDisplayString(e.label), 3)))), 128)), "ready" === (null == (J = Q.value) ? void 0 : J.state) ? (vue.openBlock(), 
-        vue.createElementBlock("span", Dp, " 当前模型可做图片题 ")) : vue.createCommentVNode("", true), isCustom(B.value.id) ? (vue.openBlock(), vue.createElementBlock("span", Rp, "自建接口")) : vue.createCommentVNode("", true) ]), isCustom(B.value.id) ? (vue.openBlock(), 
-        vue.createElementBlock("div", Fp, [ vue.createElementVNode("p", Bp, "模型：" + vue.toDisplayString(B.value.defaultModelId), 1), Kp, vue.createElementVNode("button", {
+        vue.createElementBlock("span", Bp, " 当前模型可做图片题 ")) : vue.createCommentVNode("", true), isCustom(B.value.id) ? (vue.openBlock(), vue.createElementBlock("span", Gp, "自建接口")) : vue.createCommentVNode("", true) ]), isCustom(B.value.id) ? (vue.openBlock(), 
+        vue.createElementBlock("div", Kp, [ vue.createElementVNode("p", Vp, "模型：" + vue.toDisplayString(B.value.defaultModelId), 1), Wp, vue.createElementVNode("button", {
           class: "aah-btn",
           type: "button",
           onClick: r[15] || (r[15] = e => editCustom(I.value))
-        }, "编辑自定义 API") ])) : (vue.openBlock(), vue.createElementBlock("label", Gp, [ Vp, vue.createElementVNode("input", {
+        }, "编辑自定义 API") ])) : (vue.openBlock(), vue.createElementBlock("label", Qp, [ Jp, vue.createElementVNode("input", {
           value: (null == (Z = F.value.credential) ? void 0 : Z.value) || "",
           class: "aah-input",
           type: "password",
           autocomplete: "off",
           onInput: r[16] || (r[16] = e => setCredential(I.value, e.target.value))
-        }, null, 40, Wp), vue.createElementVNode("p", Qp, [ vue.createTextVNode(vue.toDisplayString(B.value.keyHelp) + " ", 1), B.value.signupUrl ? (vue.openBlock(), 
+        }, null, 40, Zp), vue.createElementVNode("p", Xp, [ vue.createTextVNode(vue.toDisplayString(B.value.keyHelp) + " ", 1), B.value.signupUrl ? (vue.openBlock(), 
         vue.createElementBlock("a", {
           key: 0,
           href: B.value.signupUrl,
           target: "_blank",
           rel: "noopener noreferrer"
-        }, " 去获取 API Key ", 8, Jp)) : vue.createCommentVNode("", true) ]) ])), isCustom(B.value.id) ? vue.createCommentVNode("", true) : (vue.openBlock(), 
-        vue.createElementBlock("label", Zp, [ Xp, vue.createElementVNode("select", {
+        }, " 去获取 API Key ", 8, Yp)) : vue.createCommentVNode("", true) ]) ])), isCustom(B.value.id) ? vue.createCommentVNode("", true) : (vue.openBlock(), 
+        vue.createElementBlock("label", ed, [ td, vue.createElementVNode("select", {
           class: "aah-select",
-          value: F.value.modelId || B.value.defaultModelId,
+          value: null == (X = Q.value) ? void 0 : X.modelId,
           onChange: updateModel
         }, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(B.value.models, (e => (vue.openBlock(), vue.createElementBlock("option", {
           key: e.id,
           value: e.id
-        }, vue.toDisplayString(e.label || e.id) + vue.toDisplayString(e.capabilities.image ? "（支持图片）" : ""), 9, ed)))), 128)) ], 40, Yp), "switchable" === (null == (X = Q.value) ? void 0 : X.state) ? (vue.openBlock(), 
-        vue.createElementBlock("p", td, [ vue.createTextVNode(" 当前模型不支持图片题。 "), vue.createElementVNode("button", {
+        }, vue.toDisplayString(e.label || e.id) + vue.toDisplayString(e.capabilities.image ? "（支持图片）" : ""), 9, ad)))), 128)) ], 40, nd), "switchable" === (null == (Y = Q.value) ? void 0 : Y.state) ? (vue.openBlock(), 
+        vue.createElementBlock("p", rd, [ vue.createTextVNode(" 当前模型不支持图片题。 "), vue.createElementVNode("button", {
           type: "button",
           class: "ai-config-inline-action",
           onClick: useSuggestedVisionModel
-        }, " 切换到 " + vue.toDisplayString(Q.value.suggestModelId), 1) ])) : "unsupported" === (null == (Y = Q.value) ? void 0 : Y.state) ? (vue.openBlock(), 
-        vue.createElementBlock("p", nd, " 该渠道没有视觉模型，图片题需另加一个带「可选视觉模型」的渠道。 ")) : vue.createCommentVNode("", true) ])), vue.createElementVNode("label", ad, [ vue.createElementVNode("input", {
+        }, " 切换到 " + vue.toDisplayString(Q.value.suggestModelId), 1) ])) : "unsupported" === (null == (ee = Q.value) ? void 0 : ee.state) ? (vue.openBlock(), 
+        vue.createElementBlock("p", id, " 该渠道没有视觉模型，图片题需另加一个带「可选视觉模型」的渠道。 ")) : vue.createCommentVNode("", true) ])), vue.createElementVNode("label", sd, [ vue.createElementVNode("input", {
           type: "checkbox",
           checked: F.value.enabled,
           onChange: toggleEnabled
-        }, null, 40, rd), id ]), isCustom(B.value.id) || "global" !== B.value.region ? isCustom(B.value.id) || vue.unref(canDirectConnect)(B.value) ? vue.createCommentVNode("", true) : (vue.openBlock(), 
-        vue.createElementBlock("p", od, " 该渠道不在本版本的直连白名单里，只能经爱问答中转——需要先登录。 ")) : (vue.openBlock(), vue.createElementBlock("p", sd, " 该平台服务器在境外，国内网络通常无法直连，需自备代理后再使用。 ")), vue.createElementVNode("div", ld, [ vue.createElementVNode("button", {
+        }, null, 40, od), ld ]), isCustom(B.value.id) || "global" !== B.value.region ? isCustom(B.value.id) || vue.unref(canDirectConnect)(B.value) ? vue.createCommentVNode("", true) : (vue.openBlock(), 
+        vue.createElementBlock("p", ud, " 该渠道不在本版本的直连白名单里，只能经爱问答中转——需要先登录。 ")) : (vue.openBlock(), vue.createElementBlock("p", cd, " 该平台服务器在境外，国内网络通常无法直连，需自备代理后再使用。 ")), vue.createElementVNode("div", pd, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-plain",
           type: "button",
           onClick: setDefault
@@ -19514,74 +19469,74 @@
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:connection",
           class: "icon-inline"
-        }), vue.createTextVNode(vue.toDisplayString(testingFor(I.value) ? "测试中..." : "测试连接"), 1) ], 8, cd) ]), messageFor(I.value) ? (vue.openBlock(), 
-        vue.createElementBlock("div", ud, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }), vue.createTextVNode(vue.toDisplayString(testingFor(I.value) ? "测试中..." : "测试连接"), 1) ], 8, dd) ]), messageFor(I.value) ? (vue.openBlock(), 
+        vue.createElementBlock("div", hd, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:information-outline",
           class: "alert-icon"
         }), vue.createElementVNode("span", null, vue.toDisplayString(messageFor(I.value)), 1) ])) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
           class: "aah-btn aah-btn-danger aah-btn-small ai-config-instance-remove",
           type: "button",
-          onClick: r[18] || (r[18] = e => z.value = {
+          onClick: r[18] || (r[18] = e => j.value = {
             id: B.value.id,
             name: B.value.name
           })
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:delete-outline",
           class: "icon-inline"
-        }), vue.createTextVNode("移除该渠道 ") ]) ])) : (vue.openBlock(), vue.createElementBlock("section", pd, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }), vue.createTextVNode("移除该渠道 ") ]) ])) : (vue.openBlock(), vue.createElementBlock("section", md, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:robot-outline",
           class: "ai-config-empty-icon"
-        }), vue.createElementVNode("p", dd, vue.toDisplayString(R.value.length ? "在左侧选一个渠道进行配置" : "还没有渠道，先添加一个"), 1) ])) ])), E.value ? (vue.openBlock(), 
+        }), vue.createElementVNode("p", fd, vue.toDisplayString(R.value.length ? "在左侧选一个渠道进行配置" : "还没有渠道，先添加一个"), 1) ])) ])), E.value ? (vue.openBlock(), 
         vue.createElementBlock("div", {
           key: 2,
           class: "modal-mask",
           role: "dialog",
           "aria-modal": "true",
           "aria-labelledby": "ai-add-channel-title",
-          onClick: r[23] || (r[23] = vue.withModifiers((e => E.value = false), [ "self" ]))
-        }, [ vue.createElementVNode("div", hd, [ vue.createElementVNode("div", md, [ fd, vue.createElementVNode("button", {
+          onClick: r[22] || (r[22] = vue.withModifiers((e => E.value = false), [ "self" ]))
+        }, [ vue.createElementVNode("div", gd, [ vue.createElementVNode("div", vd, [ yd, vue.createElementVNode("button", {
           class: "aah-btn aah-btn-plain aah-btn-icon",
           type: "button",
           "aria-label": "关闭",
           onClick: r[19] || (r[19] = e => E.value = false)
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:close"
-        }) ]) ]), vue.createElementVNode("div", gd, [ vue.createElementVNode("button", {
+        }) ]) ]), vue.createElementVNode("div", wd, [ vue.createElementVNode("button", {
           class: "aah-btn",
           type: "button",
           onClick: r[20] || (r[20] = e => editCustom())
-        }, "添加自定义 API"), vue.createElementVNode("div", vd, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(N.value, (e => (vue.openBlock(), vue.createElementBlock("article", {
+        }, "添加自定义 API"), vue.createElementVNode("div", bd, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(N.value, (e => (vue.openBlock(), vue.createElementBlock("article", {
           key: e.id,
           class: vue.normalizeClass([ "ai-config-card", {
             recommended: e.recommended
           } ])
-        }, [ vue.createElementVNode("div", yd, [ vue.createElementVNode("strong", null, vue.toDisplayString(e.name), 1) ]), vue.createElementVNode("div", bd, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(channelTags)(e), (e => (vue.openBlock(), 
+        }, [ vue.createElementVNode("div", xd, [ vue.createElementVNode("strong", null, vue.toDisplayString(e.name), 1) ]), vue.createElementVNode("div", kd, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(vue.unref(channelTags)(e), (e => (vue.openBlock(), 
         vue.createElementBlock("span", {
           key: e.label,
           class: vue.normalizeClass([ "aah-tag", e.cls ])
-        }, vue.toDisplayString(e.label), 3)))), 128)) ]), e.promoText ? (vue.openBlock(), vue.createElementBlock("p", wd, vue.toDisplayString(e.promoText), 1)) : vue.createCommentVNode("", true), vue.createElementVNode("div", xd, [ e.signupUrl ? (vue.openBlock(), 
+        }, vue.toDisplayString(e.label), 3)))), 128)) ]), e.promoText ? (vue.openBlock(), vue.createElementBlock("p", qd, vue.toDisplayString(e.promoText), 1)) : vue.createCommentVNode("", true), vue.createElementVNode("div", Ad, [ e.signupUrl ? (vue.openBlock(), 
         vue.createElementBlock("a", {
           key: 0,
           class: "aah-btn aah-btn-small",
           href: e.signupUrl,
           target: "_blank",
           rel: "noopener noreferrer"
-        }, "去领取", 8, kd)) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
+        }, "去领取", 8, _d)) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
           class: "aah-btn aah-btn-primary aah-btn-small",
           type: "button",
           onClick: n => {
             return a = e.id, t.addChannel(a), I.value = a, void (E.value = false);
             var a;
           }
-        }, "添加", 8, qd) ]) ], 2)))), 128)) ]), N.value.length ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock("p", Ad, "全部渠道都已添加。")) ]), vue.createElementVNode("div", _d, [ vue.createElementVNode("button", {
+        }, "添加", 8, Cd) ]) ], 2)))), 128)) ]), N.value.length ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock("p", Sd, "全部渠道都已添加。")) ]), vue.createElementVNode("div", Td, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-plain aah-btn-small",
           type: "button",
           disabled: vue.unref(t).catalogLoading,
-          onClick: r[21] || (r[21] = e => vue.unref(t).loadCatalog())
-        }, vue.toDisplayString(vue.unref(t).catalogLoading ? "刷新中..." : "刷新列表"), 9, Cd), vue.createElementVNode("button", {
+          onClick: refreshCatalog
+        }, vue.toDisplayString(vue.unref(t).catalogLoading ? "刷新中..." : "刷新列表"), 9, Id), vue.createElementVNode("button", {
           class: "aah-btn",
           type: "button",
-          onClick: r[22] || (r[22] = e => E.value = false)
+          onClick: r[21] || (r[21] = e => E.value = false)
         }, "关闭") ]) ]) ])) : vue.createCommentVNode("", true), P.value ? (vue.openBlock(), vue.createElementBlock("div", {
           key: 3,
           class: "modal-mask",
@@ -19589,30 +19544,30 @@
           "aria-modal": "true",
           "aria-labelledby": "ai-custom-title",
           onClick: vue.withModifiers(closeCustom, [ "self" ])
-        }, [ vue.createElementVNode("div", Sd, [ vue.createElementVNode("div", Td, [ vue.createElementVNode("h3", Id, vue.toDisplayString($.value ? "编辑" : "添加") + "自定义 API", 1), vue.createElementVNode("button", {
+        }, [ vue.createElementVNode("div", Ed, [ vue.createElementVNode("div", Ud, [ vue.createElementVNode("h3", Pd, vue.toDisplayString($.value ? "编辑" : "添加") + "自定义 API", 1), vue.createElementVNode("button", {
           class: "aah-btn",
           type: "button",
           onClick: closeCustom
-        }, "关闭") ]), vue.createElementVNode("div", Ed, [ Ud, vue.createElementVNode("label", Pd, [ $d, vue.withDirectives(vue.createElementVNode("input", {
+        }, "关闭") ]), vue.createElementVNode("div", $d, [ Ld, vue.createElementVNode("label", Md, [ Od, vue.withDirectives(vue.createElementVNode("input", {
           class: "aah-input",
-          "onUpdate:modelValue": r[24] || (r[24] = e => M.value = e),
+          "onUpdate:modelValue": r[23] || (r[23] = e => M.value = e),
           "aria-label": "自定义 API 地址",
           placeholder: "https://api.example.com/v1",
           autocomplete: "off"
-        }, null, 512), [ [ vue.vModelText, M.value ] ]), Ld ]), vue.createElementVNode("label", Md, [ Od, vue.withDirectives(vue.createElementVNode("input", {
+        }, null, 512), [ [ vue.vModelText, M.value ] ]), Hd ]), vue.createElementVNode("label", zd, [ jd, vue.withDirectives(vue.createElementVNode("input", {
           class: "aah-input",
-          "onUpdate:modelValue": r[25] || (r[25] = e => O.value = e),
+          "onUpdate:modelValue": r[24] || (r[24] = e => O.value = e),
           "aria-label": "自定义 AI 模型",
           placeholder: "服务商提供的模型 ID",
           autocomplete: "off"
-        }, null, 512), [ [ vue.vModelText, O.value ] ]) ]), vue.createElementVNode("label", Hd, [ jd, vue.withDirectives(vue.createElementVNode("input", {
+        }, null, 512), [ [ vue.vModelText, O.value ] ]) ]), vue.createElementVNode("label", Nd, [ Dd, vue.withDirectives(vue.createElementVNode("input", {
           class: "aah-input",
-          "onUpdate:modelValue": r[26] || (r[26] = e => H.value = e),
+          "onUpdate:modelValue": r[25] || (r[25] = e => H.value = e),
           "aria-label": "自定义 AI Key",
           type: "password",
           autocomplete: "off",
           placeholder: $.value ? "地址不变可留空；更换地址需重新填写" : "填写 API Key"
-        }, null, 8, zd), [ [ vue.vModelText, H.value ] ]) ]), j.value ? (vue.openBlock(), vue.createElementBlock("p", Nd, vue.toDisplayString(j.value), 1)) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", {
+        }, null, 8, Rd), [ [ vue.vModelText, H.value ] ]) ]), z.value ? (vue.openBlock(), vue.createElementBlock("p", Fd, vue.toDisplayString(z.value), 1)) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", {
           class: "modal-footer"
         }, [ vue.createElementVNode("button", {
           class: "aah-btn",
@@ -19622,24 +19577,24 @@
           class: "aah-btn aah-btn-primary",
           type: "button",
           onClick: saveCustom
-        }, "保存配置") ]) ]) ])) : vue.createCommentVNode("", true), z.value ? (vue.openBlock(), vue.createElementBlock("div", {
+        }, "保存配置") ]) ]) ])) : vue.createCommentVNode("", true), j.value ? (vue.openBlock(), vue.createElementBlock("div", {
           key: 4,
           class: "modal-mask",
           role: "dialog",
           "aria-modal": "true",
           "aria-labelledby": "ai-channel-delete-title",
-          onClick: r[29] || (r[29] = vue.withModifiers((e => z.value = null), [ "self" ]))
-        }, [ vue.createElementVNode("div", Dd, [ vue.createElementVNode("div", Rd, [ Fd, vue.createElementVNode("button", {
+          onClick: r[28] || (r[28] = vue.withModifiers((e => j.value = null), [ "self" ]))
+        }, [ vue.createElementVNode("div", Bd, [ vue.createElementVNode("div", Gd, [ Kd, vue.createElementVNode("button", {
           class: "aah-btn aah-btn-plain aah-btn-icon",
           type: "button",
           "aria-label": "关闭",
-          onClick: r[27] || (r[27] = e => z.value = null)
+          onClick: r[26] || (r[26] = e => j.value = null)
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:close"
-        }) ]) ]), vue.createElementVNode("div", Bd, [ vue.createElementVNode("p", Kd, " 确定要移除渠道「" + vue.toDisplayString(z.value.name) + "」吗？保存在本地的 API Key 会一并删除。 ", 1) ]), vue.createElementVNode("div", Gd, [ vue.createElementVNode("button", {
+        }) ]) ]), vue.createElementVNode("div", Vd, [ vue.createElementVNode("p", Wd, " 确定要移除渠道「" + vue.toDisplayString(j.value.name) + "」吗？保存在本地的 API Key 会一并删除。 ", 1) ]), vue.createElementVNode("div", Qd, [ vue.createElementVNode("button", {
           class: "aah-btn",
           type: "button",
-          onClick: r[28] || (r[28] = e => z.value = null)
+          onClick: r[27] || (r[27] = e => j.value = null)
         }, "取消"), vue.createElementVNode("button", {
           class: "aah-btn aah-btn-danger",
           type: "button",
@@ -19647,25 +19602,25 @@
         }, "移除") ]) ]) ])) : vue.createCommentVNode("", true) ], 64)) ]);
       };
     }
-  }), Wd = {
+  }), Zd = {
     class: "settings-rows"
-  }, Qd = {
-    class: "config-item-content"
-  }, Jd = {
-    class: "config-label"
-  }, Zd = {
-    class: "label-wrapper"
   }, Xd = {
-    class: "label-text"
-  }, Yd = {
-    class: "label-desc"
-  }, eh = {
-    class: "config-control"
-  }, th = {
-    class: "config-item"
-  }, nh = {
     class: "config-item-content"
-  }, ah = vue.createElementVNode("div", {
+  }, Yd = {
+    class: "config-label"
+  }, eh = {
+    class: "label-wrapper"
+  }, th = {
+    class: "label-text"
+  }, nh = {
+    class: "label-desc"
+  }, ah = {
+    class: "config-control"
+  }, rh = {
+    class: "config-item"
+  }, ih = {
+    class: "config-item-content"
+  }, sh = vue.createElementVNode("div", {
     class: "config-label"
   }, [ vue.createElementVNode("div", {
     class: "label-wrapper"
@@ -19673,19 +19628,19 @@
     class: "label-text"
   }, "答题 AI 使用方式"), vue.createElementVNode("span", {
     class: "label-desc"
-  }, "关闭、仅手动或题库未命中后自动补答；在「AI 渠道」配置云端服务或本机网关。") ]) ], -1), rh = {
+  }, "关闭、仅手动或题库未命中后自动补答；在「AI 渠道」配置云端服务或本机网关。") ]) ], -1), oh = {
     class: "config-control"
-  }, ih = [ "value" ], sh = [ vue.createElementVNode("option", {
+  }, lh = [ "value" ], ch = [ vue.createElementVNode("option", {
     value: "off"
   }, "关闭补答", -1), vue.createElementVNode("option", {
     value: "manual"
   }, "仅手动", -1), vue.createElementVNode("option", {
     value: "auto"
-  }, "自动补答", -1) ], oh = {
+  }, "自动补答", -1) ], uh = {
     class: "config-item"
-  }, lh = {
+  }, ph = {
     class: "config-item-content"
-  }, ch = vue.createElementVNode("div", {
+  }, dh = vue.createElementVNode("div", {
     class: "config-label"
   }, [ vue.createElementVNode("div", {
     class: "label-wrapper"
@@ -19693,19 +19648,19 @@
     class: "label-text"
   }, "题间间隔"), vue.createElementVNode("span", {
     class: "label-desc"
-  }, "两题之间等待的时间。间隔太短容易被平台判定异常。") ]) ], -1), uh = {
+  }, "两题之间等待的时间。间隔太短容易被平台判定异常。") ]) ], -1), hh = {
     class: "config-control settings-range"
-  }, ph = [ "min" ], dh = {
+  }, mh = [ "min" ], fh = {
     class: "num"
-  }, hh = {
+  }, gh = {
     key: 0,
     class: "aah-alert aah-alert-warning"
-  }, mh = {
+  }, vh = {
     key: 1,
     class: "config-item"
-  }, fh = {
+  }, yh = {
     class: "config-item-content"
-  }, gh = vue.createElementVNode("div", {
+  }, wh = vue.createElementVNode("div", {
     class: "config-label"
   }, [ vue.createElementVNode("div", {
     class: "label-wrapper"
@@ -19713,14 +19668,14 @@
     class: "label-text"
   }, "多选逐项间隔"), vue.createElementVNode("span", {
     class: "label-desc"
-  }, "当前平台多选题每选一项都会请求接口，过快容易触发 403") ]) ], -1), vh = {
+  }, "当前平台多选题每选一项都会请求接口，过快容易触发 403") ]) ], -1), bh = {
     class: "config-control settings-range"
-  }, yh = [ "min" ], bh = {
+  }, xh = [ "min" ], kh = {
     class: "num"
-  }, wh = vue.defineComponent({
+  }, qh = vue.defineComponent({
     __name: "AskSettings",
     setup(e) {
-      const t = Ta(), n = ya(), a = _a(), persist = (e, t) => Cache.set(e, t), setDelay = () => persist("delay", t.delay), setOptionDelay = () => {
+      const t = Ua(), n = xa(), a = Ta(), persist = (e, t) => Cache.set(e, t), setDelay = () => persist("delay", t.delay), setOptionDelay = () => {
         t.optionDelay < t.optionMinDelay && (t.optionDelay = t.optionMinDelay), Cache.set("optionDelay", t.optionDelay);
         const e = t.rule;
         e && (e.optionDelay = t.optionDelay);
@@ -19741,15 +19696,15 @@
         label: "无答案时随机作答",
         desc: "所有来源都没查到时随机选择一个选项"
       } ];
-      return (e, i) => (vue.openBlock(), vue.createElementBlock("div", Wd, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(r, (e => vue.createElementVNode("div", {
+      return (e, i) => (vue.openBlock(), vue.createElementBlock("div", Zd, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(r, (e => vue.createElementVNode("div", {
         key: e.key,
         class: "config-item"
-      }, [ vue.createElementVNode("div", Qd, [ vue.createElementVNode("div", Jd, [ vue.createElementVNode("div", Zd, [ vue.createElementVNode("span", Xd, vue.toDisplayString(e.label), 1), vue.createElementVNode("span", Yd, vue.toDisplayString(e.desc), 1) ]) ]), vue.createElementVNode("div", eh, [ vue.createVNode(ec, {
+      }, [ vue.createElementVNode("div", Xd, [ vue.createElementVNode("div", Yd, [ vue.createElementVNode("div", eh, [ vue.createElementVNode("span", th, vue.toDisplayString(e.label), 1), vue.createElementVNode("span", nh, vue.toDisplayString(e.desc), 1) ]) ]), vue.createElementVNode("div", ah, [ vue.createVNode(ac, {
         "model-value": vue.unref(t)[e.key],
         "onUpdate:modelValue": n => {
           vue.unref(t)[e.key] = n, persist(e.key, n);
         }
-      }, null, 8, [ "model-value", "onUpdate:modelValue" ]) ]) ]) ]))), 64)), vue.createElementVNode("div", th, [ vue.createElementVNode("div", nh, [ ah, vue.createElementVNode("div", rh, [ vue.createElementVNode("select", {
+      }, null, 8, [ "model-value", "onUpdate:modelValue" ]) ]) ]) ]))), 64)), vue.createElementVNode("div", rh, [ vue.createElementVNode("div", ih, [ sh, vue.createElementVNode("div", oh, [ vue.createElementVNode("select", {
         class: "aah-select",
         "aria-label": "答题 AI 使用方式",
         value: vue.unref(a).usage,
@@ -19760,7 +19715,7 @@
             askGpt: t
           }), Cache.set("askGpt", t), t && msg("请先测试可用的模型；自动 AI 仍需通过安全匹配和采纳策略。");
         })(e.target.value))
-      }, sh, 40, ih) ]) ]) ]), vue.createElementVNode("div", oh, [ vue.createElementVNode("div", lh, [ ch, vue.createElementVNode("div", uh, [ vue.withDirectives(vue.createElementVNode("input", {
+      }, ch, 40, lh) ]) ]) ]), vue.createElementVNode("div", uh, [ vue.createElementVNode("div", ph, [ dh, vue.createElementVNode("div", hh, [ vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": i[1] || (i[1] = e => vue.unref(t).delay = e),
         type: "range",
         min: vue.unref(t).minDelay,
@@ -19769,13 +19724,13 @@
         class: "aah-slider",
         "aria-label": "题间间隔",
         onChange: setDelay
-      }, null, 40, ph), [ [ vue.vModelText, vue.unref(t).delay, void 0, {
+      }, null, 40, mh), [ [ vue.vModelText, vue.unref(t).delay, void 0, {
         number: true
-      } ] ]), vue.createElementVNode("span", dh, vue.toDisplayString(vue.unref(t).delay) + "ms", 1) ]) ]) ]), vue.unref(t).minDelay > 0 ? (vue.openBlock(), 
-      vue.createElementBlock("div", hh, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      } ] ]), vue.createElementVNode("span", fh, vue.toDisplayString(vue.unref(t).delay) + "ms", 1) ]) ]) ]), vue.unref(t).minDelay > 0 ? (vue.openBlock(), 
+      vue.createElementBlock("div", gh, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:alert-outline"
       }), vue.createTextVNode("当前平台规则要求题间间隔不少于 " + vue.toDisplayString(vue.unref(t).minDelay) + "ms ", 1) ])) : vue.createCommentVNode("", true), vue.unref(t).optionMinDelay > 0 ? (vue.openBlock(), 
-      vue.createElementBlock("div", mh, [ vue.createElementVNode("div", fh, [ gh, vue.createElementVNode("div", vh, [ vue.withDirectives(vue.createElementVNode("input", {
+      vue.createElementBlock("div", vh, [ vue.createElementVNode("div", yh, [ wh, vue.createElementVNode("div", bh, [ vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": i[2] || (i[2] = e => vue.unref(t).optionDelay = e),
         type: "range",
         min: vue.unref(t).optionMinDelay,
@@ -19784,48 +19739,48 @@
         class: "aah-slider",
         "aria-label": "多选逐项间隔",
         onInput: setOptionDelay
-      }, null, 40, yh), [ [ vue.vModelText, vue.unref(t).optionDelay, void 0, {
+      }, null, 40, xh), [ [ vue.vModelText, vue.unref(t).optionDelay, void 0, {
         number: true
-      } ] ]), vue.createElementVNode("span", bh, vue.toDisplayString(vue.unref(t).optionDelay) + "ms", 1) ]) ]) ])) : vue.createCommentVNode("", true) ]));
+      } ] ]), vue.createElementVNode("span", kh, vue.toDisplayString(vue.unref(t).optionDelay) + "ms", 1) ]) ]) ])) : vue.createCommentVNode("", true) ]));
     }
-  }), xh = "https://www.aiask.site", kh = {
-    account: `${xh}/account.html`,
-    register: `${xh}/account.html#register`,
-    reset: `${xh}/reset.html`,
-    feedback: `${xh}/feedback.html`
-  }, qh = {
+  }), Ah = "https://www.aiask.site", _h = {
+    account: `${Ah}/account.html`,
+    register: `${Ah}/account.html#register`,
+    reset: `${Ah}/reset.html`,
+    feedback: `${Ah}/feedback.html`
+  }, Ch = {
     bug: "问题反馈",
     feature: "功能建议",
     question: "使用提问"
-  }, Ah = {
+  }, Sh = {
     homework: "作业",
     quiz: "测验",
     exam: "考试",
     course: "课程",
     other: "其他"
-  }, _h = /^[a-z0-9][a-z0-9_.:-]{0,63}$/, Ch = /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?$/, Sh = /^[^\p{Cc}<>"'`]+$/u, token = e => {
+  }, Th = /^[a-z0-9][a-z0-9_.:-]{0,63}$/, Ih = /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?$/, Eh = /^[^\p{Cc}<>"'`]+$/u, token = e => {
     if ("string" != typeof e) return;
     const t = e.trim();
-    return _h.test(t) ? t : void 0;
+    return Th.test(t) ? t : void 0;
   }, host = e => {
     const t = e.trim().toLowerCase();
-    return t.length <= 253 && Ch.test(t) ? t : void 0;
+    return t.length <= 253 && Ih.test(t) ? t : void 0;
   }, ruleId = e => {
     if ("string" != typeof e) return;
     const t = e.trim();
-    return t.length >= 1 && t.length <= 64 && Sh.test(t) ? t : void 0;
-  }, pageTypeFromRuleName = e => e ? /考试|期末|期中/.test(e) ? "exam" : /测验|测试|章节|自测|小测|随堂/.test(e) ? "quiz" : /作业|练习|习题|形考/.test(e) ? "homework" : /课程|视频|课件/.test(e) ? "course" : "other" : "other", Th = [ [ /多选题或选项状态已变化/, "fill.option-changed" ], [ /暂不支持图片题目/, "ai.image-unsupported" ], [ /AI 建议无法匹配当前题目/, "ai.no-match" ], [ /随机答题/, "answer.random" ], [ /未找到可匹配答案/, "answer.no-match" ], [ /答案获取失败/, "answer.fetch-failed" ], [ /需要登录|请先登录|未登录/, "auth.login-required" ], [ /积分不足/, "auth.insufficient" ] ], statusCodeOf = e => {
+    return t.length >= 1 && t.length <= 64 && Eh.test(t) ? t : void 0;
+  }, pageTypeFromRuleName = e => e ? /考试|期末|期中/.test(e) ? "exam" : /测验|测试|章节|自测|小测|随堂/.test(e) ? "quiz" : /作业|练习|习题|形考/.test(e) ? "homework" : /课程|视频|课件/.test(e) ? "course" : "other" : "other", Uh = [ [ /多选题或选项状态已变化/, "fill.option-changed" ], [ /暂不支持图片题目/, "ai.image-unsupported" ], [ /AI 建议无法匹配当前题目/, "ai.no-match" ], [ /随机答题/, "answer.random" ], [ /未找到可匹配答案/, "answer.no-match" ], [ /答案获取失败/, "answer.fetch-failed" ], [ /需要登录|请先登录|未登录/, "auth.login-required" ], [ /积分不足/, "auth.insufficient" ] ], statusCodeOf = e => {
     var t;
     if (!e.rules.length && (null == (t = e.alert) ? void 0 : t.includes("没有任务"))) return "rule.no-match";
     const n = e.question;
     if (n) {
       if ("string" == typeof n.error && n.error) {
-        const e = Th.find((([e]) => e.test(n.error)));
+        const e = Uh.find((([e]) => e.test(n.error)));
         if (e) return e[1];
       }
       return "no-answer" === n.phase || "failed" === n.phase || "preview" === n.phase || "cancelled" === n.phase ? token(`q.${n.phase}`) : void 0;
     }
-  }, Ih = [ [ "platform", "平台" ], [ "host", "域名" ], [ "pageType", "页面" ], [ "ruleId", "规则" ], [ "questionType", "题型" ], [ "statusCode", "状态" ] ], Eh = 0, Uh = 1, Ph = 3, $h = 4, Lh = 5, headersOf = e => ({
+  }, Ph = [ [ "platform", "平台" ], [ "host", "域名" ], [ "pageType", "页面" ], [ "ruleId", "规则" ], [ "questionType", "题型" ], [ "statusCode", "状态" ] ], $h = 0, Lh = 1, Mh = 3, Oh = 4, Hh = 5, headersOf = e => ({
     Authorization: `Bearer ${e.apiKey}`,
     "X-Ai-Timestamp": String(e.now()),
     "X-Ai-Nonce": e.nonce(),
@@ -19838,11 +19793,11 @@
     } catch {
       return null;
     }
-  }, Mh = {
-    [$h]: "内容至少 5 个字，最多 1000 字。",
-    [Uh]: "登录未通过验证，重新登录后再提交。",
-    [Lh]: "一小时内最多提交 10 条，稍后再试。",
-    [Ph]: "服务繁忙，稍后再试，也可以改用官网反馈页。"
+  }, zh = {
+    [Oh]: "内容至少 5 个字，最多 1000 字。",
+    [Lh]: "登录未通过验证，重新登录后再提交。",
+    [Hh]: "一小时内最多提交 10 条，稍后再试。",
+    [Mh]: "服务繁忙，稍后再试，也可以改用官网反馈页。"
   }, isItem = e => {
     if (!e || "object" != typeof e) return false;
     const t = e;
@@ -19853,7 +19808,7 @@
       const n = parse(await e.send(`${e.origin}/ai/feedback/list`, {
         limit: t
       }, headersOf(e)));
-      return (null == n ? void 0 : n.code) === Eh && Array.isArray(n.items) ? n.items.filter(isItem) : null;
+      return (null == n ? void 0 : n.code) === $h && Array.isArray(n.items) ? n.items.filter(isItem) : null;
     } catch {
       return null;
     }
@@ -19863,7 +19818,7 @@
     now: () => Date.now(),
     nonce: createAiNonce,
     send: (e, t, n) => new Promise(((a, r) => {
-      K({
+      G({
         method: "POST",
         url: e,
         headers: n,
@@ -19876,15 +19831,15 @@
         onabort: () => r(new Error("反馈请求被取消"))
       });
     }))
-  }), Oh = "feedbackReplyState", ownerOf = e => e ? md5(e).slice(0, 16) : "", Hh = vue.ref(0), jh = vue.ref(false), saveReplyState = (e, t) => {
-    Hh.value = t, Cache.set(Oh, {
+  }), jh = "feedbackReplyState", ownerOf = e => e ? md5(e).slice(0, 16) : "", Nh = vue.ref(0), Dh = vue.ref(false), saveReplyState = (e, t) => {
+    Nh.value = t, Cache.set(jh, {
       checkedAt: Date.now(),
       unseen: t,
       owner: ownerOf(e)
     });
   }, checkFeedbackReplies = async e => {
     var t;
-    if (!e) return void (Hh.value = 0);
+    if (!e) return void (Nh.value = 0);
     const n = ownerOf(e), a = (e => {
       if (e && "object" == typeof e) {
         const {checkedAt: t, unseen: n, owner: a} = e;
@@ -19899,59 +19854,59 @@
         unseen: 0,
         owner: ""
       };
-    })(Cache.get(Oh, null));
-    if (a.owner === n && (Hh.value = a.unseen), !((e, t, n) => e.owner !== t || n < e.checkedAt || n - e.checkedAt >= 18e5)(a, n, Date.now())) return;
+    })(Cache.get(jh, null));
+    if (a.owner === n && (Nh.value = a.unseen), !((e, t, n) => e.owner !== t || n < e.checkedAt || n - e.checkedAt >= 18e5)(a, n, Date.now())) return;
     const r = await fetchFeedbackList(feedbackClient(e));
-    r && (null == (t = et.user) ? void 0 : t.apiKey) === e && saveReplyState(e, unseenReplyIds(r).length);
-  }, zh = {
+    r && (null == (t = at.user) ? void 0 : t.apiKey) === e && saveReplyState(e, unseenReplyIds(r).length);
+  }, Rh = {
     class: "user-page__feedback"
-  }, Nh = {
+  }, Fh = {
     class: "user-page__field"
-  }, Dh = vue.createElementVNode("span", null, "内容", -1), Rh = {
+  }, Bh = vue.createElementVNode("span", null, "内容", -1), Gh = {
     class: "user-page__field"
-  }, Fh = vue.createElementVNode("span", null, "联系方式（选填）", -1), Bh = {
+  }, Kh = vue.createElementVNode("span", null, "联系方式（选填）", -1), Vh = {
     class: "user-page__feedback-diag"
-  }, Kh = {
+  }, Wh = {
     class: "num"
-  }, Gh = vue.createElementVNode("p", {
+  }, Qh = vue.createElementVNode("p", {
     class: "user-page__helper"
-  }, "以上信息随反馈一起发送，不含页面内容、题目正文和账号凭据。", -1), Vh = {
+  }, "以上信息随反馈一起发送，不含页面内容、题目正文和账号凭据。", -1), Jh = {
     class: "user-page__form-actions"
-  }, Wh = [ "disabled" ], Qh = [ "aria-expanded" ], Jh = {
+  }, Zh = [ "disabled" ], Xh = [ "aria-expanded" ], Yh = {
     key: 0,
     class: "user-page__feedback-list"
-  }, Zh = {
+  }, em = {
     key: 0,
     class: "user-page__helper"
-  }, Xh = {
+  }, tm = {
     key: 1,
     class: "user-page__helper"
-  }, Yh = {
+  }, nm = {
     key: 2,
     class: "user-page__helper"
-  }, em = {
-    class: "num"
-  }, tm = {
-    key: 0,
-    class: "aah-tag aah-tag-primary"
-  }, nm = {
-    key: 1,
-    class: "aah-tag"
   }, am = {
-    class: "user-page__feedback-body"
+    class: "num"
   }, rm = {
     key: 0,
+    class: "aah-tag aah-tag-primary"
+  }, im = {
+    key: 1,
+    class: "aah-tag"
+  }, sm = {
+    class: "user-page__feedback-body"
+  }, om = {
+    key: 0,
     class: "user-page__feedback-reply"
-  }, im = vue.createElementVNode("p", {
+  }, lm = vue.createElementVNode("p", {
     class: "user-page__helper"
-  }, "登录后可以在面板里提交反馈，客服回复也会显示在这里。", -1), sm = {
+  }, "登录后可以在面板里提交反馈，客服回复也会显示在这里。", -1), cm = {
     class: "user-page__tips"
-  }, om = vue.defineComponent({
+  }, um = vue.defineComponent({
     __name: "FeedbackPanel",
     setup(e) {
-      const t = ya(), n = Ta(), a = wa(), s = Object.keys(qh).map((e => ({
+      const t = xa(), n = Ua(), a = qa(), s = Object.keys(Ch).map((e => ({
         key: e,
-        label: qh[e]
+        label: Ch[e]
       }))), l = vue.ref("bug"), k = vue.ref(""), q = vue.ref(""), A = vue.ref(false), _ = vue.ref(""), C = vue.ref("ok"), T = vue.computed((() => a.isLoggedIn && !!a.apiKey)), I = vue.computed((() => (n.questionInx, 
       n.questionList.length, t.app.alert, (e => {
         var t, n;
@@ -19967,7 +19922,7 @@
         return Object.fromEntries(Object.entries(i).filter((([, e]) => void 0 !== e)));
       })((() => {
         var e, t;
-        const n = getAppStore(), a = getAskStore(), r = aa.filter((e => e && "hook" !== e.type)).filter((e => {
+        const n = getAppStore(), a = getAskStore(), r = sa.filter((e => e && "hook" !== e.type)).filter((e => {
           try {
             return isRuleMatched(e);
           } catch {
@@ -19993,16 +19948,16 @@
       })())))), E = vue.computed((() => {
         const e = I.value, t = [ {
           label: "版本",
-          value: String(it.script.version)
+          value: String(lt.script.version)
         }, {
           label: "脚本线",
           value: "旧线"
         } ];
-        for (const [n, a] of Ih) {
+        for (const [n, a] of Ph) {
           const r = e[n];
           void 0 !== r && t.push({
             label: a,
-            value: "pageType" === n ? Ah[e.pageType] : String(r)
+            value: "pageType" === n ? Sh[e.pageType] : String(r)
           });
         }
         return t;
@@ -20026,11 +19981,11 @@
                 };
               }
               const r = null == (n = parse(a)) ? void 0 : n.code;
-              return r === Eh ? {
+              return r === $h ? {
                 ok: !0
               } : {
                 ok: !1,
-                message: "number" == typeof r && Mh[r] || Mh[Ph]
+                message: "number" == typeof r && zh[r] || zh[Mh]
               };
             })(feedbackClient(a.apiKey), {
               kind: l.value,
@@ -20038,7 +19993,7 @@
               ...e ? {
                 contact: e
               } : {},
-              scriptVersion: String(it.script.version).slice(0, 32),
+              scriptVersion: String(lt.script.version).slice(0, 32),
               diagnostics: I.value
             });
             t.ok ? (k.value = "", C.value = "ok", _.value = "已提交。客服回复后，面板顶部会提示。", addLog("反馈已提交", "success"), 
@@ -20064,7 +20019,7 @@
                 const n = parse(await e.send(`${e.origin}/ai/feedback/seen`, {
                   ids: t.slice(0, 50)
                 }, headersOf(e)));
-                return (null == n ? void 0 : n.code) === Eh;
+                return (null == n ? void 0 : n.code) === $h;
               } catch {
                 return !1;
               }
@@ -20077,38 +20032,38 @@
       }, toggleList = () => {
         $.value = !$.value, $.value && loadList();
       }, goLogin = () => t.setPage("settings", "account"), openRequestedReplies = () => {
-        jh.value && (jh.value = false, $.value = true, loadList());
+        Dh.value && (Dh.value = false, $.value = true, loadList());
       };
-      return vue.onMounted(openRequestedReplies), vue.watch(jh, openRequestedReplies), (e, t) => (vue.openBlock(), vue.createElementBlock("div", zh, [ T.value ? (vue.openBlock(), 
+      return vue.onMounted(openRequestedReplies), vue.watch(Dh, openRequestedReplies), (e, t) => (vue.openBlock(), vue.createElementBlock("div", Rh, [ T.value ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 0
-      }, [ vue.createVNode(Zl, {
+      }, [ vue.createVNode(ec, {
         modelValue: l.value,
         "onUpdate:modelValue": t[0] || (t[0] = e => l.value = e),
         segments: vue.unref(s)
-      }, null, 8, [ "modelValue", "segments" ]), vue.createElementVNode("label", Nh, [ Dh, vue.withDirectives(vue.createElementVNode("textarea", {
+      }, null, 8, [ "modelValue", "segments" ]), vue.createElementVNode("label", Fh, [ Bh, vue.withDirectives(vue.createElementVNode("textarea", {
         "onUpdate:modelValue": t[1] || (t[1] = e => k.value = e),
         class: "aah-input user-page__feedback-text",
         rows: "4",
         maxlength: "1000",
         "aria-label": "反馈内容",
         placeholder: "哪一题、做了什么、看到了什么"
-      }, null, 512), [ [ vue.vModelText, k.value ] ]) ]), vue.createElementVNode("label", Rh, [ Fh, vue.withDirectives(vue.createElementVNode("input", {
+      }, null, 512), [ [ vue.vModelText, k.value ] ]) ]), vue.createElementVNode("label", Gh, [ Kh, vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": t[2] || (t[2] = e => q.value = e),
         class: "aah-input",
         type: "text",
         maxlength: "128",
         "aria-label": "联系方式",
         placeholder: "邮箱或 QQ"
-      }, null, 512), [ [ vue.vModelText, q.value ] ]) ]), vue.createElementVNode("dl", Bh, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(E.value, (e => (vue.openBlock(), 
+      }, null, 512), [ [ vue.vModelText, q.value ] ]) ]), vue.createElementVNode("dl", Vh, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(E.value, (e => (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: e.label
-      }, [ vue.createElementVNode("dt", null, vue.toDisplayString(e.label), 1), vue.createElementVNode("dd", Kh, vue.toDisplayString(e.value), 1) ], 64)))), 128)) ]), Gh, vue.createElementVNode("div", Vh, [ vue.createElementVNode("button", {
+      }, [ vue.createElementVNode("dt", null, vue.toDisplayString(e.label), 1), vue.createElementVNode("dd", Wh, vue.toDisplayString(e.value), 1) ], 64)))), 128)) ]), Qh, vue.createElementVNode("div", Jh, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-primary",
         type: "button",
         disabled: !U.value,
         onClick: submit
-      }, vue.toDisplayString(A.value ? "提交中…" : "提交反馈"), 9, Wh), _.value ? (vue.openBlock(), vue.createElementBlock("span", {
+      }, vue.toDisplayString(A.value ? "提交中…" : "提交反馈"), 9, Zh), _.value ? (vue.openBlock(), vue.createElementBlock("span", {
         key: 0,
         class: vue.normalizeClass([ "user-page__helper", {
           "user-page__feedback-error": "error" === C.value
@@ -20119,37 +20074,37 @@
         class: "aah-btn aah-btn-plain aah-btn-small user-page__feedback-fold",
         "aria-expanded": $.value,
         onClick: toggleList
-      }, vue.toDisplayString($.value ? "收起我的反馈" : "我的反馈"), 9, Qh), $.value ? (vue.openBlock(), vue.createElementBlock("div", Jh, [ L.value && !P.value ? (vue.openBlock(), 
-      vue.createElementBlock("p", Zh, "读取中…")) : M.value ? (vue.openBlock(), vue.createElementBlock("p", Xh, vue.toDisplayString(M.value), 1)) : P.value && !P.value.length ? (vue.openBlock(), 
-      vue.createElementBlock("p", Yh, "还没有提交过反馈。")) : vue.createCommentVNode("", true), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(P.value ?? [], (e => {
+      }, vue.toDisplayString($.value ? "收起我的反馈" : "我的反馈"), 9, Xh), $.value ? (vue.openBlock(), vue.createElementBlock("div", Yh, [ L.value && !P.value ? (vue.openBlock(), 
+      vue.createElementBlock("p", em, "读取中…")) : M.value ? (vue.openBlock(), vue.createElementBlock("p", tm, vue.toDisplayString(M.value), 1)) : P.value && !P.value.length ? (vue.openBlock(), 
+      vue.createElementBlock("p", nm, "还没有提交过反馈。")) : vue.createCommentVNode("", true), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(P.value ?? [], (e => {
         return vue.openBlock(), vue.createElementBlock("article", {
           key: e.id,
           class: "user-page__feedback-item"
-        }, [ vue.createElementVNode("header", null, [ vue.createElementVNode("span", em, "#" + vue.toDisplayString(e.id) + " · " + vue.toDisplayString(vue.unref(qh)[e.kind]) + " · " + vue.toDisplayString((t = e.createdAt, 
+        }, [ vue.createElementVNode("header", null, [ vue.createElementVNode("span", am, "#" + vue.toDisplayString(e.id) + " · " + vue.toDisplayString(vue.unref(Ch)[e.kind]) + " · " + vue.toDisplayString((t = e.createdAt, 
         new Date(t).toLocaleString("zh-CN", {
           dateStyle: "short",
           timeStyle: "short"
-        }))), 1), O.value.has(e.id) ? (vue.openBlock(), vue.createElementBlock("span", tm, "新回复")) : e.reply ? vue.createCommentVNode("", true) : (vue.openBlock(), 
-        vue.createElementBlock("span", nm, "待回复")) ]), vue.createElementVNode("p", am, vue.toDisplayString(e.content), 1), e.reply ? (vue.openBlock(), vue.createElementBlock("p", rm, "客服：" + vue.toDisplayString(e.reply), 1)) : vue.createCommentVNode("", true) ]);
+        }))), 1), O.value.has(e.id) ? (vue.openBlock(), vue.createElementBlock("span", rm, "新回复")) : e.reply ? vue.createCommentVNode("", true) : (vue.openBlock(), 
+        vue.createElementBlock("span", im, "待回复")) ]), vue.createElementVNode("p", sm, vue.toDisplayString(e.content), 1), e.reply ? (vue.openBlock(), vue.createElementBlock("p", om, "客服：" + vue.toDisplayString(e.reply), 1)) : vue.createCommentVNode("", true) ]);
         var t;
       })), 128)) ])) : vue.createCommentVNode("", true) ], 64)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 1
-      }, [ im, vue.createElementVNode("div", {
+      }, [ lm, vue.createElementVNode("div", {
         class: "user-page__form-actions"
       }, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-primary",
         type: "button",
         onClick: goLogin
-      }, "去登录") ]) ], 64)), vue.createElementVNode("p", sm, [ vue.createTextVNode(" 也可以在"), vue.createElementVNode("button", {
+      }, "去登录") ]) ], 64)), vue.createElementVNode("p", cm, [ vue.createTextVNode(" 也可以在"), vue.createElementVNode("button", {
         class: "user-page__link-btn",
         type: "button",
         onClick: t[3] || (t[3] = e => {
-          return t = vue.unref(kh).feedback, window.open(t, "_blank");
+          return t = vue.unref(_h).feedback, window.open(t, "_blank");
           var t;
         })
       }, "官网反馈页"), vue.createTextVNode("提交。 ") ]) ]));
     }
-  }), lm = vue.defineComponent({
+  }), pm = vue.defineComponent({
     __name: "ThemeSwitcher",
     props: {
       compact: {
@@ -20158,7 +20113,7 @@
       }
     },
     setup(e) {
-      const t = e, n = ya(), a = [ {
+      const t = e, n = xa(), a = [ {
         key: "light",
         label: "浅色"
       }, {
@@ -20186,87 +20141,87 @@
         class: vue.normalizeClass([ "theme-switcher", {
           "theme-switcher-compact": e.compact
         } ])
-      }, [ vue.createVNode(Zl, {
+      }, [ vue.createVNode(ec, {
         modelValue: o.value,
         "onUpdate:modelValue": t[0] || (t[0] = e => o.value = e),
         segments: s.value
       }, null, 8, [ "modelValue", "segments" ]) ], 2));
     }
-  }), cm = {
+  }), dm = {
     class: "user-page"
-  }, um = {
+  }, hm = {
     class: "user-page__tabs",
     role: "tablist",
     "aria-label": "登录方式"
-  }, pm = [ "aria-selected" ], dm = [ "aria-selected" ], hm = {
+  }, mm = [ "aria-selected" ], fm = [ "aria-selected" ], gm = {
     class: "user-page__field"
-  }, mm = vue.createElementVNode("span", null, "用户名或邮箱", -1), fm = {
+  }, vm = vue.createElementVNode("span", null, "用户名或邮箱", -1), ym = {
     class: "user-page__field"
-  }, gm = vue.createElementVNode("span", null, "密码", -1), vm = {
+  }, wm = vue.createElementVNode("span", null, "密码", -1), bm = {
     key: 1,
     class: "user-page__field"
-  }, ym = vue.createElementVNode("span", null, "API Key", -1), bm = vue.createElementVNode("small", {
+  }, xm = vue.createElementVNode("span", null, "API Key", -1), km = vue.createElementVNode("small", {
     class: "user-page__helper"
-  }, "密码登录后可在本页「刷新 API Key」取得，换设备时粘贴使用", -1), wm = {
+  }, "密码登录后可在本页「刷新 API Key」取得，换设备时粘贴使用", -1), qm = {
     class: "user-page__form-actions"
-  }, xm = [ "disabled" ], km = {
+  }, Am = [ "disabled" ], _m = {
     class: "user-page__helper"
-  }, qm = {
+  }, Cm = {
     key: 1,
     class: "settings-rows"
-  }, Am = {
+  }, Sm = {
     class: "config-item"
-  }, _m = {
+  }, Tm = {
     class: "config-item-content"
-  }, Cm = {
-    class: "config-label"
-  }, Sm = [ "src" ], Tm = {
-    class: "label-wrapper"
   }, Im = {
-    class: "label-text"
-  }, Em = {
-    class: "label-desc"
-  }, Um = {
-    class: "config-item"
+    class: "config-label"
+  }, Em = [ "src" ], Um = {
+    class: "label-wrapper"
   }, Pm = {
-    class: "config-item-content"
+    class: "label-text"
   }, $m = {
-    class: "config-label"
+    class: "label-desc"
   }, Lm = {
-    class: "label-wrapper"
-  }, Mm = {
-    class: "label-text"
-  }, Om = {
-    class: "user-page__score num"
-  }, Hm = vue.createElementVNode("span", {
-    class: "label-desc"
-  }, "用于官方题库搜题；余额、卡密兑换与消费流水在官网「我的账户」", -1), jm = {
-    class: "config-control"
-  }, zm = {
     class: "config-item"
-  }, Nm = {
+  }, Mm = {
     class: "config-item-content"
-  }, Dm = {
+  }, Om = {
     class: "config-label"
-  }, Rm = {
+  }, Hm = {
     class: "label-wrapper"
-  }, Fm = vue.createElementVNode("span", {
+  }, zm = {
     class: "label-text"
-  }, "API Key", -1), Bm = vue.createElementVNode("span", {
+  }, jm = {
+    class: "user-page__score num"
+  }, Nm = vue.createElementVNode("span", {
     class: "label-desc"
-  }, "用于 API Key 登录和官方题库请求鉴权，请勿泄露给他人", -1), Km = {
-    class: "user-page__apikey num"
-  }, Gm = {
+  }, "用于官方题库搜题；余额、卡密兑换与消费流水在官网「我的账户」", -1), Dm = {
     class: "config-control"
-  }, Vm = [ "disabled" ], Wm = {
+  }, Rm = {
+    class: "config-item"
+  }, Fm = {
+    class: "config-item-content"
+  }, Bm = {
+    class: "config-label"
+  }, Gm = {
+    class: "label-wrapper"
+  }, Km = vue.createElementVNode("span", {
+    class: "label-text"
+  }, "API Key", -1), Vm = vue.createElementVNode("span", {
+    class: "label-desc"
+  }, "用于 API Key 登录和官方题库请求鉴权，请勿泄露给他人", -1), Wm = {
+    class: "user-page__apikey num"
+  }, Qm = {
+    class: "config-control"
+  }, Jm = [ "disabled" ], Zm = {
     class: "user-page__tips"
-  }, Qm = vue.defineComponent({
+  }, Xm = vue.defineComponent({
     __name: "User",
     setup(e) {
-      const t = wa(), n = ya(), a = vue.ref("password"), s = vue.ref({
+      const t = qa(), n = xa(), a = vue.ref("password"), s = vue.ref({
         username: "",
         password: ""
-      }), o = vue.ref(""), l = vue.ref(false), f = vue.ref(false), g = vue.computed((() => t.isLoggedIn)), w = vue.computed((() => {
+      }), o = vue.ref(""), l = vue.ref(false), f = vue.ref(false), g = vue.computed((() => t.isLoggedIn)), b = vue.computed((() => {
         const e = t.apiKey || "";
         return e ? e.length <= 12 ? e : `${e.slice(0, 6)}...${e.slice(-6)}` : "未获取";
       })), handleLogin = async () => {
@@ -20315,34 +20270,34 @@
       };
       return vue.onMounted((() => {
         g.value && t.fetchUserInfo();
-      })), (e, r) => (vue.openBlock(), vue.createElementBlock("div", cm, [ g.value ? (vue.openBlock(), vue.createElementBlock("div", qm, [ vue.createElementVNode("div", Am, [ vue.createElementVNode("div", _m, [ vue.createElementVNode("div", Cm, [ vue.unref(t).avatar ? (vue.openBlock(), 
+      })), (e, r) => (vue.openBlock(), vue.createElementBlock("div", dm, [ g.value ? (vue.openBlock(), vue.createElementBlock("div", Cm, [ vue.createElementVNode("div", Sm, [ vue.createElementVNode("div", Tm, [ vue.createElementVNode("div", Im, [ vue.unref(t).avatar ? (vue.openBlock(), 
       vue.createElementBlock("img", {
         key: 0,
         src: vue.unref(t).avatar,
         alt: "",
         class: "user-page__avatar"
-      }, null, 8, Sm)) : (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
+      }, null, 8, Em)) : (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
         key: 1,
         icon: "mdi:account-circle",
         class: "user-page__avatar"
-      })), vue.createElementVNode("div", Tm, [ vue.createElementVNode("span", Im, vue.toDisplayString(vue.unref(t).nickname), 1), vue.createElementVNode("span", Em, "@" + vue.toDisplayString(vue.unref(t).username), 1) ]) ]), vue.createElementVNode("div", {
+      })), vue.createElementVNode("div", Um, [ vue.createElementVNode("span", Pm, vue.toDisplayString(vue.unref(t).nickname), 1), vue.createElementVNode("span", $m, "@" + vue.toDisplayString(vue.unref(t).username), 1) ]) ]), vue.createElementVNode("div", {
         class: "config-control"
       }, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-danger aah-btn-small",
         type: "button",
         onClick: handleLogout
-      }, "退出登录") ]) ]) ]), vue.createElementVNode("div", Um, [ vue.createElementVNode("div", Pm, [ vue.createElementVNode("div", $m, [ vue.createElementVNode("div", Lm, [ vue.createElementVNode("span", Mm, [ vue.createTextVNode("积分 "), vue.createElementVNode("b", Om, vue.toDisplayString(vue.unref(t).score), 1) ]), Hm ]) ]), vue.createElementVNode("div", jm, [ vue.createElementVNode("button", {
+      }, "退出登录") ]) ]) ]), vue.createElementVNode("div", Lm, [ vue.createElementVNode("div", Mm, [ vue.createElementVNode("div", Om, [ vue.createElementVNode("div", Hm, [ vue.createElementVNode("span", zm, [ vue.createTextVNode("积分 "), vue.createElementVNode("b", jm, vue.toDisplayString(vue.unref(t).score), 1) ]), Nm ]) ]), vue.createElementVNode("div", Dm, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
-        onClick: r[7] || (r[7] = e => openSite(vue.unref(kh).account))
-      }, "积分明细") ]) ]) ]), vue.createElementVNode("div", zm, [ vue.createElementVNode("div", Nm, [ vue.createElementVNode("div", Dm, [ vue.createElementVNode("div", Rm, [ Fm, Bm, vue.createElementVNode("code", Km, vue.toDisplayString(w.value), 1) ]) ]), vue.createElementVNode("div", Gm, [ vue.createElementVNode("button", {
+        onClick: r[7] || (r[7] = e => openSite(vue.unref(_h).account))
+      }, "积分明细") ]) ]) ]), vue.createElementVNode("div", Rm, [ vue.createElementVNode("div", Fm, [ vue.createElementVNode("div", Bm, [ vue.createElementVNode("div", Gm, [ Km, Vm, vue.createElementVNode("code", Wm, vue.toDisplayString(b.value), 1) ]) ]), vue.createElementVNode("div", Qm, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
         disabled: f.value,
         onClick: handleRefreshApiKey
-      }, vue.toDisplayString(f.value ? "刷新中…" : "刷新 API Key"), 9, Vm) ]) ]) ]) ])) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+      }, vue.toDisplayString(f.value ? "刷新中…" : "刷新 API Key"), 9, Jm) ]) ]) ]) ])) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 0
-      }, [ vue.createElementVNode("div", um, [ vue.createElementVNode("button", {
+      }, [ vue.createElementVNode("div", hm, [ vue.createElementVNode("button", {
         type: "button",
         role: "tab",
         class: vue.normalizeClass([ "user-page__tab", {
@@ -20350,7 +20305,7 @@
         } ]),
         "aria-selected": "password" === a.value,
         onClick: r[0] || (r[0] = e => switchMethod("password"))
-      }, "账号密码", 10, pm), vue.createElementVNode("button", {
+      }, "账号密码", 10, mm), vue.createElementVNode("button", {
         type: "button",
         role: "tab",
         class: vue.normalizeClass([ "user-page__tab", {
@@ -20358,81 +20313,81 @@
         } ]),
         "aria-selected": "apikey" === a.value,
         onClick: r[1] || (r[1] = e => switchMethod("apikey"))
-      }, "API Key", 10, dm) ]), vue.createElementVNode("form", {
+      }, "API Key", 10, fm) ]), vue.createElementVNode("form", {
         class: "user-page__form",
         onSubmit: vue.withModifiers(handleLogin, [ "prevent" ])
       }, [ "password" === a.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 0
-      }, [ vue.createElementVNode("label", hm, [ mm, vue.withDirectives(vue.createElementVNode("input", {
+      }, [ vue.createElementVNode("label", gm, [ vm, vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": r[2] || (r[2] = e => s.value.username = e),
         class: "aah-input",
         type: "text",
         autocomplete: "username",
         placeholder: "用户名或邮箱"
-      }, null, 512), [ [ vue.vModelText, s.value.username ] ]) ]), vue.createElementVNode("label", fm, [ gm, vue.withDirectives(vue.createElementVNode("input", {
+      }, null, 512), [ [ vue.vModelText, s.value.username ] ]) ]), vue.createElementVNode("label", ym, [ wm, vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": r[3] || (r[3] = e => s.value.password = e),
         class: "aah-input",
         type: "password",
         autocomplete: "current-password",
         placeholder: "密码",
         onKeyup: vue.withKeys(handleLogin, [ "enter" ])
-      }, null, 544), [ [ vue.vModelText, s.value.password ] ]) ]) ], 64)) : (vue.openBlock(), vue.createElementBlock("label", vm, [ ym, vue.withDirectives(vue.createElementVNode("input", {
+      }, null, 544), [ [ vue.vModelText, s.value.password ] ]) ]) ], 64)) : (vue.openBlock(), vue.createElementBlock("label", bm, [ xm, vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": r[4] || (r[4] = e => o.value = e),
         class: "aah-input",
         type: "text",
         placeholder: "粘贴 API Key"
-      }, null, 512), [ [ vue.vModelText, o.value ] ]), bm ])), vue.createElementVNode("div", wm, [ vue.createElementVNode("button", {
+      }, null, 512), [ [ vue.vModelText, o.value ] ]), km ])), vue.createElementVNode("div", qm, [ vue.createElementVNode("button", {
         class: "aah-btn aah-btn-primary",
         type: "submit",
         disabled: l.value
-      }, vue.toDisplayString(l.value ? "登录中…" : "登录"), 9, xm), vue.createElementVNode("span", km, [ vue.createTextVNode(" 没有账号？"), vue.createElementVNode("button", {
+      }, vue.toDisplayString(l.value ? "登录中…" : "登录"), 9, Am), vue.createElementVNode("span", _m, [ vue.createTextVNode(" 没有账号？"), vue.createElementVNode("button", {
         class: "user-page__link-btn",
         type: "button",
-        onClick: r[5] || (r[5] = e => openSite(vue.unref(kh).register))
+        onClick: r[5] || (r[5] = e => openSite(vue.unref(_h).register))
       }, "前往官网注册"), vue.createTextVNode(" · 忘记密码？"), vue.createElementVNode("button", {
         class: "user-page__link-btn",
         type: "button",
-        onClick: r[6] || (r[6] = e => openSite(vue.unref(kh).reset))
-      }, "在官网找回") ]) ]) ], 32) ], 64)), vue.createElementVNode("p", Wm, [ vue.createTextVNode(" 遇到问题或想提建议，可在"), vue.createElementVNode("button", {
+        onClick: r[6] || (r[6] = e => openSite(vue.unref(_h).reset))
+      }, "在官网找回") ]) ]) ], 32) ], 64)), vue.createElementVNode("p", Zm, [ vue.createTextVNode(" 遇到问题或想提建议，可在"), vue.createElementVNode("button", {
         class: "user-page__link-btn",
         type: "button",
         onClick: r[8] || (r[8] = e => vue.unref(n).setPage("settings", "feedback"))
       }, "设置 → 反馈"), vue.createTextVNode("里直接提交，也可以去官网"), vue.createElementVNode("button", {
         class: "user-page__link-btn",
         type: "button",
-        onClick: r[9] || (r[9] = e => openSite(vue.unref(kh).feedback))
+        onClick: r[9] || (r[9] = e => openSite(vue.unref(_h).feedback))
       }, "意见反馈"), vue.createTextVNode("页。 ") ]) ]));
     }
-  }), Jm = {
+  }), Ym = {
     class: "log-page"
-  }, Zm = {
+  }, ef = {
     class: "log-toolbar"
-  }, Xm = {
+  }, tf = {
     class: "lib-chips",
     role: "group",
     "aria-label": "按级别筛选"
-  }, Ym = [ "aria-pressed", "onClick" ], ef = {
+  }, nf = [ "aria-pressed", "onClick" ], af = {
     class: "log-count num"
-  }, tf = vue.createElementVNode("span", {
+  }, rf = vue.createElementVNode("span", {
     class: "area-foot-spacer"
-  }, null, -1), nf = [ "disabled" ], af = [ "disabled" ], rf = {
+  }, null, -1), sf = [ "disabled" ], of = [ "disabled" ], lf = {
     key: 0,
     class: "log-list"
-  }, sf = {
+  }, cf = {
     class: "log-time num"
-  }, of = {
-    class: "log-level"
-  }, lf = vue.createElementVNode("i", {
-    "aria-hidden": "true"
-  }, null, -1), cf = {
-    class: "log-msg"
   }, uf = {
+    class: "log-level"
+  }, pf = vue.createElementVNode("i", {
+    "aria-hidden": "true"
+  }, null, -1), df = {
+    class: "log-msg"
+  }, hf = {
     key: 1,
     class: "log-empty"
-  }, pf = vue.defineComponent({
+  }, mf = vue.defineComponent({
     __name: "Log",
     setup(e) {
-      const t = ya(), n = [ {
+      const t = xa(), n = [ {
         key: "all",
         label: "全部",
         tone: "primary"
@@ -20461,7 +20416,7 @@
           type: "application/json"
         }), `aiask-logs-${Date.now()}.json`);
       };
-      return (e, r) => (vue.openBlock(), vue.createElementBlock("div", Jm, [ vue.createElementVNode("div", Zm, [ vue.createElementVNode("div", Xm, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(n, (e => vue.createElementVNode("button", {
+      return (e, r) => (vue.openBlock(), vue.createElementBlock("div", Ym, [ vue.createElementVNode("div", ef, [ vue.createElementVNode("div", tf, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(n, (e => vue.createElementVNode("button", {
         key: e.key,
         type: "button",
         class: vue.normalizeClass([ "lib-chip", {
@@ -20469,46 +20424,46 @@
         } ]),
         "aria-pressed": s.value === e.key,
         onClick: t => s.value = e.key
-      }, vue.toDisplayString(e.label), 11, Ym))), 64)) ]), vue.createElementVNode("span", ef, "共 " + vue.toDisplayString(g.value) + " 条", 1), tf, vue.createElementVNode("button", {
+      }, vue.toDisplayString(e.label), 11, nf))), 64)) ]), vue.createElementVNode("span", af, "共 " + vue.toDisplayString(g.value) + " 条", 1), rf, vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
         disabled: !g.value,
         onClick: exportLogs
-      }, "导出", 8, nf), vue.createElementVNode("button", {
+      }, "导出", 8, sf), vue.createElementVNode("button", {
         class: "aah-btn aah-btn-small",
         type: "button",
         disabled: !g.value,
         onClick: r[0] || (r[0] = e => vue.unref(t).logs = [])
-      }, "清空", 8, af) ]), o.value.length ? (vue.openBlock(), vue.createElementBlock("ol", rf, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(o.value, ((e, t) => (vue.openBlock(), 
+      }, "清空", 8, of) ]), o.value.length ? (vue.openBlock(), vue.createElementBlock("ol", lf, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(o.value, ((e, t) => (vue.openBlock(), 
       vue.createElementBlock("li", {
         key: t,
         class: vue.normalizeClass([ "log-row", `log-row-${e.type}` ])
-      }, [ vue.createElementVNode("span", sf, vue.toDisplayString(e.time), 1), vue.createElementVNode("span", of, [ lf, vue.createTextVNode(vue.toDisplayString(a[e.type] ?? e.type), 1) ]), vue.createElementVNode("span", cf, vue.toDisplayString(e.content), 1) ], 2)))), 128)) ])) : (vue.openBlock(), 
-      vue.createElementBlock("p", uf, vue.toDisplayString("all" === s.value ? "还没有日志" : `没有「${l.value}」级别的日志`), 1)) ]));
+      }, [ vue.createElementVNode("span", cf, vue.toDisplayString(e.time), 1), vue.createElementVNode("span", uf, [ pf, vue.createTextVNode(vue.toDisplayString(a[e.type] ?? e.type), 1) ]), vue.createElementVNode("span", df, vue.toDisplayString(e.content), 1) ], 2)))), 128)) ])) : (vue.openBlock(), 
+      vue.createElementBlock("p", hf, vue.toDisplayString("all" === s.value ? "还没有日志" : `没有「${l.value}」级别的日志`), 1)) ]));
     }
-  }), df = {
+  }), ff = {
     class: "settings-nav scroll",
     "aria-label": "设置分节"
-  }, hf = {
+  }, gf = {
     class: "lib-search settings-search"
-  }, mf = [ "aria-current", "onClick" ], ff = {
+  }, vf = [ "aria-current", "onClick" ], yf = {
     key: 0,
     class: "settings-nav-empty"
-  }, gf = {
+  }, wf = {
     class: "settings-pane scroll"
-  }, vf = {
+  }, bf = {
     class: "settings-pane-head"
-  }, yf = {
-    key: 0
-  }, bf = vue.createElementVNode("h3", {
-    class: "aah-section-title settings-group-title"
-  }, "外观", -1), wf = {
-    class: "settings-rows"
   }, xf = {
+    key: 0
+  }, kf = vue.createElementVNode("h3", {
+    class: "aah-section-title settings-group-title"
+  }, "外观", -1), qf = {
+    class: "settings-rows"
+  }, Af = {
     class: "config-item"
-  }, kf = {
+  }, _f = {
     class: "config-item-content"
-  }, qf = vue.createElementVNode("div", {
+  }, Cf = vue.createElementVNode("div", {
     class: "config-label"
   }, [ vue.createElementVNode("div", {
     class: "label-wrapper"
@@ -20516,13 +20471,13 @@
     class: "label-text"
   }, "主题"), vue.createElementVNode("span", {
     class: "label-desc"
-  }, "也可以点面板右上角的主题按钮切换") ]) ], -1), Af = {
+  }, "也可以点面板右上角的主题按钮切换") ]) ], -1), Sf = {
     class: "config-control"
-  }, _f = {
+  }, Tf = {
     class: "config-item"
-  }, Cf = {
+  }, If = {
     class: "config-item-content"
-  }, Sf = vue.createElementVNode("div", {
+  }, Ef = vue.createElementVNode("div", {
     class: "config-label"
   }, [ vue.createElementVNode("div", {
     class: "label-wrapper"
@@ -20530,67 +20485,67 @@
     class: "label-text"
   }, "面板宽度"), vue.createElementVNode("span", {
     class: "label-desc"
-  }, "720px 以上左右分栏显示；也可以拖面板右下角调整") ]) ], -1), Tf = {
+  }, "720px 以上左右分栏显示；也可以拖面板右下角调整") ]) ], -1), Uf = {
     class: "config-control settings-range"
-  }, If = [ "value" ], Ef = {
+  }, Pf = [ "value" ], $f = {
     class: "num"
-  }, Uf = vue.createElementVNode("h3", {
+  }, Lf = vue.createElementVNode("h3", {
     class: "aah-section-title settings-group-title"
-  }, "快捷键", -1), Pf = {
+  }, "快捷键", -1), Mf = {
     class: "settings-rows"
-  }, $f = vue.createElementVNode("h3", {
+  }, Of = vue.createElementVNode("h3", {
     class: "aah-section-title settings-group-title"
-  }, "运行", -1), Lf = {
+  }, "运行", -1), Hf = {
     class: "settings-rows"
-  }, Mf = vue.createElementVNode("h3", {
+  }, zf = vue.createElementVNode("h3", {
     class: "aah-section-title settings-group-title"
-  }, "本地数据", -1), Of = {
+  }, "本地数据", -1), jf = {
     class: "settings-rows"
-  }, Hf = {
-    class: "config-item"
-  }, jf = {
-    class: "config-item-content"
-  }, zf = {
-    class: "config-label"
   }, Nf = {
-    class: "label-wrapper"
-  }, Df = vue.createElementVNode("span", {
-    class: "label-text"
-  }, "清空本地题库", -1), Rf = {
-    class: "label-desc"
-  }, Ff = {
-    class: "num"
-  }, Bf = {
-    class: "config-control"
-  }, Kf = [ "disabled" ], Gf = {
-    class: "settings-rows"
-  }, Vf = {
     class: "config-item"
-  }, Wf = {
+  }, Df = {
     class: "config-item-content"
-  }, Qf = {
+  }, Rf = {
     class: "config-label"
-  }, Jf = {
+  }, Ff = {
     class: "label-wrapper"
-  }, Zf = {
+  }, Bf = vue.createElementVNode("span", {
     class: "label-text"
-  }, Xf = {
-    class: "num"
-  }, Yf = vue.createElementVNode("span", {
+  }, "清空本地题库", -1), Gf = {
     class: "label-desc"
-  }, "手动检查不受下面开关和冷却时间限制", -1), eg = {
+  }, Kf = {
+    class: "num"
+  }, Vf = {
     class: "config-control"
-  }, tg = [ "disabled" ], ng = vue.createElementVNode("h3", {
+  }, Wf = [ "disabled" ], Qf = {
+    class: "settings-rows"
+  }, Jf = {
+    class: "config-item"
+  }, Zf = {
+    class: "config-item-content"
+  }, Xf = {
+    class: "config-label"
+  }, Yf = {
+    class: "label-wrapper"
+  }, eg = {
+    class: "label-text"
+  }, tg = {
+    class: "num"
+  }, ng = vue.createElementVNode("span", {
+    class: "label-desc"
+  }, "手动检查不受下面开关和冷却时间限制", -1), ag = {
+    class: "config-control"
+  }, rg = [ "disabled" ], ig = vue.createElementVNode("h3", {
     class: "aah-section-title settings-group-title"
-  }, "当前公告", -1), ag = [ "innerHTML" ], rg = {
+  }, "当前公告", -1), sg = [ "innerHTML" ], og = {
     key: 1,
     class: "ask-source-empty"
-  }, ig = vue.createElementVNode("h3", {
+  }, lg = vue.createElementVNode("h3", {
     class: "aah-section-title settings-group-title"
-  }, "运行日志", -1), sg = vue.defineComponent({
+  }, "运行日志", -1), cg = vue.defineComponent({
     __name: "Settings",
     setup(e) {
-      const t = ya(), n = wa(), a = useLibraryCount(), s = [ {
+      const t = xa(), n = qa(), a = useLibraryCount(), s = [ {
         id: "ask",
         label: "答题",
         icon: "mdi:play-circle-outline",
@@ -20679,7 +20634,7 @@
         class: vue.normalizeClass([ "area settings-area", {
           "is-drilled": _.value
         } ])
-      }, [ vue.createElementVNode("nav", df, [ vue.createElementVNode("label", hf, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      }, [ vue.createElementVNode("nav", ff, [ vue.createElementVNode("label", gf, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:magnify"
       }), vue.withDirectives(vue.createElementVNode("input", {
         "onUpdate:modelValue": n[0] || (n[0] = e => C.value = e),
@@ -20703,24 +20658,24 @@
       }, null, 8, [ "icon" ]), vue.createElementVNode("span", null, vue.toDisplayString(e.label), 1), vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:chevron-right",
         class: "settings-nav-chevron"
-      }) ], 10, mf)))), 128)), S.value.length ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock("p", ff, "没有找到「" + vue.toDisplayString(C.value) + "」相关的设置", 1)) ]), vue.createElementVNode("main", gf, [ vue.createElementVNode("button", {
+      }) ], 10, vf)))), 128)), S.value.length ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock("p", yf, "没有找到「" + vue.toDisplayString(C.value) + "」相关的设置", 1)) ]), vue.createElementVNode("main", wf, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-plain aah-btn-small settings-back",
         onClick: n[1] || (n[1] = e => _.value = false)
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:arrow-left"
-      }), vue.createTextVNode("全部设置 ") ]), vue.createElementVNode("header", vf, [ vue.createElementVNode("h2", null, vue.toDisplayString(T.value.label), 1), l[A.value] ? (vue.openBlock(), 
-      vue.createElementBlock("p", yf, vue.toDisplayString(l[A.value]), 1)) : vue.createCommentVNode("", true) ]), "ask" === A.value ? (vue.openBlock(), vue.createBlock(wh, {
+      }), vue.createTextVNode("全部设置 ") ]), vue.createElementVNode("header", bf, [ vue.createElementVNode("h2", null, vue.toDisplayString(T.value.label), 1), l[A.value] ? (vue.openBlock(), 
+      vue.createElementBlock("p", xf, vue.toDisplayString(l[A.value]), 1)) : vue.createCommentVNode("", true) ]), "ask" === A.value ? (vue.openBlock(), vue.createBlock(qh, {
         key: 0
-      })) : "ai" === A.value ? (vue.openBlock(), vue.createBlock(Vd, {
+      })) : "ai" === A.value ? (vue.openBlock(), vue.createBlock(Jd, {
         key: 1
-      })) : "account" === A.value ? (vue.openBlock(), vue.createBlock(Qm, {
+      })) : "account" === A.value ? (vue.openBlock(), vue.createBlock(Xm, {
         key: 2
-      })) : "feedback" === A.value ? (vue.openBlock(), vue.createBlock(om, {
+      })) : "feedback" === A.value ? (vue.openBlock(), vue.createBlock(um, {
         key: 3
       })) : "general" === A.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 4
-      }, [ bf, vue.createElementVNode("div", wf, [ vue.createElementVNode("div", xf, [ vue.createElementVNode("div", kf, [ qf, vue.createElementVNode("div", Af, [ vue.createVNode(lm) ]) ]) ]), vue.createElementVNode("div", _f, [ vue.createElementVNode("div", Cf, [ Sf, vue.createElementVNode("div", Tf, [ vue.createElementVNode("input", {
+      }, [ kf, vue.createElementVNode("div", qf, [ vue.createElementVNode("div", Af, [ vue.createElementVNode("div", _f, [ Cf, vue.createElementVNode("div", Sf, [ vue.createVNode(pm) ]) ]) ]), vue.createElementVNode("div", Tf, [ vue.createElementVNode("div", If, [ Ef, vue.createElementVNode("div", Uf, [ vue.createElementVNode("input", {
         type: "range",
         min: "480",
         max: "1200",
@@ -20730,12 +20685,12 @@
         "aria-label": "面板宽度",
         onInput: previewWidth,
         onChange: commitWidth
-      }, null, 40, If), vue.createElementVNode("span", Ef, vue.toDisplayString(vue.unref(t).app.dialogWidth) + "px", 1) ]) ]) ]), (vue.openBlock(true), 
-      vue.createElementBlock(vue.Fragment, null, vue.renderList(configGroup("display"), ((e, t) => (vue.openBlock(), vue.createBlock(yc, {
+      }, null, 40, Pf), vue.createElementVNode("span", $f, vue.toDisplayString(vue.unref(t).app.dialogWidth) + "px", 1) ]) ]) ]), (vue.openBlock(true), 
+      vue.createElementBlock(vue.Fragment, null, vue.renderList(configGroup("display"), ((e, t) => (vue.openBlock(), vue.createBlock(xc, {
         key: `display-${t}`,
         item: e
-      }, null, 8, [ "item" ])))), 128)) ]), Uf, vue.createElementVNode("div", Pf, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(configGroup("hotkey"), ((e, t) => (vue.openBlock(), 
-      vue.createBlock(yc, {
+      }, null, 8, [ "item" ])))), 128)) ]), Lf, vue.createElementVNode("div", Mf, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(configGroup("hotkey"), ((e, t) => (vue.openBlock(), 
+      vue.createBlock(xc, {
         key: `hotkey-${t}`,
         item: e,
         "recording-hotkey": I.value,
@@ -20744,43 +20699,43 @@
       }, null, 8, [ "item", "recording-hotkey" ])))), 128)) ]), E.value.length ? (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 0
-      }, [ $f, vue.createElementVNode("div", Lf, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(E.value, ((e, t) => (vue.openBlock(), vue.createBlock(yc, {
+      }, [ Of, vue.createElementVNode("div", Hf, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(E.value, ((e, t) => (vue.openBlock(), vue.createBlock(xc, {
         key: `runtime-${t}`,
         item: e
-      }, null, 8, [ "item" ])))), 128)) ]) ], 64)) : vue.createCommentVNode("", true), Mf, vue.createElementVNode("div", Of, [ vue.createElementVNode("div", Hf, [ vue.createElementVNode("div", jf, [ vue.createElementVNode("div", zf, [ vue.createElementVNode("div", Nf, [ Df, vue.createElementVNode("span", Rf, [ vue.createTextVNode("当前共 "), vue.createElementVNode("b", Ff, vue.toDisplayString(vue.unref(a).toLocaleString()), 1), vue.createTextVNode(" 题，保存在这个浏览器里。清空后无法恢复，换浏览器或清空前先在「题库 → 导出」备份。") ]) ]) ]), vue.createElementVNode("div", Bf, [ vue.createElementVNode("button", {
+      }, null, 8, [ "item" ])))), 128)) ]) ], 64)) : vue.createCommentVNode("", true), zf, vue.createElementVNode("div", jf, [ vue.createElementVNode("div", Nf, [ vue.createElementVNode("div", Df, [ vue.createElementVNode("div", Rf, [ vue.createElementVNode("div", Ff, [ Bf, vue.createElementVNode("span", Gf, [ vue.createTextVNode("当前共 "), vue.createElementVNode("b", Kf, vue.toDisplayString(vue.unref(a).toLocaleString()), 1), vue.createTextVNode(" 题，保存在这个浏览器里。清空后无法恢复，换浏览器或清空前先在「题库 → 导出」备份。") ]) ]) ]), vue.createElementVNode("div", Vf, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-danger",
         disabled: !vue.unref(a),
         onClick: clearCache
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:trash-can-outline"
-      }), vue.createTextVNode("清空 ") ], 8, Kf) ]) ]) ]) ]) ], 64)) : "about" === A.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+      }), vue.createTextVNode("清空 ") ], 8, Wf) ]) ]) ]) ]) ], 64)) : "about" === A.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 5
-      }, [ vue.createElementVNode("div", Gf, [ vue.createElementVNode("div", Vf, [ vue.createElementVNode("div", Wf, [ vue.createElementVNode("div", Qf, [ vue.createElementVNode("div", Jf, [ vue.createElementVNode("span", Zf, [ vue.createTextVNode(vue.toDisplayString(vue.unref(it).script.name) + " ", 1), vue.createElementVNode("span", Xf, "v" + vue.toDisplayString(vue.unref(it).script.version), 1) ]), Yf ]) ]), vue.createElementVNode("div", eg, [ vue.createElementVNode("button", {
+      }, [ vue.createElementVNode("div", Qf, [ vue.createElementVNode("div", Jf, [ vue.createElementVNode("div", Zf, [ vue.createElementVNode("div", Xf, [ vue.createElementVNode("div", Yf, [ vue.createElementVNode("span", eg, [ vue.createTextVNode(vue.toDisplayString(vue.unref(lt).script.name) + " ", 1), vue.createElementVNode("span", tg, "v" + vue.toDisplayString(vue.unref(lt).script.version), 1) ]), ng ]) ]), vue.createElementVNode("div", ag, [ vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn",
         disabled: $.value,
         onClick: checkUpdate
-      }, vue.toDisplayString($.value ? "检查中…" : "检查更新"), 9, tg) ]) ]) ]), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(U.value, ((e, t) => (vue.openBlock(), 
-      vue.createBlock(yc, {
+      }, vue.toDisplayString($.value ? "检查中…" : "检查更新"), 9, rg) ]) ]) ]), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(U.value, ((e, t) => (vue.openBlock(), 
+      vue.createBlock(xc, {
         key: `update-${t}`,
         item: e
-      }, null, 8, [ "item" ])))), 128)) ]), ng, P.value ? (vue.openBlock(), vue.createElementBlock("div", {
+      }, null, 8, [ "item" ])))), 128)) ]), ig, P.value ? (vue.openBlock(), vue.createElementBlock("div", {
         key: 0,
         class: "settings-notice-body",
         innerHTML: P.value
-      }, null, 8, ag)) : (vue.openBlock(), vue.createElementBlock("p", rg, "暂无公告")), ig, vue.createVNode(pf) ], 64)) : vue.createCommentVNode("", true) ]) ], 2));
+      }, null, 8, sg)) : (vue.openBlock(), vue.createElementBlock("p", og, "暂无公告")), lg, vue.createVNode(mf) ], 64)) : vue.createCommentVNode("", true) ]) ], 2));
     }
   });
 
-  const og = {
+  const ug = {
     class: "notice-row"
-  }, lg = {
+  }, pg = {
     class: "notice-text"
-  }, cg = [ "aria-expanded" ], ug = [ "innerHTML" ], pg = vue.defineComponent({
+  }, dg = [ "aria-expanded" ], hg = [ "innerHTML" ], mg = vue.defineComponent({
     __name: "NoticeBar",
     setup(e) {
-      const t = wa(), n = vue.ref(false), a = vue.ref(Cache.get("noticeDismissed", "")), s = vue.computed((() => t.notice ? sanitizeDisplayHtml(t.notice) : "")), o = vue.computed((() => htmlToPlainText(s.value))), l = vue.computed((() => o.value ? function(e) {
+      const t = qa(), n = vue.ref(false), a = vue.ref(Cache.get("noticeDismissed", "")), s = vue.computed((() => t.notice ? sanitizeDisplayHtml(t.notice) : "")), o = vue.computed((() => htmlToPlainText(s.value))), l = vue.computed((() => o.value ? function(e) {
         let t = 2166136261;
         for (let n = 0; n < e.length; n++) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
         return (t >>> 0).toString(16);
@@ -20795,15 +20750,15 @@
         class: vue.normalizeClass([ "notice-bar", {
           "is-expanded": n.value
         } ])
-      }, [ vue.createElementVNode("div", og, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      }, [ vue.createElementVNode("div", ug, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:bullhorn-outline",
         class: "notice-icon"
-      }), vue.createElementVNode("span", lg, vue.toDisplayString(o.value), 1), vue.createElementVNode("button", {
+      }), vue.createElementVNode("span", pg, vue.toDisplayString(o.value), 1), vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-plain aah-btn-small",
         "aria-expanded": n.value,
         onClick: t[0] || (t[0] = e => n.value = !n.value)
-      }, vue.toDisplayString(n.value ? "收起" : "查看"), 9, cg), vue.createElementVNode("button", {
+      }, vue.toDisplayString(n.value ? "收起" : "查看"), 9, dg), vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-plain aah-btn-small aah-btn-icon",
         "aria-label": "关闭公告",
@@ -20815,49 +20770,49 @@
         key: 0,
         class: "notice-full custom-scroll",
         innerHTML: s.value
-      }, null, 8, ug)) : vue.createCommentVNode("", true) ], 2)) : vue.createCommentVNode("", true);
+      }, null, 8, hg)) : vue.createCommentVNode("", true) ], 2)) : vue.createCommentVNode("", true);
     }
-  }), dg = {
+  }), fg = {
     key: 0,
     class: "notice-bar feedback-reply-bar",
     role: "status"
-  }, hg = {
+  }, gg = {
     class: "notice-row"
-  }, mg = {
+  }, vg = {
     class: "notice-text"
-  }, fg = vue.defineComponent({
+  }, yg = vue.defineComponent({
     __name: "FeedbackReplyBar",
     setup(e) {
-      const t = ya(), n = wa(), open = () => {
-        jh.value = true, t.closeSearch(), t.setPage("settings", "feedback");
+      const t = xa(), n = qa(), open = () => {
+        Dh.value = true, t.closeSearch(), t.setPage("settings", "feedback");
       };
       return vue.onMounted((() => {
         checkFeedbackReplies(n.apiKey);
       })), vue.watch((() => n.apiKey), (e => {
         checkFeedbackReplies(e);
-      })), (e, t) => vue.unref(n).isLoggedIn && vue.unref(Hh) > 0 ? (vue.openBlock(), vue.createElementBlock("div", dg, [ vue.createElementVNode("div", hg, [ vue.createVNode(vue.unref(vue$1.Icon), {
+      })), (e, t) => vue.unref(n).isLoggedIn && vue.unref(Nh) > 0 ? (vue.openBlock(), vue.createElementBlock("div", fg, [ vue.createElementVNode("div", gg, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:message-reply-text-outline",
         class: "notice-icon"
-      }), vue.createElementVNode("span", mg, "客服回复了你的反馈（" + vue.toDisplayString(vue.unref(Hh)) + " 条）", 1), vue.createElementVNode("button", {
+      }), vue.createElementVNode("span", vg, "客服回复了你的反馈（" + vue.toDisplayString(vue.unref(Nh)) + " 条）", 1), vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-plain aah-btn-small",
         onClick: open
       }, "查看") ]) ])) : vue.createCommentVNode("", true);
     }
-  }), gg = {
+  }), wg = {
     class: "mini-ball-dock"
-  }, vg = {
+  }, bg = {
     key: 0
-  }, yg = [ "aria-label" ], bg = [ "src" ], wg = {
+  }, xg = [ "aria-label" ], kg = [ "src" ], qg = {
     key: 0,
     class: "mini-ball-value num"
-  }, xg = {
+  }, Ag = {
     key: 1,
     class: "mini-ball-badge num"
-  }, kg = vue.defineComponent({
+  }, _g = vue.defineComponent({
     __name: "MiniBall",
     setup(e) {
-      const t = ya(), n = Ta(), a = useAskOverview(), r = vue.computed((() => n.questionList.length)), s = vue.computed((() => a.value.tally.done)), o = vue.computed((() => r.value ? Math.round(s.value / r.value * 100) : 0)), l = vue.computed((() => a.value.tally.none + a.value.tally.wait)), m = vue.computed((() => n.questionList.findIndex((e => Array.isArray(e.answer) && e.answer.some((e => null == e ? void 0 : e.needLogin)))))), f = vue.computed((() => {
+      const t = xa(), n = Ua(), a = useAskOverview(), r = vue.computed((() => n.questionList.length)), s = vue.computed((() => a.value.tally.done)), o = vue.computed((() => r.value ? Math.round(s.value / r.value * 100) : 0)), l = vue.computed((() => a.value.tally.none + a.value.tally.wait)), m = vue.computed((() => n.questionList.findIndex((e => Array.isArray(e.answer) && e.answer.some((e => null == e ? void 0 : e.needLogin)))))), f = vue.computed((() => {
         const {firstWait: e, firstNone: r, tally: i} = a.value;
         if (e >= 0) return {
           title: `第 ${e + 1} 题 AI 建议待确认`,
@@ -20889,12 +20844,12 @@
       })), expand = (e = -1) => {
         t.app.showFloat = true, e >= 0 && (t.closeSearch(), t.setPage("ask"), n.toQuestion(e));
       };
-      return (e, a) => (vue.openBlock(), vue.createElementBlock("div", gg, [ f.value && vue.unref(t).app.alertBubble ? (vue.openBlock(), vue.createElementBlock("button", {
+      return (e, a) => (vue.openBlock(), vue.createElementBlock("div", wg, [ f.value && vue.unref(t).app.alertBubble ? (vue.openBlock(), vue.createElementBlock("button", {
         key: 0,
         type: "button",
         class: "mini-bubble",
         onClick: a[0] || (a[0] = e => expand(f.value.index))
-      }, [ vue.createElementVNode("strong", null, vue.toDisplayString(f.value.title), 1), f.value.detail ? (vue.openBlock(), vue.createElementBlock("span", vg, vue.toDisplayString(f.value.detail), 1)) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
+      }, [ vue.createElementVNode("strong", null, vue.toDisplayString(f.value.title), 1), f.value.detail ? (vue.openBlock(), vue.createElementBlock("span", bg, vue.toDisplayString(f.value.detail), 1)) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true), vue.createElementVNode("button", {
         type: "button",
         class: vue.normalizeClass([ "mini-ball", {
           "has-progress": r.value > 0,
@@ -20908,90 +20863,90 @@
       }, [ vue.createElementVNode("img", {
         src: vue.unref("data:image/svg+xml,%3csvg%20class='icon'%20viewBox='0%200%201024%201024'%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3e%3cpath%20d='m253.36%201024-115.278-58.836v-53.206c-64.889-68.266-62.918-94.729%2014.075-153.424-23.506-17.594-63.762%202.675-77.275-36.315%2047.435-42.93%2070.378-101.063%2087.973-162.01a326.695%20326.695%200%200%201%20208.037-226.617c4.645-89.38%2086.847-143.43%20178.479-112.605l-35.612%2090.365c105.145%207.32%20192.414%2045.042%20256.317%20123.303%2040.538%2015.483%2038.849-34.767%2069.252-40.82l11.964%2058.273%2050.391-27.306c28.151%2018.72-5.208%2031.951-10.416%2052.22%2014.78%2020.128%2028.996%2040.538%2044.479%2060.244a142.867%20142.867%200%200%201%2028.996%20114.153c-12.528%2077.838-30.263%20154.831-41.101%20233.092A1276.939%201276.939%200%200%200%20918.433%201024H897.32l-89.24-70.378%209.994-10.416-17.735%2036.878-68.408-20.128-39.411%2023.788-42.227-21.114c-28.151%2014.076-52.502%2036.034-86.565%2027.307l-9.009-37.863H332.747L306.144%201024zm-9.993-380.041-.844.985%20126.68%2019.706%2010.838%2010.979c-29.277%2032.374-19.846%2074.178-29.7%20110.493l34.064%2030.263-35.19%2094.87a412.274%20412.274%200%200%200%20233.515%202.11l9.712-26.602%2012.809%2015.905-11.824%2050.672%205.35%204.645c16.749-11.682%2033.218-24.21%2050.812-34.626a84.454%2084.454%200%200%201%2026.04-5.348l7.46%2033.922%2048.842-23.788%2052.925%2014.076c-1.83-43.212-2.956-80.935-5.912-118.517%200-4.926-9.853-9.29-15.061-14.075l-5.63-23.225%2014.075-100.922h18.72l3.238-1.267c-11.964%20106.412%208.023%20202.266%2087.128%20281.512%208.727-48.842%2016.61-93.321%2024.632-137.66%207.46-40.96%2015.061-81.92%2022.521-122.88%2010.557-48.42%2025.477-97.262-10.979-140.755l-30.825%2038.004c0-16.469%201.126-33.078%201.126-49.546%200-70.378-53.206-104.723-115.983-76.29a232.951%20232.951%200%200%201-32.937%209.43c16.046-32.373-3.519-52.924-25.477-70.377a292.21%20292.21%200%200%200-209.304-70.378c-11.401.703-22.802%200-40.256%200l45.183-104.582c-40.397%2010.979-74.038%2014.78-94.73%2045.464s14.92%2045.886%2020.833%2069.674c-110.212%204.364-202.69%2080.513-236.611%20193.117l-70.378%20172.708%2049.124%203.519%205.63%2054.191c32.514-26.04%2026.04-61.088%2030.262-92.899h17.876v58.414l30.967%206.334c1.407-6.616%202.393-11.683%203.66-16.469%209.148-34.626-19.706-59.117-22.38-91.491zm-37.863%20178.9-6.475%2020.833-25.336%2084.453c1.548%208.868%200%2023.225%205.067%2025.477%2032.374%2016.046%2065.733%2029.277%20104.16%2045.746%2021.113-65.452%2063.621-114.435%2069.533-180.872-37.3-16.187-70.941-31.53-104.722-44.338-17.032-6.756-36.315-10.979-35.049%2019.002zm121.754-38.848%2010.556-90.225-48.138-6.193v78.964zm-168.907%2096.98%2023.084-73.474c-28.152-10.416-47.576-9.29-56.303%2015.483s2.674%2042.79%2032.937%2057.992z'%20fill='%23353947'/%3e%3cpath%20d='M198.607%20548.948c33.922-112.604%20126.68-188.472%20235.907-192.272-5.912-23.788-41.1-39.553-20.832-69.674s54.332-34.486%2094.729-45.465L463.228%20346.12h40.256a292.21%20292.21%200%200%201%20209.304%2070.378c21.958%2017.735%2042.227%2038.286%2025.477%2070.378l.986-.985c-30.967%2026.743-32.797%2059.399-19.847%2095.15L744.599%20622l-40.819-6.192-103.174-14.076-62.214-93.04-31.67%2050.672c-19.425-5.63-26.603.845-20.691%2020.692l-21.536-.845a165.67%20165.67%200%200%200-100.078-17.172l-10.416-86.565-37.44%2031.248-44.339%2042.226zm255.19-62.917-10.556-10.557c-17.173-17.032-35.049-15.061-47.294%203.378s-4.786%2036.737%2012.105%2050.25c20.128%2016.046%2034.907%209.712%2045.745-11.542%2014.217-10.838%2015.202-21.395%200-31.811z'%20fill='%23F5F5F6'%20data-spm-anchor-id='a313x.search_index.0.i5.dc0f3a810XA6r8'%20class='selected'/%3e%3cpath%20d='m592.442%20886.763-9.712%2026.603a412.274%20412.274%200%200%201-233.514-2.112l35.189-94.87-34.063-30.543c9.853-36.315%200-78.12%2029.7-110.494a198.184%20198.184%200%200%200%20105.425-94.87c16.328%202.394%2026.04-1.688%2020.692-20.69l31.67-4.927%2063.058%2078.542c0%207.882-1.97%2018.017%201.971%2023.084%2030.966%2038.708%2023.788%2080.935%2014.076%20123.865-8.587%2036.034-16.469%2071.364-24.492%20106.412zm-149.624-223.24c0%2014.076-2.815%2023.648%200%2026.885%2020.27%2020.691%2020.832%2045.605%2019.566%2071.927a96.84%2096.84%200%200%200%203.237%2031.107c5.912%2020.41%2012.668%2041.382%2038.426%2044.056a48.56%2048.56%200%200%200%2053.347-35.189%20696.602%20696.602%200%200%200%2018.58-80.371c6.052-6.475%2035.47-2.534%2018.157-36.597z'%20fill='%23F5F5F6'/%3e%3cpath%20d='M600.606%20602.013%20703.78%20616.09l40.82%205.349c37.863%209.993%2022.943%2041.241%2026.461%2065.17L756.986%20787.53l-49.828%2078.12-21.395%2031.529-10.134%2021.395a84.454%2084.454%200%200%200-26.04%205.348c-17.594%2010.416-34.063%2022.944-50.813%2034.626v-5.208h-5.067l11.823-50.672c16.047-61.932%2032.937-123.724%2047.717-185.938%205.348-22.662-25.477-68.267-51.94-82.624zM927.3%20706.736c-7.46%2040.96-15.061%2081.92-22.521%20122.88-8.023%2044.338-15.906%2088.817-24.633%20137.66-79.105-79.387-98.529-175.242-87.128-281.513z'%20fill='%23B3DCF8'/%3e%3cpath%20d='m199.029%20843.692%206.475-20.832h45.605c2.111-39.271-20.973-30.263-38.427-30.122-1.548-29.981%2018.017-25.758%2035.049-18.58%2034.063%2013.231%2067.422%2028.151%20104.722%2044.479-5.912%2066.437-48.42%20115.42-69.533%20180.871-38.427-16.186-71.927-29.418-104.16-45.182-4.786-2.252-3.519-16.61-5.067-25.477h33.5l26.321-70.378z'%20fill='%2387BC85'/%3e%3cpath%20d='M738.265%20486.03a232.951%20232.951%200%200%200%2032.937-9.43c62.777-28.151%20116.405%206.615%20115.983%2076.29%200%2016.468-.704%2033.077-1.126%2049.546l1.126-.986-12.105-2.674-21.536%2016.75-29.98%208.305a86.565%2086.565%200%200%201-91.633-59.259c2.393-26.462%204.645-52.924%207.038-79.527zm113.731%2061.792-61.37-52.502c-3.94%2035.752-6.615%2059.822-10.275%2093.18z'%20fill='%23F5F5F6'%20data-spm-anchor-id='a313x.search_index.0.i3.dc0f3a810XA6r8'/%3e%3cpath%20d='M198.607%20548.948h73.615c-28.151%2042.227-74.178%2076.853-59.117%20137.66-4.223%2031.81%202.252%2066.859-30.263%2092.899l-6.052-54.473-49.124-3.519z'%20fill='%23AED4EF'/%3e%3cpath%20d='m927.3%20706.736-134.28-21.113-3.238%201.266%206.897-37.863%2027.025-7.742%2031.248-8.867%2029.84-20.691%202.393-10.276-.422.986%2030.262-36.738c35.752%2043.776%2020.832%2092.618%2010.276%20141.038zm-557.675-42.79-126.68-19.706a171.3%20171.3%200%200%201%2016.75-41.1c21.817-29.278%2046.168-56.303%2069.533-84.454%203.238%209.15%206.757%2018.157%209.572%2027.307q15.624%2049.123%2030.966%2098.529z'%20fill='%23F5F5F6'/%3e%3cpath%20d='M763.18%20810.473c5.207%204.645%2014.075%209.009%2015.06%2014.076%202.956%2037.582%204.082%2075.304%205.912%20118.516l-52.925-14.075-47.997%2023.787-7.601-34.766c14.075-1.97%2020.55-7.883%2010.979-21.817%2021.395%2011.682%2023.788-9.994%2033.359-19.003z'%20fill='%23AED4EF'/%3e%3cpath%20d='M601.169%20634.106c26.462%2014.075%2057.288%2059.962%2051.939%2082.624-14.076%2062.214-31.67%20124.006-47.716%20185.938l-12.95-15.905c8.023-35.33%2015.905-70.378%2024.35-105.99%2010.135-42.93%2017.314-85.157-14.075-123.865-3.519-4.785-.985-14.92-1.548-22.802zM328.806%20518.404c-23.365%2028.152-47.716%2055.458-69.533%2084.454a171.3%20171.3%200%200%200-16.75%2041.1l.844-.985-12.386%2043.072h-17.876c-15.061-60.385%2030.403-94.87%2059.117-137.097l44.338-42.226z'%20fill='%23484F5E'/%3e%3cpath%20d='m327.258%20784.011-37.582-17.454v-78.964l48.138%206.193z'%20fill='%23D55375'/%3e%3cpath%20d='m823.704%20641.284-27.025%207.742-6.897%2037.863h-18.72c-3.52-23.928%2011.4-55.176-26.463-65.17l-25.195-40.96%2012.527-16.187a86.565%2086.565%200%200%200%2091.35%2059.259zm-454.079%2022.662V644.1l12.246-12.95c8.445%201.267%2020.41%206.897%2024.773%203.237%2020.55-17.031%2038.99-36.455%2058.132-55.176l20.973%201.548a198.184%20198.184%200%200%201-105.708%2094.87z'%20fill='%23484F5E'/%3e%3cpath%20d='m199.029%20843.692%2034.485%2014.075-26.321%2070.378h-33.5z'%20fill='%23CAE7AF'/%3e%3cpath%20d='m230.98%20686.326%2012.387-43.071c2.675%2031.67%2031.53%2056.302%2022.24%2091.35-1.267%204.786-2.252%209.854-3.66%2016.47l-30.966-6.335z'%20fill='%23F5F5F6'/%3e%3cpath%20d='m763.18%20810.473-44.058%2067.704-11.964-12.528%2050.39-78.4z'%20fill='%23484F5E'/%3e%3cpath%20d='M212.682%20792.738c17.454%200%2040.538-9.15%2038.427%2030.122h-45.605z'%20fill='%23CDEAB1'/%3e%3cpath%20d='m598.917%20957.985-5.349-4.645h5.067z'%20fill='%23484F5E'/%3e%3cpath%20d='M464.495%20579.211c-19.143%2018.72-37.582%2038.145-58.132%2055.176-4.364%203.66-16.328-1.97-24.773-3.237l-17.173-69.111a165.67%20165.67%200%200%201%20100.078%2017.172z'%20fill='%23AED4EF'/%3e%3cpath%20d='m364.417%20562.039%2017.173%2069.111-12.246%2012.95Q354%20594.976%20338.377%20545.57c-2.815-9.149-6.334-18.157-9.571-27.306l-12.246-11.542%2037.441-30.967z'%20fill='%23353947'/%3e%3cpath%20d='M600.606%20602.013v31.67l-62.214-79.245-31.67%204.926%2031.388-50.39z'%20fill='%23484F5E'/%3e%3cpath%20d='M453.797%20517.278c-10.838%2021.255-25.617%2028.152-45.745%2011.542-16.891-14.075-24.633-31.529-12.105-50.25s30.121-20.41%2047.294-3.378c-23.507.986-34.767%2011.542-29.137%2039.412l39.693%203.097z'%20fill='%23AED4EF'/%3e%3cpath%20d='m731.931%20564.572-12.809%2015.624c-12.95-35.752-11.12-68.407%2019.847-95.15-2.111%2026.602-4.363%2053.064-7.038%2079.526z'%20fill='%23353947'/%3e%3cpath%20d='M506.722%20559.787c5.348%2019.002-4.364%2023.084-20.691%2020.69-6.194-19.846.985-26.32%2020.69-20.69z'%20fill='%23484F5E'/%3e%3cpath%20d='M453.797%20485.749c15.202%2010.416%2014.076%2020.973%200%2031.53v-31.812zm-10.556-10.557%2010.556%2010.557-10.556-10.557z'%20fill='%23AED4EF'/%3e%3cpath%20d='m442.818%20663.524%20151.313%2022.099c17.313%2034.062-12.105%2030.121-18.157%2036.596a696.602%20696.602%200%200%201-18.58%2080.09%2048.56%2048.56%200%200%201-52.784%2034.908c-25.758-2.675-32.514-23.647-38.426-44.057a96.84%2096.84%200%200%201-3.237-31.107c1.266-26.321%200-51.235-19.566-71.926-3.378-2.956-.563-12.387-.563-26.603zm66.297%20153.987c41.523-26.462%2042.226-60.384%2034.766-98.53l-55.317-10.274c-.422%2038.707-15.202%2075.163%2020.55%20108.804zm198.043%2048.138%2011.964%2012.528c-9.57%209.008-11.964%2030.685-33.359%2019.002z'%20fill='%23353947'/%3e%3cpath%20d='M686.186%20896.757c9.571%2014.075%202.955%2019.846-10.98%2021.817zm165.81-348.935-71.645%2040.679c3.66-33.36%206.334-57.429%2010.276-93.18z'%20fill='%23353947'/%3e%3cpath%20d='m884.792%20611.726-29.84%2020.69-1.408-16.89%2021.536-16.75z'%20fill='%23484F5E'%20data-spm-anchor-id='a313x.search_index.0.i4.dc0f3a810XA6r8'%20class='selected'/%3e%3cpath%20d='m853.544%20615.526%201.408%2016.89-31.248%208.868v-17.453zm31.248-3.8-9.712-12.95%2012.105%202.674z'%20fill='%23353947'/%3e%3cpath%20d='m443.522%20474.91%2010.557%2010.557v31.952l-39.693-3.097c-6.194-27.87%205.63-38.426%2029.136-39.411z'%20fill='%23F5F5F6'/%3e%3cpath%20d='M509.115%20817.51c-35.753-33.64-20.973-70.377-20.55-108.803l55.316%2010.275c7.883%2038.145%206.757%2072.067-34.766%2098.529z'%20fill='%23E25679'/%3e%3c/svg%3e"),
         alt: ""
-      }, null, 8, bg), r.value ? (vue.openBlock(), vue.createElementBlock("span", wg, [ vue.createTextVNode(vue.toDisplayString(s.value), 1), vue.createElementVNode("small", null, "/" + vue.toDisplayString(r.value), 1) ])) : vue.createCommentVNode("", true), l.value ? (vue.openBlock(), 
-      vue.createElementBlock("span", xg, vue.toDisplayString(l.value), 1)) : vue.createCommentVNode("", true) ], 14, yg) ]));
+      }, null, 8, kg), r.value ? (vue.openBlock(), vue.createElementBlock("span", qg, [ vue.createTextVNode(vue.toDisplayString(s.value), 1), vue.createElementVNode("small", null, "/" + vue.toDisplayString(r.value), 1) ])) : vue.createCommentVNode("", true), l.value ? (vue.openBlock(), 
+      vue.createElementBlock("span", Ag, vue.toDisplayString(l.value), 1)) : vue.createCommentVNode("", true) ], 14, xg) ]));
     }
-  }), qg = {
+  }), Cg = {
     class: "ai-workbench"
-  }, Ag = {
+  }, Sg = {
     class: "ai-tabs",
     role: "tablist",
     "aria-label": "搜题方式"
-  }, _g = [ "aria-selected", "onClick" ], Cg = vue.createElementVNode("span", {
+  }, Tg = [ "aria-selected", "onClick" ], Ig = vue.createElementVNode("span", {
     class: "ai-tabs-spacer"
-  }, null, -1), Sg = [ "title" ], Tg = vue.createElementVNode("i", {
+  }, null, -1), Eg = [ "title" ], Ug = vue.createElementVNode("i", {
     "aria-hidden": "true"
-  }, null, -1), Ig = {
+  }, null, -1), Pg = {
     class: "ai-split"
-  }, Eg = {
+  }, $g = {
     class: "ai-input"
-  }, Ug = vue.createElementVNode("label", {
+  }, Lg = vue.createElementVNode("label", {
     class: "ai-field-label",
     for: "aah-ai-input"
-  }, "题目", -1), Pg = [ "placeholder" ], $g = {
+  }, "题目", -1), Mg = [ "placeholder" ], Og = {
     class: "ai-command-row"
-  }, Lg = [ "disabled" ], Mg = {
+  }, Hg = [ "disabled" ], zg = {
     key: 0,
     class: "ai-field-hint"
-  }, Og = {
+  }, jg = {
     key: 1,
     class: "ai-service-details"
-  }, Hg = vue.createElementVNode("summary", null, "服务说明", -1), jg = [ "innerHTML" ], zg = {
+  }, Ng = vue.createElementVNode("summary", null, "服务说明", -1), Dg = [ "innerHTML" ], Rg = {
     class: "ai-result",
     "aria-live": "polite"
-  }, Ng = {
+  }, Fg = {
     class: "ai-result-head"
-  }, Dg = {
+  }, Bg = {
     class: "aah-section-title"
-  }, Rg = {
+  }, Gg = {
     class: "ai-result-note"
-  }, Fg = vue.createElementVNode("span", {
+  }, Kg = vue.createElementVNode("span", {
     class: "ai-tabs-spacer"
-  }, null, -1), Bg = {
+  }, null, -1), Vg = {
     key: 0,
     class: "ai-placeholder is-loading"
-  }, Kg = [ "innerHTML" ], Gg = {
+  }, Wg = [ "innerHTML" ], Qg = {
     key: 2,
     class: "ai-placeholder"
-  }, Vg = {
+  }, Jg = {
     key: 0,
     class: "ai-placeholder is-loading"
-  }, Wg = {
+  }, Zg = {
     key: 1,
     class: "aah-alert aah-alert-warning"
-  }, Qg = [ "innerHTML" ], Jg = {
+  }, Xg = [ "innerHTML" ], Yg = {
     key: 2,
     class: "official-result-list"
-  }, Zg = {
-    class: "official-result-head"
-  }, Xg = {
-    class: "official-result-num"
-  }, Yg = {
-    class: "num"
   }, ev = {
+    class: "official-result-head"
+  }, tv = {
+    class: "official-result-num"
+  }, nv = {
+    class: "num"
+  }, av = {
     class: "aah-tag"
-  }, tv = [ "innerHTML" ], nv = {
+  }, rv = [ "innerHTML" ], iv = {
     key: 0,
     class: "official-options"
-  }, av = {
+  }, sv = {
     class: "ask-option-key"
-  }, rv = [ "innerHTML" ], iv = {
+  }, ov = [ "innerHTML" ], lv = {
     class: "official-answer"
-  }, sv = vue.createElementVNode("span", {
+  }, cv = vue.createElementVNode("span", {
     class: "official-answer-label"
-  }, "参考答案", -1), ov = {
+  }, "参考答案", -1), uv = {
     key: 0,
     class: "ai-result-note"
-  }, lv = {
+  }, pv = {
     key: 3,
     class: "ai-placeholder"
-  }, cv = {
+  }, dv = {
     key: 4,
     class: "ai-placeholder"
-  }, uv = vue.defineComponent({
+  }, hv = vue.defineComponent({
     __name: "Ai",
     setup(e) {
-      const t = _a(), n = ya(), a = wa(), s = vue.ref(""), k = vue.ref("1"), q = vue.ref(""), A = vue.ref([]), _ = vue.ref(false), C = vue.ref(""), S = vue.ref(false), T = vue.ref(false), I = vue.computed((() => "1" === k.value)), E = vue.computed((() => I.value ? t.aiLoading : _.value)), U = vue.computed((() => E.value ? "搜索中..." : "开始搜索")), P = vue.computed((() => t.selectTarget("search"))), $ = vue.computed((() => {
+      const t = Ta(), n = xa(), a = qa(), s = vue.ref(""), k = vue.ref("1"), q = vue.ref(""), A = vue.ref([]), _ = vue.ref(false), C = vue.ref(""), S = vue.ref(false), T = vue.ref(false), I = vue.computed((() => "1" === k.value)), E = vue.computed((() => I.value ? t.aiLoading : _.value)), U = vue.computed((() => E.value ? "搜索中..." : "开始搜索")), P = vue.computed((() => t.selectTarget("search"))), $ = vue.computed((() => {
         var e;
         return null == (e = P.value) ? void 0 : e.config;
       })), M = vue.computed((() => {
@@ -21147,7 +21102,7 @@
         }(t.aiMsg), msg("AI 结果已复制", "success"));
       }, renderSafeQuestionHtml = e => sanitizeDisplayHtml(e, {
         noReferrer: true
-      }), j = [ {
+      }), z = [ {
         label: "AI 检索",
         value: "1",
         key: "ai"
@@ -21157,7 +21112,7 @@
         key: "ask"
       } ];
       return (e, a) => {
-        return vue.openBlock(), vue.createElementBlock("div", qg, [ vue.createElementVNode("div", Ag, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(j, (e => vue.createElementVNode("button", {
+        return vue.openBlock(), vue.createElementBlock("div", Cg, [ vue.createElementVNode("div", Sg, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(z, (e => vue.createElementVNode("button", {
           key: e.value,
           type: "button",
           role: "tab",
@@ -21166,11 +21121,11 @@
           } ]),
           "aria-selected": k.value === e.value,
           onClick: t => k.value = e.value
-        }, vue.toDisplayString(e.label), 11, _g))), 64)), Cg, "1" === k.value ? (vue.openBlock(), vue.createElementBlock("span", {
+        }, vue.toDisplayString(e.label), 11, Tg))), 64)), Ig, "1" === k.value ? (vue.openBlock(), vue.createElementBlock("span", {
           key: 0,
           class: vue.normalizeClass([ "ai-status", `is-${M.value.tone}` ]),
           title: M.value.desc
-        }, [ Tg, vue.createTextVNode(vue.toDisplayString("success" === M.value.tone ? M.value.model : M.value.title), 1) ], 10, Sg)) : vue.createCommentVNode("", true), "1" === k.value ? (vue.openBlock(), 
+        }, [ Ug, vue.createTextVNode(vue.toDisplayString("success" === M.value.tone ? M.value.model : M.value.title), 1) ], 10, Eg)) : vue.createCommentVNode("", true), "1" === k.value ? (vue.openBlock(), 
         vue.createElementBlock("button", {
           key: 1,
           class: "aah-btn aah-btn-plain aah-btn-small",
@@ -21178,30 +21133,30 @@
           onClick: openAiSettings
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:cog-outline"
-        }), vue.createTextVNode("AI 设置 ") ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", Ig, [ vue.createElementVNode("section", Eg, [ Ug, vue.withDirectives(vue.createElementVNode("textarea", {
+        }), vue.createTextVNode("AI 设置 ") ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("div", Pg, [ vue.createElementVNode("section", $g, [ Lg, vue.withDirectives(vue.createElementVNode("textarea", {
           id: "aah-ai-input",
           "onUpdate:modelValue": a[0] || (a[0] = e => s.value = e),
           class: "ai-textarea",
           placeholder: "1" === k.value ? "粘贴题干和选项，AI 会给出答案和解析" : "输入题干、关键句或整道题，在官方题库里找相似题",
           rows: "7"
-        }, null, 8, Pg), [ [ vue.vModelText, s.value ] ]), vue.createElementVNode("div", $g, [ vue.createElementVNode("button", {
+        }, null, 8, Mg), [ [ vue.vModelText, s.value ] ]), vue.createElementVNode("div", Og, [ vue.createElementVNode("button", {
           class: "aah-btn aah-btn-primary",
           type: "button",
           disabled: E.value,
           onClick: search
         }, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:magnify"
-        }), vue.createElementVNode("span", null, vue.toDisplayString(U.value), 1) ], 8, Lg), "1" === k.value ? (vue.openBlock(), vue.createElementBlock("button", {
+        }), vue.createElementVNode("span", null, vue.toDisplayString(U.value), 1) ], 8, Hg), "1" === k.value ? (vue.openBlock(), vue.createElementBlock("button", {
           key: 0,
           class: "aah-btn aah-btn-plain",
           type: "button",
           onClick: clearAiResult
         }, vue.toDisplayString(vue.unref(t).aiLoading ? "停止并清空" : "清空"), 1)) : vue.createCommentVNode("", true) ]), "2" === k.value ? (vue.openBlock(), 
-        vue.createElementBlock("p", Mg, "模糊匹配，最多返回 6 道相似题；搜到结果时按次扣积分，没搜到不扣。")) : vue.createCommentVNode("", true), "1" === k.value ? (vue.openBlock(), 
-        vue.createElementBlock("details", Og, [ Hg, vue.createElementVNode("div", {
+        vue.createElementBlock("p", zg, "模糊匹配，最多返回 6 道相似题；搜到结果时按次扣积分，没搜到不扣。")) : vue.createCommentVNode("", true), "1" === k.value ? (vue.openBlock(), 
+        vue.createElementBlock("details", jg, [ Ng, vue.createElementVNode("div", {
           class: "copyright-content",
           innerHTML: vue.unref(createSafeMarkdownHtml)(O.value)
-        }, null, 8, jg) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("section", zg, [ vue.createElementVNode("header", Ng, [ vue.createElementVNode("h3", Dg, vue.toDisplayString("1" === k.value ? "AI 解答" : "相似题目"), 1), vue.createElementVNode("span", Rg, vue.toDisplayString("1" === k.value ? "仅供参考，请结合题目自行核对" : "按相似度排序，请核对是否为同一道题"), 1), Fg, "1" === k.value && vue.unref(t).aiMsg ? (vue.openBlock(), 
+        }, null, 8, Dg) ])) : vue.createCommentVNode("", true) ]), vue.createElementVNode("section", Rg, [ vue.createElementVNode("header", Fg, [ vue.createElementVNode("h3", Bg, vue.toDisplayString("1" === k.value ? "AI 解答" : "相似题目"), 1), vue.createElementVNode("span", Gg, vue.toDisplayString("1" === k.value ? "仅供参考，请结合题目自行核对" : "按相似度排序，请核对是否为同一道题"), 1), Kg, "1" === k.value && vue.unref(t).aiMsg ? (vue.openBlock(), 
         vue.createElementBlock("button", {
           key: 0,
           class: "aah-btn aah-btn-small",
@@ -21211,95 +21166,95 @@
           icon: "mdi:content-copy"
         }), vue.createTextVNode("复制 ") ])) : vue.createCommentVNode("", true) ]), "1" === k.value ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
           key: 0
-        }, [ vue.unref(t).aiLoading && !vue.unref(t).aiMsg ? (vue.openBlock(), vue.createElementBlock("p", Bg, "AI 正在生成…")) : vue.unref(t).aiMsg ? (vue.openBlock(), 
+        }, [ vue.unref(t).aiLoading && !vue.unref(t).aiMsg ? (vue.openBlock(), vue.createElementBlock("p", Vg, "AI 正在生成…")) : vue.unref(t).aiMsg ? (vue.openBlock(), 
         vue.createElementBlock("div", {
           key: 1,
           innerHTML: vue.unref(t).currentAiMd(),
           class: "markdown-body ai-markdown"
-        }, null, 8, Kg)) : (vue.openBlock(), vue.createElementBlock("p", Gg, "输入题目后点「" + vue.toDisplayString(U.value) + "」，解答会显示在这里。", 1)) ], 64)) : (vue.openBlock(), 
+        }, null, 8, Wg)) : (vue.openBlock(), vue.createElementBlock("p", Qg, "输入题目后点「" + vue.toDisplayString(U.value) + "」，解答会显示在这里。", 1)) ], 64)) : (vue.openBlock(), 
         vue.createElementBlock(vue.Fragment, {
           key: 1
-        }, [ _.value ? (vue.openBlock(), vue.createElementBlock("p", Vg, "搜索中…")) : vue.createCommentVNode("", true), C.value ? (vue.openBlock(), vue.createElementBlock("div", Wg, [ vue.createVNode(vue.unref(vue$1.Icon), {
+        }, [ _.value ? (vue.openBlock(), vue.createElementBlock("p", Jg, "搜索中…")) : vue.createCommentVNode("", true), C.value ? (vue.openBlock(), vue.createElementBlock("div", Zg, [ vue.createVNode(vue.unref(vue$1.Icon), {
           icon: "mdi:alert-outline"
         }), vue.createElementVNode("span", {
           innerHTML: (r = C.value, sanitizeDisplayHtml(r))
-        }, null, 8, Qg), T.value ? (vue.openBlock(), vue.createElementBlock("button", {
+        }, null, 8, Xg), T.value ? (vue.openBlock(), vue.createElementBlock("button", {
           key: 0,
           class: "aah-btn aah-btn-small aah-btn-primary",
           type: "button",
           onClick: a[1] || (a[1] = e => {
             vue.unref(n).closeSearch(), vue.unref(n).setPage("settings", "account");
           })
-        }, " 去登录 ")) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true), A.value.length ? (vue.openBlock(), vue.createElementBlock("ol", Jg, [ (vue.openBlock(true), 
+        }, " 去登录 ")) : vue.createCommentVNode("", true) ])) : vue.createCommentVNode("", true), A.value.length ? (vue.openBlock(), vue.createElementBlock("ol", Yg, [ (vue.openBlock(true), 
         vue.createElementBlock(vue.Fragment, null, vue.renderList(A.value, ((e, t) => {
           return vue.openBlock(), vue.createElementBlock("li", {
             key: `official-${t}`,
             class: "official-result-item"
-          }, [ vue.createElementVNode("div", Zg, [ vue.createElementVNode("span", Xg, [ vue.createTextVNode("相似题 "), vue.createElementVNode("span", Yg, vue.toDisplayString(t + 1), 1) ]), vue.createElementVNode("span", ev, vue.toDisplayString((n = e.type, 
+          }, [ vue.createElementVNode("div", ev, [ vue.createElementVNode("span", tv, [ vue.createTextVNode("相似题 "), vue.createElementVNode("span", nv, vue.toDisplayString(t + 1), 1) ]), vue.createElementVNode("span", av, vue.toDisplayString((n = e.type, 
           H[String(n)] || "其它题型")), 1) ]), vue.createElementVNode("div", {
             class: "official-question",
             innerHTML: renderSafeQuestionHtml(e.question)
-          }, null, 8, tv), e.options && e.options.length ? (vue.openBlock(), vue.createElementBlock("ul", nv, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((e, n) => (vue.openBlock(), 
+          }, null, 8, rv), e.options && e.options.length ? (vue.openBlock(), vue.createElementBlock("ul", iv, [ (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(e.options, ((e, n) => (vue.openBlock(), 
           vue.createElementBlock("li", {
             key: `opt-${t}-${n}`
-          }, [ vue.createElementVNode("span", av, vue.toDisplayString(String.fromCharCode(65 + n)), 1), vue.createElementVNode("span", {
+          }, [ vue.createElementVNode("span", sv, vue.toDisplayString(String.fromCharCode(65 + n)), 1), vue.createElementVNode("span", {
             innerHTML: renderSafeQuestionHtml(e)
-          }, null, 8, rv) ])))), 128)) ])) : vue.createCommentVNode("", true), vue.createElementVNode("div", iv, [ sv, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(formatAnswer(e.answer), ((e, n) => (vue.openBlock(), 
+          }, null, 8, ov) ])))), 128)) ])) : vue.createCommentVNode("", true), vue.createElementVNode("div", lv, [ cv, (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(formatAnswer(e.answer), ((e, n) => (vue.openBlock(), 
           vue.createElementBlock("span", {
             key: `answer-${t}-${n}`,
             class: "lib-answer-chip"
-          }, vue.toDisplayString(e), 1)))), 128)), formatAnswer(e.answer).length ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock("span", ov, "暂无答案信息")) ]) ]);
+          }, vue.toDisplayString(e), 1)))), 128)), formatAnswer(e.answer).length ? vue.createCommentVNode("", true) : (vue.openBlock(), vue.createElementBlock("span", uv, "暂无答案信息")) ]) ]);
           var n;
         })), 128)) ])) : !S.value || C.value || _.value ? C.value || _.value ? vue.createCommentVNode("", true) : (vue.openBlock(), 
-        vue.createElementBlock("p", cv, "输入题干或关键句后点「" + vue.toDisplayString(U.value) + "」，在官方题库里找相似题。", 1)) : (vue.openBlock(), vue.createElementBlock("p", lv, "没有找到相似的题，试试换个说法，或只输入题干里最有区分度的一句。")) ], 64)) ]) ]) ]);
+        vue.createElementBlock("p", dv, "输入题干或关键句后点「" + vue.toDisplayString(U.value) + "」，在官方题库里找相似题。", 1)) : (vue.openBlock(), vue.createElementBlock("p", pv, "没有找到相似的题，试试换个说法，或只输入题干里最有区分度的一句。")) ], 64)) ]) ]) ]);
         var r;
       };
     }
-  }), pv = {
+  }), mv = {
     class: "search-sheet",
     role: "dialog",
     "aria-label": "搜题"
-  }, dv = {
+  }, fv = {
     class: "search-sheet-head"
-  }, hv = vue.createElementVNode("h2", null, "搜题", -1), mv = vue.createElementVNode("span", {
+  }, gv = vue.createElementVNode("h2", null, "搜题", -1), vv = vue.createElementVNode("span", {
     class: "search-sheet-hint"
-  }, "不影响正在进行的答题，按 Esc 关闭", -1), fv = {
+  }, "不影响正在进行的答题，按 Esc 关闭", -1), yv = {
     class: "search-sheet-body scroll"
-  }, gv = vue.defineComponent({
+  }, wv = vue.defineComponent({
     __name: "SearchSheet",
     setup(e) {
-      const t = ya(), onKeydown = e => {
+      const t = xa(), onKeydown = e => {
         "Escape" === e.key && t.closeSearch();
       };
       return vue.onMounted((() => document.addEventListener("keydown", onKeydown))), vue.onBeforeUnmount((() => document.removeEventListener("keydown", onKeydown))), 
-      (e, n) => (vue.openBlock(), vue.createElementBlock("section", pv, [ vue.createElementVNode("header", dv, [ hv, mv, vue.createElementVNode("button", {
+      (e, n) => (vue.openBlock(), vue.createElementBlock("section", mv, [ vue.createElementVNode("header", fv, [ gv, vv, vue.createElementVNode("button", {
         type: "button",
         class: "aah-btn aah-btn-plain aah-btn-icon",
         "aria-label": "关闭搜题",
         onClick: n[0] || (n[0] = e => vue.unref(t).closeSearch())
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:close"
-      }) ]) ]), vue.createElementVNode("div", fv, [ vue.createVNode(uv) ]) ]));
+      }) ]) ]), vue.createElementVNode("div", yv, [ vue.createVNode(hv) ]) ]));
     }
-  }), vv = [ "aria-describedby" ], yv = {
+  }), bv = [ "aria-describedby" ], xv = {
     id: "aah-confirm-title"
-  }, bv = {
+  }, kv = {
     key: 0,
     id: "aah-confirm-msg"
-  }, wv = {
+  }, qv = {
     class: "confirm-actions"
-  }, xv = vue.defineComponent({
+  }, Av = vue.defineComponent({
     __name: "ConfirmDialog",
     setup(e) {
       const t = vue.ref(null), a = vue.ref(null);
-      vue.watch((() => ol.open), (async e => {
+      vue.watch((() => ul.open), (async e => {
         var r;
-        e && (await vue.nextTick(), null == (r = ol.danger ? t.value : a.value) || r.focus());
+        e && (await vue.nextTick(), null == (r = ul.danger ? t.value : a.value) || r.focus());
       }));
       const onKeydown = e => {
         "Escape" === e.key && (e.stopPropagation(), settleConfirm(false));
       };
-      return (e, n) => vue.unref(ol).open ? (vue.openBlock(), vue.createElementBlock("div", {
+      return (e, n) => vue.unref(ul).open ? (vue.openBlock(), vue.createElementBlock("div", {
         key: 0,
         class: "confirm-layer",
         onKeydown: onKeydown,
@@ -21309,8 +21264,8 @@
         role: "alertdialog",
         "aria-modal": "true",
         "aria-labelledby": "aah-confirm-title",
-        "aria-describedby": vue.unref(ol).message ? "aah-confirm-msg" : void 0
-      }, [ vue.createElementVNode("h2", yv, vue.toDisplayString(vue.unref(ol).title), 1), vue.unref(ol).message ? (vue.openBlock(), vue.createElementBlock("p", bv, vue.toDisplayString(vue.unref(ol).message), 1)) : vue.createCommentVNode("", true), vue.createElementVNode("div", wv, [ vue.createElementVNode("button", {
+        "aria-describedby": vue.unref(ul).message ? "aah-confirm-msg" : void 0
+      }, [ vue.createElementVNode("h2", xv, vue.toDisplayString(vue.unref(ul).title), 1), vue.unref(ul).message ? (vue.openBlock(), vue.createElementBlock("p", kv, vue.toDisplayString(vue.unref(ul).message), 1)) : vue.createCommentVNode("", true), vue.createElementVNode("div", qv, [ vue.createElementVNode("button", {
         ref_key: "cancelRef",
         ref: t,
         type: "button",
@@ -21320,14 +21275,14 @@
         ref_key: "okRef",
         ref: a,
         type: "button",
-        class: vue.normalizeClass([ "aah-btn", vue.unref(ol).danger ? "aah-btn-danger-solid" : "aah-btn-primary" ]),
+        class: vue.normalizeClass([ "aah-btn", vue.unref(ul).danger ? "aah-btn-danger-solid" : "aah-btn-primary" ]),
         onClick: n[1] || (n[1] = e => vue.unref(settleConfirm)(true))
-      }, vue.toDisplayString(vue.unref(ol).confirmText), 3) ]) ], 8, vv) ], 32)) : vue.createCommentVNode("", true);
+      }, vue.toDisplayString(vue.unref(ul).confirmText), 3) ]) ], 8, bv) ], 32)) : vue.createCommentVNode("", true);
     }
   });
 
   function useTheme(e) {
-    const t = ya(), n = function() {
+    const t = xa(), n = function() {
       const e = vue.ref(false);
       if ("undefined" == typeof window || !window.matchMedia) return {
         isDark: e,
@@ -21362,47 +21317,47 @@
     }));
   }
 
-  const kv = {
+  const _v = {
     class: "el_wrapper",
     style: {
       "z-index": "9999999 !important"
     }
-  }, qv = [ "aria-label" ], Av = {
+  }, Cv = [ "aria-label" ], Sv = {
     class: "panel-brand"
-  }, _v = [ "src" ], Cv = {
+  }, Tv = [ "src" ], Iv = {
     class: "panel-name"
-  }, Sv = {
+  }, Ev = {
     class: "panel-version num"
-  }, Tv = vue.createElementVNode("span", {
+  }, Uv = vue.createElementVNode("span", {
     class: "panel-spacer"
-  }, null, -1), Iv = {
+  }, null, -1), Pv = {
     class: "panel-actions"
-  }, Ev = [ "aria-pressed" ], Uv = vue.createElementVNode("span", {
+  }, $v = [ "aria-pressed" ], Lv = vue.createElementVNode("span", {
     class: "panel-tool-label"
-  }, "搜题", -1), Pv = vue.createElementVNode("kbd", {
+  }, "搜题", -1), Mv = vue.createElementVNode("kbd", {
     class: "panel-kbd"
-  }, "/", -1), $v = [ "src" ], Lv = {
+  }, "/", -1), Ov = [ "src" ], Hv = {
     class: "panel-account-name"
-  }, Mv = {
+  }, zv = {
     class: "panel-account-score num"
-  }, Ov = vue.createElementVNode("span", {
+  }, jv = vue.createElementVNode("span", {
     class: "panel-account-name"
-  }, "登录", -1), Hv = [ "title", "aria-label" ], jv = [ "title" ], zv = {
+  }, "登录", -1), Nv = [ "title", "aria-label" ], Dv = [ "title" ], Rv = {
     class: "panel-nav",
     role: "tablist",
     "aria-label": "面板分区"
-  }, Nv = [ "aria-selected", "onClick" ], Dv = {
+  }, Fv = [ "aria-selected", "onClick" ], Bv = {
     key: 0,
     class: "panel-nav-count num"
-  }, Rv = {
+  }, Gv = {
     key: 1,
     class: "panel-nav-count num"
-  }, Fv = {
+  }, Kv = {
     class: "panel-body"
-  }, Bv = vue.defineComponent({
+  }, Vv = vue.defineComponent({
     __name: "App",
     setup(e) {
-      const t = ya(), n = Ta(), a = il(), s = wa(), y = _a();
+      const t = xa(), n = Ua(), a = ll(), s = qa(), y = Ta();
       y.loadCatalog(), t.app.showFloat = t.app.defaultShowFloat;
       const q = vue.ref(null), A = vue.ref(null);
       useTheme(A);
@@ -21480,9 +21435,9 @@
         user: s,
         ai: y
       };
-      var j;
-      j = H, et = {
-        ...j
+      var z;
+      z = H, at = {
+        ...z
       };
       const onToggleHotkey = e => {
         if (!t.app.hotkeyEnabled) return;
@@ -21508,8 +21463,8 @@
         t.openSearch());
       };
       document.addEventListener("keydown", onSearchKey);
-      const z = vue.ref(null), N = vue.computed((() => ({
-        width: `min(${z.value ?? t.app.dialogWidth}px, calc(100vw - 32px))`,
+      const j = vue.ref(null), N = vue.computed((() => ({
+        width: `min(${j.value ?? t.app.dialogWidth}px, calc(100vw - 32px))`,
         top: O.top,
         left: O.left,
         transform: O.useTransform ? "translateX(-50%)" : "none"
@@ -21523,11 +21478,11 @@
         if (!D.resizing) return;
         const t = e.clientX - D.startX, n = O.useTransform ? 2 : 1;
         F = Math.max(480, Math.min(1200, Math.round(D.startWidth + t * n))), R || (R = requestAnimationFrame((() => {
-          R = 0, z.value = F;
+          R = 0, j.value = F;
         })));
       }, stopResize = () => {
-        D.resizing && (D.resizing = false, R && cancelAnimationFrame(R), R = 0, null !== z.value && t.setDialogWidth(z.value), 
-        z.value = null, window.removeEventListener("pointermove", handleResizeMove), window.removeEventListener("pointerup", stopResize));
+        D.resizing && (D.resizing = false, R && cancelAnimationFrame(R), R = 0, null !== j.value && t.setDialogWidth(j.value), 
+        j.value = null, window.removeEventListener("pointermove", handleResizeMove), window.removeEventListener("pointerup", stopResize));
       }, startResize = e => {
         e.preventDefault(), e.stopPropagation(), D.resizing = true, D.startX = e.clientX, 
         D.startWidth = t.app.dialogWidth, F = D.startWidth, window.addEventListener("pointermove", handleResizeMove), 
@@ -21555,11 +21510,11 @@
         e ? (O.top = "12vh", O.left = "50%", O.useTransform = true) : stopDrag();
       })), vue.onBeforeUnmount((() => {
         var e;
-        (e = H) && et.app !== e.app && et.ask !== e.ask && et.ai !== e.ai || (et = {}), 
+        (e = H) && at.app !== e.app && at.ask !== e.ask && at.ai !== e.ai || (at = {}), 
         document.removeEventListener("keydown", onToggleHotkey), document.removeEventListener("keydown", onSearchKey), 
         window.removeEventListener("pointermove", handleDragMove), window.removeEventListener("pointerup", stopDrag), 
         window.removeEventListener("pointermove", handleResizeMove), window.removeEventListener("pointerup", stopResize);
-      })), updateFn(), (e, a) => (vue.openBlock(), vue.createElementBlock("div", kv, [ vue.createElementVNode("div", {
+      })), updateFn(), (e, a) => (vue.openBlock(), vue.createElementBlock("div", _v, [ vue.createElementVNode("div", {
         ref_key: "wrapperRef",
         ref: A,
         class: "floating-wrapper"
@@ -21569,25 +21524,25 @@
         ref_key: "floatRef",
         ref: q,
         role: "dialog",
-        "aria-label": vue.unref(it).script.name
+        "aria-label": vue.unref(lt).script.name
       }, [ vue.createElementVNode("header", {
         class: "panel-head",
         onPointerdown: startDrag
-      }, [ vue.createElementVNode("div", Av, [ vue.createElementVNode("img", {
-        src: vue.unref(it).script.icon,
+      }, [ vue.createElementVNode("div", Sv, [ vue.createElementVNode("img", {
+        src: vue.unref(lt).script.icon,
         alt: "",
         width: "18",
         height: "18"
-      }, null, 8, _v), vue.createElementVNode("span", Cv, vue.toDisplayString(vue.unref(it).script.name), 1), vue.createElementVNode("span", Sv, "v" + vue.toDisplayString(vue.unref(it).script.version), 1) ]), vue.createElementVNode("button", {
+      }, null, 8, Tv), vue.createElementVNode("span", Iv, vue.toDisplayString(vue.unref(lt).script.name), 1), vue.createElementVNode("span", Ev, "v" + vue.toDisplayString(vue.unref(lt).script.version), 1) ]), vue.createElementVNode("button", {
         type: "button",
         class: vue.normalizeClass([ "panel-status num", `is-${T.value.tone}` ]),
         title: "回到答题",
         onClick: a[0] || (a[0] = e => switchArea("ask"))
-      }, [ T.value.mark ? (vue.openBlock(), vue.createBlock(vr, {
+      }, [ T.value.mark ? (vue.openBlock(), vue.createBlock(br, {
         key: 0,
         mark: T.value.mark,
         size: 12
-      }, null, 8, [ "mark" ])) : vue.createCommentVNode("", true), vue.createTextVNode(" " + vue.toDisplayString(T.value.text), 1) ], 2), Tv, vue.createElementVNode("div", Iv, [ vue.createElementVNode("button", {
+      }, null, 8, [ "mark" ])) : vue.createCommentVNode("", true), vue.createTextVNode(" " + vue.toDisplayString(T.value.text), 1) ], 2), Uv, vue.createElementVNode("div", Pv, [ vue.createElementVNode("button", {
         type: "button",
         class: vue.normalizeClass([ "panel-tool", {
           "is-on": vue.unref(t).searchOpen
@@ -21596,7 +21551,7 @@
         onClick: a[1] || (a[1] = e => vue.unref(t).searchOpen ? vue.unref(t).closeSearch() : vue.unref(t).openSearch())
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:magnify"
-      }), Uv, Pv ], 10, Ev), vue.createElementVNode("button", {
+      }), Lv, Mv ], 10, $v), vue.createElementVNode("button", {
         type: "button",
         class: "panel-account",
         onClick: openAccount
@@ -21607,17 +21562,17 @@
         src: vue.unref(s).avatar,
         alt: "",
         class: "panel-avatar"
-      }, null, 8, $v)) : (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
+      }, null, 8, Ov)) : (vue.openBlock(), vue.createBlock(vue.unref(vue$1.Icon), {
         key: 1,
         icon: "mdi:account-circle",
         class: "panel-avatar"
-      })), vue.createElementVNode("span", Lv, vue.toDisplayString(vue.unref(s).nickname), 1), vue.createElementVNode("span", Mv, vue.toDisplayString(vue.unref(s).score) + " 分", 1) ], 64)) : (vue.openBlock(), 
+      })), vue.createElementVNode("span", Hv, vue.toDisplayString(vue.unref(s).nickname), 1), vue.createElementVNode("span", zv, vue.toDisplayString(vue.unref(s).score) + " 分", 1) ], 64)) : (vue.openBlock(), 
       vue.createElementBlock(vue.Fragment, {
         key: 1
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:account-circle-outline",
         class: "panel-avatar"
-      }), Ov ], 64)) ]), vue.createElementVNode("button", {
+      }), jv ], 64)) ]), vue.createElementVNode("button", {
         type: "button",
         class: "panel-icon-btn",
         title: $[vue.unref(t).app.theme].label,
@@ -21625,7 +21580,7 @@
         onClick: cycleTheme
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: $[vue.unref(t).app.theme].icon
-      }, null, 8, [ "icon" ]) ], 8, Hv), vue.createElementVNode("button", {
+      }, null, 8, [ "icon" ]) ], 8, Nv), vue.createElementVNode("button", {
         type: "button",
         class: "panel-icon-btn",
         title: vue.unref(t).app.hotkeyEnabled ? `收起面板（${vue.unref(t).app.hotkey}）` : "收起面板",
@@ -21633,7 +21588,7 @@
         onClick: a[2] || (a[2] = e => vue.unref(t).app.showFloat = false)
       }, [ vue.createVNode(vue.unref(vue$1.Icon), {
         icon: "mdi:minus"
-      }) ], 8, jv) ]) ], 32), vue.createVNode(pg), vue.createVNode(fg), vue.createElementVNode("nav", zv, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(S, (e => vue.createElementVNode("button", {
+      }) ], 8, Dv) ]) ], 32), vue.createVNode(mg), vue.createVNode(yg), vue.createElementVNode("nav", Rv, [ (vue.openBlock(), vue.createElementBlock(vue.Fragment, null, vue.renderList(S, (e => vue.createElementVNode("button", {
         key: e.key,
         type: "button",
         role: "tab",
@@ -21643,26 +21598,26 @@
         "aria-selected": vue.unref(t).page === e.key,
         onClick: t => switchArea(e.key)
       }, [ vue.createTextVNode(vue.toDisplayString(e.label) + " ", 1), "ask" === e.key && vue.unref(n).questionList.length ? (vue.openBlock(), 
-      vue.createElementBlock("span", Dv, vue.toDisplayString(vue.unref(_).tally.done) + "/" + vue.toDisplayString(vue.unref(n).questionList.length), 1)) : "library" === e.key ? (vue.openBlock(), 
-      vue.createElementBlock("span", Rv, vue.toDisplayString(vue.unref(I).toLocaleString()), 1)) : vue.createCommentVNode("", true) ], 10, Nv))), 64)) ]), vue.createElementVNode("div", Fv, [ "ask" === vue.unref(t).page ? (vue.openBlock(), 
-      vue.createBlock(as, {
+      vue.createElementBlock("span", Bv, vue.toDisplayString(vue.unref(_).tally.done) + "/" + vue.toDisplayString(vue.unref(n).questionList.length), 1)) : "library" === e.key ? (vue.openBlock(), 
+      vue.createElementBlock("span", Gv, vue.toDisplayString(vue.unref(I).toLocaleString()), 1)) : vue.createCommentVNode("", true) ], 10, Fv))), 64)) ]), vue.createElementVNode("div", Kv, [ "ask" === vue.unref(t).page ? (vue.openBlock(), 
+      vue.createBlock(ss, {
         key: 0
-      })) : "library" === vue.unref(t).page ? (vue.openBlock(), vue.createBlock(Wl, {
+      })) : "library" === vue.unref(t).page ? (vue.openBlock(), vue.createBlock(Zl, {
         key: 1
-      })) : (vue.openBlock(), vue.createBlock(sg, {
+      })) : (vue.openBlock(), vue.createBlock(cg, {
         key: 2
-      })), vue.unref(t).searchOpen ? (vue.openBlock(), vue.createBlock(gv, {
+      })), vue.unref(t).searchOpen ? (vue.openBlock(), vue.createBlock(wv, {
         key: 3
-      })) : vue.createCommentVNode("", true) ]), vue.createVNode(xv), vue.createElementVNode("div", {
+      })) : vue.createCommentVNode("", true) ]), vue.createVNode(Av), vue.createElementVNode("div", {
         class: "floating-resize-handle",
         onPointerdown: startResize,
         "aria-label": "拖动以调整面板宽度",
         role: "separator"
-      }, null, 32) ], 12, qv), [ [ vue.vShow, vue.unref(t).app.showFloat ] ]), vue.withDirectives(vue.createVNode(kg, null, null, 512), [ [ vue.vShow, !vue.unref(t).app.showFloat ] ]) ], 512) ]));
+      }, null, 32) ], 12, Cv), [ [ vue.vShow, vue.unref(t).app.showFloat ] ]), vue.withDirectives(vue.createVNode(_g, null, null, 512), [ [ vue.vShow, !vue.unref(t).app.showFloat ] ]) ], 512) ]));
     }
-  }), Kv = [ '.floating-wrapper{--c-primary: #1672b8;--c-primary-hover: #12659f;--c-primary-active: #0f5789;--c-primary-soft: rgba(22, 114, 184, .09);--c-primary-ring: rgba(22, 114, 184, .28);--c-on-primary: #ffffff;--c-success: #1d8549;--c-success-soft: rgba(29, 133, 73, .1);--c-warning: #a86200;--c-warning-soft: rgba(214, 135, 0, .12);--c-danger: #c93030;--c-danger-soft: rgba(201, 48, 48, .08);--c-info: #1672b8;--c-info-soft: rgba(22, 114, 184, .09);--c-bg-base: #ffffff;--c-bg-surface: #ffffff;--c-bg-subtle: #f6f7f9;--c-bg-hover: #f0f1f4;--c-bg-selected: rgba(22, 114, 184, .08);--c-bg-inverse: #1d2129;--c-text-primary: #1d2129;--c-text-secondary: #4b5260;--c-text-muted: #6b7280;--c-text-disabled: #a9aeb7;--c-text-inverse: #ffffff;--c-border-subtle: #edeef1;--c-border-base: #e1e3e8;--c-border-strong: #c9ccd3;--s-1: 4px;--s-2: 8px;--s-3: 10px;--s-4: 12px;--s-5: 16px;--s-6: 20px;--s-8: 24px;--s-10: 32px;--r-xs: 4px;--r-sm: 6px;--r-md: 8px;--r-lg: 12px;--r-full: 9999px;--shadow-1: none;--shadow-2: 0 1px 2px rgba(20, 24, 33, .06);--shadow-3: 0 8px 24px -6px rgba(20, 24, 33, .16), 0 2px 6px rgba(20, 24, 33, .06);--shadow-4: 0 18px 48px -12px rgba(20, 24, 33, .28), 0 4px 12px rgba(20, 24, 33, .08);--font-xs: 11px;--font-sm: 12px;--font-base: 13px;--font-md: 14px;--font-lg: 15px;--font-xl: 18px;--fw-regular: 400;--fw-medium: 500;--fw-semibold: 600;--font-numeric: tabular-nums;--font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Arial, sans-serif;--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;--row-h: 32px;--control-h: 28px;--control-h-sm: 24px;--ease-out: cubic-bezier(.16, 1, .3, 1);--ease-spring: cubic-bezier(.22, 1, .36, 1);--dur-fast: .12s;--dur-base: .18s;--dur-slow: .26s;--z-base: 1;--z-sticky: 10;--z-overlay: 20;--z-modal: 30;--z-toast: 40;--z-tooltip: 50;color:var(--c-text-primary);color-scheme:light;font-family:var(--font-sans);font-size:var(--font-base);line-height:1.5;text-align:left}.floating-wrapper[data-theme=dark]{color-scheme:dark;--c-primary: #4da3e6;--c-primary-hover: #6cb4eb;--c-primary-active: #3a92d6;--c-primary-soft: rgba(77, 163, 230, .14);--c-primary-ring: rgba(77, 163, 230, .36);--c-on-primary: #08131c;--c-success: #4cc27e;--c-success-soft: rgba(76, 194, 126, .14);--c-warning: #e8a73c;--c-warning-soft: rgba(232, 167, 60, .15);--c-danger: #f0716b;--c-danger-soft: rgba(240, 113, 107, .14);--c-info: #4da3e6;--c-info-soft: rgba(77, 163, 230, .14);--c-bg-base: #18191c;--c-bg-surface: #18191c;--c-bg-subtle: #1f2024;--c-bg-hover: #26282d;--c-bg-selected: rgba(77, 163, 230, .13);--c-bg-inverse: #e6e7ea;--c-text-primary: #e6e7ea;--c-text-secondary: #b4b8c0;--c-text-muted: #8d929b;--c-text-disabled: #565a62;--c-text-inverse: #18191c;--c-border-subtle: #24262a;--c-border-base: #2d3035;--c-border-strong: #3b3f46;--shadow-2: 0 1px 2px rgba(0, 0, 0, .4);--shadow-3: 0 8px 24px -6px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .04);--shadow-4: 0 18px 48px -12px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .06)}.floating-wrapper:not([data-theme]){visibility:hidden}.floating-wrapper,.floating-wrapper *{box-sizing:border-box}:where(.floating-wrapper) :where(button,input,select,textarea){font:inherit;color:inherit}:where(.floating-wrapper) :where(button){cursor:pointer}:where(.floating-wrapper) :where(button:disabled){cursor:not-allowed}.floating-wrapper ::selection{background:var(--c-primary-ring);color:var(--c-text-primary)}.floating-wrapper input,.floating-wrapper textarea{caret-color:var(--c-primary);accent-color:var(--c-primary)}.floating-wrapper :focus-visible{outline:2px solid var(--c-primary-ring);outline-offset:1px}.floating-wrapper a{color:var(--c-primary);text-underline-offset:2px}.custom-scroll,.floating-wrapper .scroll{scrollbar-width:thin;scrollbar-color:var(--c-border-strong) transparent}.custom-scroll::-webkit-scrollbar,.floating-wrapper .scroll::-webkit-scrollbar{width:8px;height:8px}.custom-scroll::-webkit-scrollbar-thumb,.floating-wrapper .scroll::-webkit-scrollbar-thumb{background:var(--c-border-strong);border-radius:8px;border:2px solid transparent;background-clip:content-box}.custom-scroll::-webkit-scrollbar-thumb:hover,.floating-wrapper .scroll::-webkit-scrollbar-thumb:hover{background-color:var(--c-text-muted)}.floating-wrapper *{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.num{font-variant-numeric:tabular-nums}.flex-grow{flex:1}.icon-inline{display:inline-block;width:1em;height:1em;margin-right:6px;vertical-align:middle;position:relative;top:-.05em}.aah-card{background:var(--c-bg-surface);border-radius:var(--r-md);border:1px solid var(--c-border-base);padding:var(--s-4)}.aah-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-sm);border:1px solid var(--c-border-base);background:var(--c-bg-surface);color:var(--c-text-primary);font-size:var(--font-base);font-weight:var(--fw-medium);line-height:1;white-space:nowrap;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.aah-btn:hover:enabled{background:var(--c-bg-hover);border-color:var(--c-border-strong)}.aah-btn:active:enabled{background:var(--c-border-subtle)}.aah-btn:disabled{color:var(--c-text-disabled);background:var(--c-bg-subtle)}.aah-btn svg{flex:none;width:15px;height:15px}.aah-btn-primary{background:var(--c-primary);color:var(--c-on-primary);border-color:var(--c-primary)}.aah-btn-primary:hover:enabled{background:var(--c-primary-hover);border-color:var(--c-primary-hover)}.aah-btn-primary:active:enabled{background:var(--c-primary-active)}.aah-btn-primary:disabled{background:var(--c-primary-soft);border-color:transparent;color:var(--c-text-disabled)}.aah-btn-plain{background:transparent;border-color:transparent;color:var(--c-text-secondary)}.aah-btn-plain:hover:enabled{background:var(--c-bg-hover);border-color:transparent;color:var(--c-text-primary)}.aah-btn-small{height:var(--control-h-sm);padding:0 var(--s-2);font-size:var(--font-sm);border-radius:var(--r-xs)}.aah-btn-icon{width:var(--control-h);padding:0}.aah-btn-small.aah-btn-icon{width:var(--control-h-sm)}.aah-btn-danger{color:var(--c-danger)}.aah-btn-danger:hover:enabled{background:var(--c-danger-soft);border-color:var(--c-danger)}.aah-btn-danger-solid{background:var(--c-danger);border-color:var(--c-danger);color:#fff}.aah-btn-danger-solid:hover:enabled{filter:brightness(.94);background:var(--c-danger);border-color:var(--c-danger)}.aah-tag{display:inline-flex;align-items:center;gap:var(--s-1);height:20px;padding:0 6px;border-radius:var(--r-xs);font-size:var(--font-sm);font-weight:var(--fw-medium);line-height:1;white-space:nowrap;color:var(--c-text-secondary);background:var(--c-bg-subtle);border:1px solid var(--c-border-base)}button.aah-tag:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.aah-tag-primary{background:var(--c-primary-soft);color:var(--c-primary);border-color:transparent}.aah-tag-success{background:var(--c-success-soft);color:var(--c-success);border-color:transparent}.aah-tag-warning{background:var(--c-warning-soft);color:var(--c-warning);border-color:transparent}.aah-tag-danger{background:var(--c-danger-soft);color:var(--c-danger);border-color:transparent}.aah-input,.aah-select{width:100%;min-height:var(--control-h);padding:4px var(--s-3);border-radius:var(--r-sm);border:1px solid var(--c-border-base);background:var(--c-bg-surface);color:var(--c-text-primary);font-size:var(--font-base);transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}.aah-input::placeholder,.floating-wrapper textarea::placeholder,.floating-wrapper input::placeholder{color:var(--c-text-muted)}.aah-input:hover:enabled,.aah-select:hover:enabled{border-color:var(--c-border-strong)}.aah-input:focus,.aah-select:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.aah-input:disabled,.aah-select:disabled{color:var(--c-text-disabled);background:var(--c-bg-subtle)}.aah-input.recording{border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-ring)}.aah-select{cursor:pointer}.aah-alert{display:flex;align-items:flex-start;gap:var(--s-2);padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);font-size:var(--font-sm);line-height:1.6;color:var(--c-text-primary);background:var(--c-bg-subtle)}.aah-alert-info{background:var(--c-info-soft)}.aah-alert-success{background:var(--c-success-soft)}.aah-alert-warning{background:var(--c-warning-soft)}.aah-alert-danger{background:var(--c-danger-soft)}.aah-alert-warning svg{color:var(--c-warning)}.aah-alert-danger svg{color:var(--c-danger)}.aah-alert-info svg{color:var(--c-info)}.aah-section-title{display:flex;align-items:center;gap:6px;margin:0 0 var(--s-2);font-size:var(--font-sm);font-weight:var(--fw-semibold);color:var(--c-text-secondary)}.aah-section-title svg{width:14px;height:14px;color:var(--c-text-muted)}.aah-menu{position:absolute;z-index:var(--z-overlay);min-width:200px;padding:var(--s-1);background:var(--c-bg-surface);border:1px solid var(--c-border-base);border-radius:var(--r-md);box-shadow:var(--shadow-3)}.aah-menu-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:6px var(--s-3);border:0;border-radius:var(--r-xs);background:none;text-align:left;color:var(--c-text-primary)}.aah-menu-item:hover{background:var(--c-bg-hover)}.aah-menu-item small{color:var(--c-text-muted);font-size:var(--font-xs)}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.aah-slider{width:100%;accent-color:var(--c-primary)}.radio-group{display:flex;gap:var(--s-3)}.radio-item{display:inline-flex;align-items:center;gap:var(--s-1);cursor:pointer}.floating-wrapper[data-theme=dark] .aah-btn-danger-solid{color:#1f0b0a}.floating-wrapper[data-theme=dark] :is(.panel-body,.notice-full) img:not(.panel-avatar,.user-page__avatar){padding:2px;border-radius:var(--r-xs);background-color:#fff}', '.floating-wrapper{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:999999}.el_wrapper>.floating-wrapper,.el_wrapper>div,.el_wrapper>div>div{pointer-events:none;z-index:999999!important}.floating-dialog{position:fixed;display:flex;flex-direction:column;height:min(720px,calc(100vh - 80px));max-width:calc(100vw - 32px);pointer-events:auto!important;overflow:hidden;background:var(--c-bg-base);border:1px solid var(--c-border-base);border-radius:var(--r-lg);box-shadow:var(--shadow-4);container:panel / inline-size;z-index:999999}.panel-head{display:flex;align-items:center;gap:var(--s-2);height:44px;flex:none;padding:0 var(--s-2) 0 var(--s-4);cursor:move;-webkit-user-select:none;user-select:none}.panel-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:none}.panel-brand img{width:18px;height:18px;border-radius:4px}.panel-name{font-size:var(--font-md);font-weight:var(--fw-semibold);letter-spacing:-.01em;white-space:nowrap}.panel-version{font-size:var(--font-xs);color:var(--c-text-muted)}.panel-status{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;margin-left:var(--s-1);border:1px solid var(--c-border-base);border-radius:var(--r-full);background:var(--c-bg-surface);font-size:var(--font-sm);color:var(--c-text-secondary);white-space:nowrap}.panel-status:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.panel-status.is-run{color:var(--c-primary);border-color:var(--c-primary-ring);background:var(--c-primary-soft)}.panel-status.is-done{color:var(--c-success)}.panel-status.is-idle{color:var(--c-text-muted)}.panel-spacer{flex:1}.panel-actions{display:flex;align-items:center;gap:2px;flex:none}.panel-tool,.panel-account,.panel-icon-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--c-text-secondary);white-space:nowrap;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.panel-tool:hover,.panel-account:hover,.panel-icon-btn:hover{background:var(--c-bg-hover);color:var(--c-text-primary)}.panel-tool svg,.panel-icon-btn svg{width:16px;height:16px}.panel-tool.is-on{background:var(--c-primary-soft);color:var(--c-primary)}.panel-icon-btn{width:28px;padding:0;justify-content:center}.panel-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;color:var(--c-text-muted)}.panel-account-name{max-width:96px;overflow:hidden;text-overflow:ellipsis;color:var(--c-text-primary)}.panel-account-score{font-size:var(--font-sm);color:var(--c-text-muted)}@container panel (max-width: 639px){.panel-version,.panel-tool-label,.panel-account-name{display:none}.panel-tool{width:28px;padding:0;justify-content:center}}@container panel (max-width: 519px){.panel-account-score{display:none}}.notice-bar{flex:none;margin:0 var(--s-3) var(--s-2);border-radius:var(--r-sm);background:var(--c-bg-subtle)}.notice-row{display:flex;align-items:center;gap:var(--s-2);height:32px;padding:0 4px 0 var(--s-3)}.notice-icon{flex:none;width:15px;height:15px;color:var(--c-primary)}.notice-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-sm);color:var(--c-text-secondary)}.notice-full{max-height:180px;overflow:auto;padding:0 var(--s-3) var(--s-3) 33px;font-size:var(--font-sm);line-height:1.7;color:var(--c-text-secondary)}.notice-full img{max-width:100%;height:auto}.panel-nav{display:flex;gap:var(--s-1);flex:none;padding:0 var(--s-3);border-bottom:1px solid var(--c-border-base)}.panel-nav-item{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 var(--s-2);border:0;background:none;color:var(--c-text-muted);font-size:var(--font-md);font-weight:var(--fw-medium)}.panel-nav-item:hover{color:var(--c-text-primary)}.panel-nav-item:after{content:"";position:absolute;left:var(--s-2);right:var(--s-2);bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:transparent;transition:background-color var(--dur-base) var(--ease-out)}.panel-nav-item.is-active{color:var(--c-text-primary)}.panel-nav-item.is-active:after{background:var(--c-primary)}.panel-nav-count{font-size:var(--font-xs);font-weight:var(--fw-regular);color:var(--c-text-muted)}.panel-body{position:relative;flex:1 1 auto;min-height:0}.area{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;min-height:0}.area .scroll{min-height:0;overflow:auto;overscroll-behavior:contain}.area-foot{display:flex;align-items:center;gap:var(--s-2);min-height:48px;padding:var(--s-2) var(--s-3) var(--s-2) var(--s-4);border-top:1px solid var(--c-border-base);background:var(--c-bg-base)}.area-foot-spacer{flex:1}.area-foot-pop,.lib-menu-wrap{position:relative}.area-foot-pop .aah-menu,.lib-menu-wrap .aah-menu{right:0;bottom:calc(100% + 6px)}.search-sheet,.area-sheet{position:absolute;top:0;right:0;bottom:0;left:0;z-index:var(--z-overlay);display:flex;flex-direction:column;background:var(--c-bg-base);animation:sheet-in var(--dur-slow) var(--ease-out)}.search-sheet-head,.area-sheet-head{display:flex;align-items:center;gap:var(--s-2);flex:none;height:44px;padding:0 var(--s-2) 0 var(--s-4);border-bottom:1px solid var(--c-border-subtle)}.area-sheet-head{padding-left:var(--s-2)}.search-sheet-head h2,.area-sheet-head h2{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.search-sheet-hint{flex:1;font-size:var(--font-sm);color:var(--c-text-muted)}.search-sheet-body,.area-sheet-body{flex:1;min-height:0;overflow:auto}@keyframes sheet-in{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.floating-resize-handle{position:absolute;right:2px;bottom:2px;z-index:var(--z-overlay);width:14px;height:14px;cursor:nwse-resize;-webkit-user-select:none;user-select:none;background-image:linear-gradient(135deg,transparent 45%,var(--c-border-strong) 45%,var(--c-border-strong) 55%,transparent 55%),linear-gradient(135deg,transparent 70%,var(--c-border-strong) 70%,var(--c-border-strong) 80%,transparent 80%);opacity:.8}.floating-resize-handle:hover{opacity:1}.mini-ball-dock{position:fixed;right:20px;bottom:20px;z-index:9999999;display:flex;align-items:center;gap:var(--s-3);pointer-events:none}.mini-ball,.mini-bubble{pointer-events:auto}.mini-ball{--p: 0;position:relative;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:transparent;transition:transform var(--dur-base) var(--ease-out)}.mini-ball:hover{transform:translateY(-2px)}.mini-ball img{width:52px;height:52px;filter:drop-shadow(0 2px 6px rgba(20,24,33,.25))}.mini-ball.has-progress:before{content:"";position:absolute;top:-3px;right:-3px;bottom:-3px;left:-3px;border-radius:50%;background:conic-gradient(var(--c-primary) calc(var(--p) * 1%),rgba(20,24,33,.18) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}.mini-ball-value{position:absolute;left:50%;bottom:-10px;transform:translate(-50%);padding:0 6px;border-radius:var(--r-full);background:var(--c-bg-surface);box-shadow:var(--shadow-3);font-size:var(--font-xs);font-weight:var(--fw-semibold);line-height:16px;color:var(--c-text-primary);white-space:nowrap}.mini-ball-value small{font-size:var(--font-xs);font-weight:var(--fw-regular);color:var(--c-text-muted)}.mini-ball-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-full);border:2px solid var(--c-bg-surface);background:var(--c-danger);color:#fff;font-size:var(--font-xs);font-weight:var(--fw-semibold);line-height:14px}.mini-bubble{display:flex;flex-direction:column;gap:2px;max-width:240px;padding:var(--s-2) var(--s-3);border:1px solid var(--c-border-base);border-radius:var(--r-md);background:var(--c-bg-surface);box-shadow:var(--shadow-3);text-align:left;font-size:var(--font-sm);color:var(--c-text-secondary);animation:sheet-in var(--dur-slow) var(--ease-out)}.mini-bubble strong{font-size:var(--font-base);font-weight:var(--fw-semibold);color:var(--c-text-primary)}.mini-bubble:hover{border-color:var(--c-border-strong)}.panel-kbd{margin-left:2px}@container panel (max-width: 639px){.panel-tool .panel-kbd{display:none}}', ".modal-mask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:var(--z-modal);display:grid;place-items:center;padding:var(--s-4);background:#14182147;animation:sheet-in var(--dur-base) var(--ease-out)}.floating-wrapper[data-theme=dark] .modal-mask{background:#00000080}.modal-panel{display:flex;flex-direction:column;width:min(600px,100%);max-height:100%;border:1px solid var(--c-border-base);border-radius:var(--r-lg);background:var(--c-bg-surface);box-shadow:var(--shadow-4)}.modal-header{display:flex;align-items:center;justify-content:space-between;flex:none;height:48px;padding:0 var(--s-2) 0 var(--s-5);border-bottom:1px solid var(--c-border-subtle)}.modal-header h3{margin:0;font-size:var(--font-lg);font-weight:var(--fw-semibold)}.modal-body{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-4) var(--s-5);overflow-y:auto}.modal-footer{display:flex;justify-content:flex-end;gap:var(--s-2);flex:none;padding:var(--s-3) var(--s-5);border-top:1px solid var(--c-border-subtle)}.modal-panel-large{width:min(760px,100%)}.form-row{display:flex;flex-direction:column;gap:6px}.form-row label{font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary)}.form-row label small{margin-left:6px;font-weight:var(--fw-regular);color:var(--c-text-muted)}.option-list{display:flex;flex-direction:column;gap:6px}.option-row{display:flex;align-items:center;gap:var(--s-2)}.option-selector{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h);height:var(--control-h);border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-muted);font-weight:var(--fw-semibold);transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.option-selector:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.option-selector.active{border-color:var(--c-primary);background:var(--c-bg-selected);color:var(--c-primary)}.reading-form-section+.reading-form-section{padding-top:var(--s-4);border-top:1px solid var(--c-border-base)}.reading-section-header{display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-3)}.reading-section-icon{width:16px;height:16px;color:var(--c-text-muted)}.reading-section-header h4{flex:1;margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.reading-sub-questions-editor{display:flex;flex-direction:column}.reading-sub-question-editor{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-3) 0;border-bottom:1px solid var(--c-border-subtle)}.reading-sub-question-header{display:flex;align-items:center;gap:var(--s-2)}.reading-sub-question-number{min-width:22px;font-size:var(--font-md);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}.reading-base-select-small{width:auto;min-width:120px}.reading-answer-list{display:flex;flex-direction:column;gap:6px}.reading-answer-row{display:flex;align-items:center;gap:var(--s-2)}.confirm-layer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:var(--z-modal);display:grid;place-items:center;padding:var(--s-5);background:#14182147;animation:sheet-in var(--dur-base) var(--ease-out)}.floating-wrapper[data-theme=dark] .confirm-layer{background:#00000080}.confirm-box{width:min(360px,100%);padding:var(--s-5);border:1px solid var(--c-border-base);border-radius:var(--r-lg);background:var(--c-bg-surface);box-shadow:var(--shadow-4)}.confirm-box h2{margin:0;font-size:var(--font-lg);font-weight:var(--fw-semibold)}.confirm-box p{margin:var(--s-2) 0 0;font-size:var(--font-base);line-height:1.6;color:var(--c-text-secondary)}.confirm-actions{display:flex;justify-content:flex-end;gap:var(--s-2);margin-top:var(--s-5)}", ".hljs{display:block;overflow-x:auto;padding:var(--s-3);border-radius:var(--r-sm);font-family:ui-monospace,SF Mono,Consolas,monospace;font-size:var(--font-sm);line-height:1.5}.floating-wrapper:not([data-theme=dark]) .hljs{background:#f6f8fa;color:#24292f;box-shadow:var(--shadow-1)}.floating-wrapper:not([data-theme=dark]) .hljs-keyword,.floating-wrapper:not([data-theme=dark]) .hljs-selector-tag,.floating-wrapper:not([data-theme=dark]) .hljs-built_in{color:#cf222e}.floating-wrapper:not([data-theme=dark]) .hljs-string,.floating-wrapper:not([data-theme=dark]) .hljs-attr{color:#0a3069}.floating-wrapper:not([data-theme=dark]) .hljs-number,.floating-wrapper:not([data-theme=dark]) .hljs-literal{color:#0550ae}.floating-wrapper:not([data-theme=dark]) .hljs-comment{color:#6e7781;font-style:italic}.floating-wrapper:not([data-theme=dark]) .hljs-title,.floating-wrapper:not([data-theme=dark]) .hljs-name{color:#8250df}.floating-wrapper[data-theme=dark] .hljs{background:#1f1f23;color:#f0f6fc;box-shadow:var(--shadow-1)}.floating-wrapper[data-theme=dark] .hljs-keyword,.floating-wrapper[data-theme=dark] .hljs-selector-tag,.floating-wrapper[data-theme=dark] .hljs-built_in{color:#ff7b72}.floating-wrapper[data-theme=dark] .hljs-string,.floating-wrapper[data-theme=dark] .hljs-attr{color:#a5d6ff}.floating-wrapper[data-theme=dark] .hljs-number,.floating-wrapper[data-theme=dark] .hljs-literal{color:#79c0ff}.floating-wrapper[data-theme=dark] .hljs-comment{color:#8b949e;font-style:italic}.floating-wrapper[data-theme=dark] .hljs-title,.floating-wrapper[data-theme=dark] .hljs-name{color:#d2a8ff}", ".segmented{display:inline-flex;padding:2px;gap:2px;background:var(--c-bg-base);border:1px solid var(--c-border-subtle);border-radius:var(--r-sm)}.segment-item{padding:var(--s-1) var(--s-3);border:none;border-radius:calc(var(--r-sm) - 2px);background:transparent;color:var(--c-text-muted);font-size:var(--font-sm);font-weight:var(--fw-medium);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.segment-item.active{background:var(--c-bg-surface);color:var(--c-primary);box-shadow:var(--shadow-1)}.segment-item:focus-visible{outline:2px solid var(--c-primary-ring);outline-offset:2px}", '.switch{position:relative;display:inline-block;width:32px;height:18px;flex:none;cursor:pointer}.switch.disabled{cursor:not-allowed;opacity:.5}.switch input{position:absolute;opacity:0;width:0;height:0}.switch-slider{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--c-border-strong);border-radius:var(--r-full);transition:background-color var(--dur-base) var(--ease-out)}.switch-slider:before{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;box-shadow:0 1px 2px #14182133;transition:transform var(--dur-base) var(--ease-spring)}.switch input:checked+.switch-slider{background:var(--c-primary)}.switch input:checked+.switch-slider:before{transform:translate(14px)}.switch input:focus-visible+.switch-slider{box-shadow:0 0 0 3px var(--c-primary-ring)}', '.settings-rows{display:flex;flex-direction:column}.config-item{padding:12px 0;border-bottom:1px solid var(--c-border-subtle)}.config-item:last-child{border-bottom:0}.config-item-content{display:flex;justify-content:space-between;align-items:center;gap:16px}.config-label{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0}.label-wrapper{display:flex;flex-direction:column;gap:2px}.label-text{font-size:var(--font-base);font-weight:var(--fw-medium);color:var(--c-text-primary)}.label-desc{font-size:var(--font-sm);color:var(--c-text-muted);line-height:1.5;white-space:pre-line}.settings-range{min-width:220px}.settings-range .aah-slider{width:150px}.settings-range .num{min-width:56px;text-align:right;color:var(--c-text-secondary);font-size:var(--font-sm)}.config-control{display:flex;align-items:center;flex-shrink:0;gap:10px;flex-wrap:wrap;justify-content:flex-end}.checkbox-group{display:flex;flex-wrap:wrap;gap:10px}.alert-icon{flex:none;width:16px;height:16px}.base-input,.base-select{min-width:180px;min-height:var(--control-h);padding:4px 10px;border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-primary);font-size:var(--font-base);transition:border-color .2s ease,box-shadow .2s ease}.base-input:focus,.base-select:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.base-select{min-width:160px}.checkbox-item{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-sm);background:var(--c-bg-subtle);border:1px solid var(--c-border-subtle)}.hotkey-input-wrapper{position:relative;display:inline-flex;align-items:center;gap:8px}.hotkey-input-wrapper .hotkey-hint{font-size:var(--font-sm);color:var(--c-text-muted);background:var(--c-bg-subtle);padding:2px 8px;border-radius:var(--r-xs)}.hotkey-input-wrapper .hotkey-hint.danger{color:var(--c-danger);background:var(--c-danger-soft)}.hotkey-input-wrapper .base-input.recording{border-color:var(--c-danger);box-shadow:0 0 0 3px var(--c-danger-soft)}.hotkey-input-wrapper .base-input{cursor:pointer}.ai-config-panel{container-type:inline-size;container-name:aipanel;display:flex;flex-direction:column;gap:var(--s-4)}.ai-config-panel .aah-card{padding:0;border:0;border-radius:0;background:none}.ai-config-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-2);flex-wrap:wrap}.ai-config-section-head h4{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.ai-config-section-head p{margin:2px 0 0;color:var(--c-text-muted);font-size:var(--font-sm)}.ai-wizard{display:flex;flex-direction:column;gap:var(--s-4)}.ai-wizard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-2)}.ai-wizard-head h4{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.ai-wizard-head p{margin:2px 0 0;color:var(--c-text-muted);font-size:var(--font-sm)}.ai-wizard-count{color:var(--c-text-muted);font-size:var(--font-sm);font-variant-numeric:tabular-nums}.ai-wizard-steps{display:flex;align-items:center;gap:var(--s-5);margin:0;padding:0 0 var(--s-3);list-style:none;border-bottom:1px solid var(--c-border-base);color:var(--c-text-muted);font-size:var(--font-sm)}.ai-wizard-steps li{position:relative;display:flex;align-items:center;gap:6px}.ai-wizard-steps li+li:before{content:"";position:absolute;left:calc(-1 * var(--s-5) + 4px);width:calc(var(--s-5) - 8px);height:1px;background:var(--c-border-strong)}.ai-wizard-dot{width:8px;height:8px;border-radius:var(--r-full);border:1.5px solid var(--c-text-disabled)}.ai-wizard-steps li.done .ai-wizard-dot{border-color:var(--c-success);background:var(--c-success)}.ai-wizard-steps li.current{color:var(--c-text-primary);font-weight:var(--fw-medium)}.ai-wizard-steps li.current .ai-wizard-dot{border-color:var(--c-primary);background:var(--c-primary)}.ai-wizard-body{display:flex;flex-direction:column;gap:var(--s-3)}.ai-wizard-subject{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.ai-wizard-actions{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ai-config-card-pick{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}.ai-config-card-pick:hover{background:var(--c-bg-hover)}.ai-config-card-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ai-config-channel-list{display:flex;flex-direction:column;gap:1px}.ai-config-channel-item{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s-2);min-height:40px;padding:6px var(--s-2);border:0;border-radius:var(--r-sm);background:none;color:var(--c-text-secondary);text-align:left;cursor:pointer}.ai-config-channel-item:hover{background:var(--c-bg-hover)}.ai-config-channel-item.active{background:var(--c-bg-selected);color:var(--c-text-primary)}.ai-config-channel-item.orphan{opacity:.6}.ai-config-channel-text{min-width:0;display:flex;flex-direction:column;gap:1px}.ai-config-channel-text strong,.ai-config-channel-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai-config-channel-text strong{font-weight:var(--fw-medium)}.ai-config-channel-text small{color:var(--c-text-muted);font-size:var(--font-xs)}.ai-config-channel-grid{display:flex;flex-direction:column;border-top:1px solid var(--c-border-subtle)}.ai-config-card{display:flex;flex-direction:column;gap:6px;padding:var(--s-3) var(--s-2);border:0;border-bottom:1px solid var(--c-border-subtle);border-radius:0;background:none}.ai-config-card.recommended{background:var(--c-bg-selected)}.ai-config-card-head{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;font-weight:var(--fw-medium)}.ai-config-card-promo{margin:0;color:var(--c-text-muted);font-size:var(--font-sm)}.ai-config-card-actions,.ai-config-instance-actions{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ai-config-instance-remove{align-self:flex-start}@container aipanel (min-width: 560px){.ai-config-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-4)}}@container aipanel (min-width: 820px){.ai-config-channel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.ai-config-manager{display:flex;flex-direction:column;gap:var(--s-4)}.ai-config-side{min-width:0;display:flex;flex-direction:column;gap:var(--s-4)}.ai-config-list-panel,.ai-config-global,.ai-config-detail{min-width:0;display:flex;flex-direction:column;gap:var(--s-3)}.ai-config-global{padding-top:var(--s-3);border-top:1px solid var(--c-border-base)}.ai-config-side-actions{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ai-config-inline-action{padding:0;border:none;background:none;color:var(--c-primary);font:inherit;font-weight:var(--fw-medium);cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ai-config-collapse{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);padding:0;border:none;background:none;color:var(--c-text-primary);font:inherit;font-weight:var(--fw-semibold);cursor:pointer}.ai-config-global-body{display:flex;flex-direction:column;gap:var(--s-3)}.ai-config-detail-empty{min-height:200px;align-items:center;justify-content:center;text-align:center}.ai-config-empty-icon{width:28px;height:28px;color:var(--c-text-muted)}.ai-config-add-modal{width:min(760px,100%)}@container aipanel (min-width: 720px){.ai-config-manager{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:0;align-items:start}.ai-config-side{padding-right:var(--s-4)}.ai-config-detail{min-height:100%;padding-left:var(--s-5);border-left:1px solid var(--c-border-base)}}.ai-config-delete-modal{width:min(420px,100%)}.ai-config-delete-text{margin:0;color:var(--c-text-secondary);line-height:1.6}.ai-config-field{min-width:0;display:flex;flex-direction:column;gap:6px}.ai-config-field span{color:var(--c-text-secondary);font-size:var(--font-sm);font-weight:var(--fw-medium)}.ai-config-field-help{margin:0;color:var(--c-text-muted);font-size:var(--font-sm);line-height:1.55}.ai-config-field-help a{margin-left:var(--s-1);color:var(--c-primary);font-weight:var(--fw-medium);text-decoration:none}.ai-config-field-help a:hover{text-decoration:underline}@container panel (max-width: 519px){.config-item-content{flex-direction:column;align-items:flex-start}.config-control{width:100%;justify-content:flex-start}}', '.user-page{display:flex;flex-direction:column;gap:var(--s-4);max-width:560px}.user-page__tabs{display:flex;gap:var(--s-4);border-bottom:1px solid var(--c-border-base)}.user-page__tab{position:relative;height:32px;padding:0;border:0;background:none;color:var(--c-text-muted);font-weight:var(--fw-medium)}.user-page__tab:hover,.user-page__tab.is-active{color:var(--c-text-primary)}.user-page__tab.is-active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--c-primary)}.user-page__form{display:flex;flex-direction:column;gap:var(--s-3)}.user-page__field{display:flex;flex-direction:column;gap:4px}.user-page__field>span{font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary)}.user-page__form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);margin-top:var(--s-1)}.user-page__form-actions .aah-btn{min-width:96px}.user-page__helper{font-size:var(--font-sm);color:var(--c-text-muted)}.user-page__link-btn{padding:0;border:0;background:none;color:var(--c-primary);font-size:inherit}.user-page__link-btn:hover{text-decoration:underline;text-underline-offset:2px}.user-page__avatar{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;color:var(--c-text-muted)}.user-page__score{margin-left:6px;font-size:var(--font-lg);font-weight:var(--fw-semibold);color:var(--c-text-primary)}.user-page__apikey{margin-top:4px;font-family:var(--font-mono);font-size:var(--font-sm);color:var(--c-text-secondary);word-break:break-all}.user-page__tips{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.user-page__feedback{display:flex;flex-direction:column;gap:var(--s-3);max-width:560px}.user-page__feedback-text{min-height:96px;padding:var(--s-2) var(--s-3);line-height:1.6;resize:vertical}.user-page__feedback-diag{display:grid;grid-template-columns:auto 1fr;gap:4px var(--s-3);margin:0;padding:var(--s-2) var(--s-3);border:1px solid var(--c-border-subtle);border-radius:var(--r-sm);background:var(--c-bg-subtle);font-size:var(--font-sm)}.user-page__feedback-diag dt{color:var(--c-text-muted)}.user-page__feedback-diag dd{margin:0;color:var(--c-text-primary);overflow-wrap:anywhere}.user-page__feedback-error{color:var(--c-danger)}.user-page__feedback-fold{align-self:flex-start}.user-page__feedback-list{display:flex;flex-direction:column}.user-page__feedback-item{display:flex;flex-direction:column;gap:4px;padding:var(--s-2) 0;border-top:1px solid var(--c-border-subtle);font-size:var(--font-sm)}.user-page__feedback-item header{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);color:var(--c-text-muted)}.user-page__feedback-body,.user-page__feedback-reply{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.user-page__feedback-body{color:var(--c-text-secondary)}.user-page__feedback-reply{padding-left:var(--s-2);border-left:2px solid var(--c-primary);color:var(--c-text-primary)}', '.ai-workbench{display:flex;flex-direction:column;min-height:100%}.ai-tabs{display:flex;align-items:center;gap:var(--s-4);padding:0 var(--s-3) 0 var(--s-4);border-bottom:1px solid var(--c-border-base)}.ai-tab{position:relative;height:36px;padding:0;border:0;background:none;color:var(--c-text-muted);font-weight:var(--fw-medium)}.ai-tab:hover,.ai-tab.is-active{color:var(--c-text-primary)}.ai-tab.is-active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--c-primary)}.ai-tabs-spacer{flex:1}.ai-status{display:inline-flex;align-items:center;gap:6px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-sm);color:var(--c-text-secondary)}.ai-status i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c-success)}.ai-status.is-warning i{background:var(--c-warning)}.ai-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);flex:1;min-height:0}.ai-input{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-right:1px solid var(--c-border-base)}.ai-field-label{font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary)}.ai-textarea{width:100%;min-height:160px;padding:var(--s-2) var(--s-3);border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-primary);line-height:1.6;resize:vertical}.ai-textarea:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.ai-field-hint{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.ai-command-row{display:flex;gap:var(--s-2)}.ai-service-details{margin-top:auto;font-size:var(--font-sm);color:var(--c-text-muted)}.ai-service-details summary{cursor:pointer}.ai-service-details .copyright-content{margin-top:var(--s-2);line-height:1.7}.ai-result{min-width:0;padding:var(--s-4) var(--s-5) var(--s-6)}.ai-result-head{display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-3)}.ai-result-head .aah-section-title{margin:0}.ai-result-note{font-size:var(--font-sm);color:var(--c-text-muted)}.ai-placeholder{margin:var(--s-6) 0;text-align:center;font-size:var(--font-sm);color:var(--c-text-muted)}.ai-placeholder.is-loading{color:var(--c-primary);animation:streaming-pulse 1.4s ease-in-out infinite}.ai-markdown{font-size:var(--font-base);line-height:1.75;overflow-wrap:anywhere}.ai-result>.aah-alert{margin-bottom:var(--s-3);align-items:center}.official-options li{display:flex;gap:var(--s-2)}.official-result-list{margin:0;padding:0;list-style:none}.official-result-item{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-3) 0;border-bottom:1px solid var(--c-border-subtle)}.official-result-head{display:flex;align-items:center;gap:var(--s-2)}.official-result-num{font-weight:var(--fw-semibold);color:var(--c-text-muted)}.official-question{line-height:1.65;overflow-wrap:anywhere}.official-options{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none;font-size:var(--font-sm);color:var(--c-text-secondary)}.official-answer{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s-2)}.official-answer-label{font-size:var(--font-sm);color:var(--c-text-muted)}@container panel (max-width: 719px){.ai-split{grid-template-columns:1fr}.ai-input{border-right:0;border-bottom:1px solid var(--c-border-base)}.ai-status{display:none}}', '.ask-area{grid-template-columns:minmax(240px,300px) 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"list detail" "foot foot"}.ask-area.is-empty{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:"detail"}.ask-list{grid-area:list}.ask-detail{grid-area:detail}.ask-strip{display:none}.ask-area>.area-foot{grid-area:foot}@container panel (max-width: 719px){.ask-area{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"strip" "detail" "foot"}.ask-list{display:none}.ask-strip{display:block;grid-area:strip}}.status-glyph{flex:none;display:block}.status-glyph.is-todo{color:var(--c-text-disabled)}.status-glyph.is-run{color:var(--c-primary)}.status-glyph.is-done{color:var(--c-success)}.status-glyph.is-none{color:var(--c-danger)}.status-glyph.is-wait{color:var(--c-warning)}.status-glyph-arc{transform-origin:7px 7px;animation:glyph-spin .9s linear infinite}@keyframes glyph-spin{to{transform:rotate(360deg)}}.ask-list{margin:0;padding:var(--s-1) 0;list-style:none;border-right:1px solid var(--c-border-base)}.ask-row{display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;align-items:center;gap:var(--s-2);height:var(--row-h);margin:0 var(--s-1);padding:0 var(--s-2);border-radius:var(--r-sm);cursor:pointer}.ask-row:hover{background:var(--c-bg-hover)}.ask-row.is-current{background:var(--c-bg-selected)}.ask-row-num{font-size:var(--font-sm);color:var(--c-text-muted)}.ask-row.is-current .ask-row-num{color:var(--c-primary);font-weight:var(--fw-semibold)}.ask-row-stem{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c-text-secondary)}.ask-row.is-current .ask-row-stem{color:var(--c-text-primary)}.ask-row.is-todo .ask-row-stem{color:var(--c-text-muted)}.ask-row-src{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-xs);color:var(--c-text-muted)}.ask-row.is-none .ask-row-src{color:var(--c-danger)}.ask-row.is-wait .ask-row-src{color:var(--c-warning)}.ask-strip{max-height:166px;overflow:auto;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent);padding:var(--s-2) var(--s-4) var(--s-3);border-bottom:1px solid var(--c-border-base)}.ask-strip summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary);list-style:none}.ask-strip summary::-webkit-details-marker{display:none}.ask-strip-meta{font-weight:var(--fw-regular);color:var(--c-text-muted)}.ask-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px;margin-top:var(--s-2)}.ask-cell{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:26px;padding:0;border:1px solid var(--c-border-subtle);border-radius:var(--r-xs);background:var(--c-bg-surface);font-size:var(--font-xs);color:var(--c-text-secondary)}.ask-cell:hover{border-color:var(--c-border-strong)}.ask-cell.is-current{border-color:var(--c-primary);background:var(--c-bg-selected);color:var(--c-primary);font-weight:var(--fw-semibold)}.ask-detail{padding:var(--s-4) var(--s-6) var(--s-6)}.ask-detail-head{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-4)}.ask-detail-num{font-size:var(--font-xl);font-weight:var(--fw-semibold);letter-spacing:-.02em;line-height:1}.ask-detail-state{display:inline-flex;align-items:center;gap:5px;font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-detail-state.is-none{color:var(--c-danger)}.ask-detail-state.is-wait{color:var(--c-warning)}.ask-detail-actions{display:inline-flex;gap:var(--s-1);margin-left:auto}.ask-stem{margin-bottom:var(--s-3);font-size:var(--font-md);line-height:1.7;color:var(--c-text-primary);overflow-wrap:anywhere}.ask-stem img,.ask-option-text img{max-width:100%;height:auto;vertical-align:middle;border-radius:var(--r-xs)}.reading-passage{max-height:220px;overflow:auto;padding:var(--s-3);border-radius:var(--r-sm);background:var(--c-bg-subtle);font-size:var(--font-base)}.ask-sub{margin-top:var(--s-4)}.ask-sub-title{margin-bottom:var(--s-2);font-weight:var(--fw-medium)}.ask-option{display:flex;align-items:flex-start;gap:var(--s-2);padding:7px var(--s-3);margin-bottom:4px;border:1px solid var(--c-border-base);border-radius:var(--r-sm);line-height:1.55;overflow-wrap:anywhere}.ask-option-key{flex:none;width:14px;color:var(--c-text-muted);font-weight:var(--fw-medium)}.ask-option-text{flex:1;min-width:0}.ask-option.is-hit{border-color:var(--c-primary);background:var(--c-bg-selected)}.ask-option.is-hit .ask-option-key{color:var(--c-primary)}.ask-option-check{flex:none;width:16px;height:16px;margin-top:2px;color:var(--c-primary)}.ask-match-table{width:100%;margin-top:var(--s-2);border-collapse:collapse}.ask-match-table td{padding:6px var(--s-2);border-bottom:1px solid var(--c-border-subtle);vertical-align:middle}.ask-detail>.aah-alert{margin-top:var(--s-3)}.ask-preview{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border:1px dashed var(--c-warning);border-radius:var(--r-md);background:var(--c-warning-soft)}.ask-preview-head{display:flex;align-items:center;gap:6px;margin-bottom:var(--s-2)}.ask-preview-reason{font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-preview-answer{font-size:var(--font-md);font-weight:var(--fw-semibold)}.ask-preview-note{margin:var(--s-2) 0;font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-preview-actions{display:flex;gap:var(--s-2)}.ask-sources,.ask-ai{margin-top:var(--s-6)}.ask-source-table{border:1px solid var(--c-border-base);border-radius:var(--r-md);overflow:hidden}.ask-source-row{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr) auto;align-items:baseline;gap:var(--s-3);padding:8px var(--s-3);border-bottom:1px solid var(--c-border-subtle);font-size:var(--font-sm)}.ask-source-row:last-child{border-bottom:0}.ask-source-row.is-used{background:var(--c-bg-selected)}.ask-source-name{display:inline-flex;align-items:center;gap:6px;font-weight:var(--fw-medium);color:var(--c-text-primary);white-space:nowrap}.ask-source-name .aah-tag{height:18px;font-size:var(--font-xs)}.ask-source-answer{min-width:0;color:var(--c-text-primary);overflow-wrap:anywhere}.ask-source-answer .aah-btn{margin-left:var(--s-2)}.ask-source-miss{color:var(--c-text-muted)}.ask-source-time{font-size:var(--font-xs);color:var(--c-text-muted)}.ask-source-empty{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.answer-field-html+.answer-field-html{margin-top:2px}.answer-field-html p{margin:0}.ask-ai-streaming{margin-left:var(--s-1);font-weight:var(--fw-regular);color:var(--c-primary);animation:streaming-pulse 1.4s ease-in-out infinite}@keyframes streaming-pulse{50%{opacity:.45}}.ai-answer-markdown{font-size:var(--font-base);color:var(--c-text-primary);line-height:1.7}.ask-empty{grid-area:detail;align-self:center;justify-self:center;max-width:420px;padding:var(--s-8);color:var(--c-text-secondary)}.ask-empty-icon{width:32px;height:32px;color:var(--c-text-muted)}.ask-empty h2{margin:var(--s-3) 0 var(--s-1);font-size:var(--font-lg);font-weight:var(--fw-semibold);color:var(--c-text-primary)}.ask-empty p{margin:0 0 var(--s-3)}.ask-empty ul{margin:0 0 var(--s-5);padding-left:18px;font-size:var(--font-sm);line-height:1.9;color:var(--c-text-muted)}.ask-empty-actions{display:flex;gap:var(--s-2)}.ask-empty-types{margin-top:var(--s-4);font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-tally{display:flex;flex-wrap:wrap;gap:4px var(--s-4);font-size:var(--font-sm);color:var(--c-text-muted)}.ask-tally span{display:inline-flex;align-items:center;gap:5px}.ask-tally b{font-weight:var(--fw-semibold);color:var(--c-text-primary)}.ask-tally .is-none b{color:var(--c-danger)}.ask-tally .is-wait b{color:var(--c-warning)}.ask-run-btn{min-width:104px}.ask-tips{width:320px;max-height:360px;padding:var(--s-3) var(--s-4);font-size:var(--font-sm);line-height:1.7;color:var(--c-text-secondary)}.ask-tips-forms{display:flex;flex-wrap:wrap;gap:4px;margin:var(--s-2) 0}.ask-tips summary{cursor:pointer;color:var(--c-text-primary)}@container panel (max-width: 599px){.ask-tally{flex-wrap:nowrap;gap:var(--s-3)}.ask-tally i{display:none}.ask-detail{padding:var(--s-3) var(--s-4) var(--s-5)}}.native-checkbox{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--font-sm);color:var(--c-text-primary);cursor:pointer}.native-checkbox input{width:16px;height:16px;accent-color:var(--c-primary)}.ask-chain{display:flex;flex-wrap:wrap;gap:4px var(--s-5);margin:0 0 var(--s-2);padding:0;list-style:none;font-size:var(--font-sm)}.ask-chain-step{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--c-text-secondary)}.ask-chain-step+.ask-chain-step:before{content:"";position:absolute;left:calc(-1 * var(--s-5) + 4px);width:calc(var(--s-5) - 8px);height:1px;background:var(--c-border-strong)}.ask-chain-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--c-text-disabled);transition:background-color var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out)}.ask-chain-state{color:var(--c-text-muted)}.ask-chain-step.is-run .ask-chain-dot{border-color:var(--c-primary);background:var(--c-primary-soft);animation:streaming-pulse 1.2s ease-in-out infinite}.ask-chain-step.is-run .ask-chain-state{color:var(--c-primary)}.ask-chain-step.is-hit .ask-chain-dot{border-color:var(--c-success);background:var(--c-success)}.ask-chain-step.is-hit .ask-chain-state{color:var(--c-success);font-weight:var(--fw-medium)}.ask-chain-step.is-miss .ask-chain-dot{border-color:var(--c-danger)}.ask-chain-step.is-wait .ask-chain-dot{border-color:var(--c-warning);background:linear-gradient(90deg,var(--c-warning) 50%,transparent 50%)}.ask-chain-step.is-wait .ask-chain-state{color:var(--c-warning)}.ask-chain-step.is-off{color:var(--c-text-muted)}.ask-chain-step.is-off .ask-chain-dot{border-style:dashed}.ask-chain-hint{margin-bottom:var(--s-2)}.ask-tally i{font-style:normal}.floating-wrapper kbd{display:inline-flex;align-items:center;min-width:18px;height:18px;padding:0 4px;border:1px solid var(--c-border-base);border-bottom-width:2px;border-radius:var(--r-xs);background:var(--c-bg-subtle);font-family:var(--font-mono);font-size:var(--font-xs);color:var(--c-text-secondary)}.ai-explanation p{color:var(--c-text-secondary);font-size:12px;line-height:1.6}.ai-explanation .explanation-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.ai-explanation .explanation-pair{padding:10px 0;border-top:1px solid var(--c-border-base)}.ai-explanation .explanation-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;max-height:380px;overflow:auto;margin:6px 0 12px}.ai-explanation .explanation-image{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.ai-explanation .explanation-image img{max-width:100%;max-height:120px;object-fit:contain}.ai-explanation textarea{width:100%;resize:vertical}', ".question-tool{display:flex;flex-direction:column;gap:var(--s-3);height:100%}.qt-hint{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.qt-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}.qt-strategy{display:inline-flex;align-items:center;gap:var(--s-3);font-size:var(--font-sm)}.qt-strategy-label{color:var(--c-text-secondary)}.qt-radio{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.qt-stats{font-size:var(--font-sm);color:var(--c-text-muted)}.qt-stats b{font-weight:var(--fw-semibold);color:var(--c-text-primary)}.qt-stats .qt-stat-error{color:var(--c-danger)}.qt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:360px;border:1px solid var(--c-border-base);border-radius:var(--r-md);overflow:hidden}.qt-textarea{width:100%;min-height:100%;padding:var(--s-3);border:0;border-right:1px solid var(--c-border-base);background:var(--c-bg-surface);color:var(--c-text-primary);font-family:var(--font-mono);font-size:var(--font-sm);line-height:1.7;resize:none}.qt-textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--c-primary-soft)}.qt-preview{margin:0;padding:0 var(--s-3);list-style:none;overflow:auto;background:var(--c-bg-subtle)}.qt-empty{padding:var(--s-8) 0;text-align:center;font-size:var(--font-sm);color:var(--c-text-muted)}.qt-row{display:flex;flex-direction:column;gap:4px;padding:var(--s-3) 0;border-bottom:1px solid var(--c-border-base);font-size:var(--font-sm)}.qt-row-head{display:flex;align-items:center;gap:var(--s-2)}.qt-title-no{min-width:20px;font-weight:var(--fw-semibold);color:var(--c-text-muted)}.qt-status{margin-left:auto;color:var(--c-text-muted)}.qt-row.is-create .qt-status{color:var(--c-success)}.qt-row.is-overwrite .qt-status{color:var(--c-warning)}.qt-row.is-error .qt-status{color:var(--c-danger);font-weight:var(--fw-medium)}.qt-question{margin:0;color:var(--c-text-primary);line-height:1.6;overflow-wrap:anywhere}.qt-options{display:flex;flex-wrap:wrap;gap:2px var(--s-3);color:var(--c-text-secondary)}.qt-options .is-true{color:var(--c-primary);font-weight:var(--fw-medium)}.qt-answer{margin:0;color:var(--c-text-secondary)}.qt-error{margin:0;padding-left:16px;color:var(--c-danger)}@container panel (max-width: 719px){.qt-grid{grid-template-columns:1fr}.qt-textarea{min-height:220px;border-right:0;border-bottom:1px solid var(--c-border-base)}}", ".log-page{display:flex;flex-direction:column;gap:var(--s-2)}.log-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);padding-bottom:var(--s-2);border-bottom:1px solid var(--c-border-base)}.log-count{font-size:var(--font-sm);color:var(--c-text-muted)}.log-list{margin:0;padding:0;list-style:none}.log-row{display:grid;grid-template-columns:148px 52px minmax(0,1fr);align-items:baseline;gap:var(--s-3);padding:6px 0;border-bottom:1px solid var(--c-border-subtle);font-size:var(--font-sm)}.log-time{color:var(--c-text-muted)}.log-level{display:inline-flex;align-items:center;gap:5px;color:var(--c-text-secondary)}.log-level i{width:6px;height:6px;border-radius:50%;background:var(--c-text-disabled)}.log-row-success .log-level i{background:var(--c-success)}.log-row-warning .log-level{color:var(--c-warning)}.log-row-warning .log-level i{background:var(--c-warning)}.log-row-error .log-level{color:var(--c-danger)}.log-row-error .log-level i{background:var(--c-danger)}.log-msg{min-width:0;color:var(--c-text-primary);line-height:1.5;overflow-wrap:anywhere}.log-empty{margin:var(--s-6) 0;text-align:center;font-size:var(--font-sm);color:var(--c-text-muted)}@container panel (max-width: 719px){.log-row{grid-template-columns:52px minmax(0,1fr)}.log-time{grid-column:1 / -1}}", ".lib-area{grid-template-rows:auto minmax(0,1fr) auto}.lib-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--c-border-base)}.lib-search{display:flex;align-items:center;gap:6px;flex:1 1 220px;min-width:0;height:var(--control-h);padding:0 var(--s-3);border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-muted);transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}.lib-search:focus-within{border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.lib-search svg{flex:none;width:15px;height:15px}.lib-search input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;color:var(--c-text-primary)}.lib-search-state{font-size:var(--font-xs);white-space:nowrap}.lib-chips{display:flex;flex-wrap:wrap;gap:4px}.lib-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 var(--s-2);border:1px solid var(--c-border-base);border-radius:var(--r-full);background:var(--c-bg-surface);font-size:var(--font-sm);color:var(--c-text-secondary)}.lib-chip:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.lib-chip.is-on{border-color:var(--c-text-primary);background:var(--c-text-primary);color:var(--c-text-inverse)}.lib-chip.is-scope{border-style:dashed;border-color:var(--c-primary);color:var(--c-primary)}.lib-chip.is-scope.is-on{border-style:solid;background:var(--c-primary);border-color:var(--c-primary);color:var(--c-on-primary)}.lib-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);min-height:0}.lib-list{padding:var(--s-1) 0}.lib-row{margin:0 var(--s-1)}.lib-row-main{display:grid;grid-template-columns:52px minmax(0,1fr);gap:1px var(--s-2);width:100%;padding:7px var(--s-2);border:0;border-radius:var(--r-sm);background:none;text-align:left}.lib-row-main:hover{background:var(--c-bg-hover)}.lib-row.is-current>.lib-row-main{background:var(--c-bg-selected)}.lib-row-type{grid-row:span 2;padding-top:1px;font-size:var(--font-xs);color:var(--c-text-muted)}.lib-row-stem{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c-text-primary)}.lib-row-answer{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-sm);color:var(--c-text-muted)}.lib-row-inline{display:none}.lib-more{display:flex;width:calc(100% - 16px);margin:var(--s-2) var(--s-2) var(--s-3)}.lib-pane{padding:var(--s-4) var(--s-6) var(--s-6);border-left:1px solid var(--c-border-base)}.lib-pane-empty{margin:var(--s-8) 0;text-align:center;color:var(--c-text-muted)}@container panel (max-width: 719px){.lib-split{grid-template-columns:1fr}.lib-pane{display:none}.lib-row.is-current .lib-row-inline{display:block;padding:var(--s-2) var(--s-3) var(--s-4) calc(52px + var(--s-4))}}.lib-detail-head{display:flex;align-items:center;gap:var(--s-1);margin-bottom:var(--s-3)}.lib-detail-spacer{flex:1}.lib-detail-stem img{max-width:100%;height:auto;vertical-align:middle;border-radius:var(--r-xs)}.lib-detail-stem{margin-bottom:var(--s-3);font-size:var(--font-md);line-height:1.7;overflow-wrap:anywhere}.lib-detail-sub{margin-bottom:var(--s-3)}.lib-detail-sub-title{margin-bottom:6px;font-weight:var(--fw-medium)}.lib-detail-answer{margin-top:var(--s-5)}.lib-detail-answer-list{display:flex;flex-wrap:wrap;gap:4px}.lib-answer-chip{padding:2px var(--s-2);border-radius:var(--r-xs);background:var(--c-bg-selected);color:var(--c-primary);font-weight:var(--fw-medium)}.floating-wrapper .highlight{padding:0 1px;border-radius:2px;background:var(--c-warning-soft);color:inherit}.lib-empty{display:flex;flex-direction:column;align-items:center;gap:var(--s-2);padding:var(--s-10) var(--s-6);text-align:center;color:var(--c-text-muted)}.lib-empty p{margin:0;font-weight:var(--fw-medium);color:var(--c-text-primary)}.lib-empty span{max-width:320px;font-size:var(--font-sm)}.lib-empty-icon{width:28px;height:28px}.lib-count{font-size:var(--font-sm);color:var(--c-text-muted)}.lib-count b{color:var(--c-text-primary);font-weight:var(--fw-semibold)}.lib-uploading{margin-left:var(--s-2);color:var(--c-primary)}.lib-file-input{display:none}.lib-menu{min-width:240px}.lib-drop{position:absolute;inset:var(--s-2);z-index:var(--z-overlay);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-2);border:2px dashed var(--c-primary);border-radius:var(--r-md);background:color-mix(in srgb,var(--c-bg-base) 88%,transparent);color:var(--c-primary);pointer-events:none}.lib-drop svg{width:28px;height:28px}.lib-drop p{margin:0;font-weight:var(--fw-medium)}.lib-area .area-sheet-body .question-tool{padding:var(--s-4)}", ".settings-area{grid-template-columns:200px minmax(0,1fr)}.settings-nav{display:flex;flex-direction:column;gap:1px;padding:var(--s-3) var(--s-2);border-right:1px solid var(--c-border-base);background:var(--c-bg-subtle)}.settings-search{flex:none;margin-bottom:var(--s-2)}.settings-nav-item{display:flex;align-items:center;gap:var(--s-2);height:30px;padding:0 var(--s-2);border:0;border-radius:var(--r-sm);background:none;color:var(--c-text-secondary);text-align:left}.settings-nav-item svg{flex:none;width:16px;height:16px;color:var(--c-text-muted)}.settings-nav-item span{flex:1}.settings-nav-item:hover{background:var(--c-bg-hover);color:var(--c-text-primary)}.settings-nav-item.is-active{background:var(--c-bg-surface);color:var(--c-text-primary);font-weight:var(--fw-medium);box-shadow:inset 0 0 0 1px var(--c-border-base)}.settings-nav-item.is-active svg{color:var(--c-primary)}.settings-nav-chevron{display:none}.settings-nav-empty{margin:var(--s-3) var(--s-2);font-size:var(--font-sm);color:var(--c-text-muted)}.settings-pane{padding:var(--s-5) var(--s-6) var(--s-8)}.settings-back{display:none;margin:0 0 var(--s-2) -6px}.settings-pane-head{margin-bottom:var(--s-3)}.settings-pane-head h2{margin:0;font-size:var(--font-lg);font-weight:var(--fw-semibold)}.settings-pane-head p{margin:2px 0 0;font-size:var(--font-sm);color:var(--c-text-muted)}.settings-group-title{margin-top:var(--s-6);padding-bottom:var(--s-1);border-bottom:1px solid var(--c-border-base)}.settings-pane-head+.settings-group-title{margin-top:var(--s-2)}.settings-notice-body{font-size:var(--font-sm);line-height:1.7;color:var(--c-text-secondary)}.settings-notice-body img{max-width:100%;height:auto}@container panel (max-width: 719px){.settings-area{grid-template-columns:1fr}.settings-nav{border-right:0;background:var(--c-bg-base);padding:var(--s-3) var(--s-3)}.settings-nav-item{height:40px;border-bottom:1px solid var(--c-border-subtle);border-radius:0}.settings-nav-item.is-active{background:none;box-shadow:none;font-weight:var(--fw-regular)}.settings-nav-chevron{display:block}.settings-area.is-drilled .settings-nav{display:none}.settings-area:not(.is-drilled) .settings-pane{display:none}.settings-back{display:inline-flex}.settings-pane{padding:var(--s-3) var(--s-4) var(--s-6)}}" ].join("\n"), Gv = "__aiAskHookedXHRSend", installXHRHook = (e, t) => {
+  }), Wv = [ '.floating-wrapper{--c-primary: #1672b8;--c-primary-hover: #12659f;--c-primary-active: #0f5789;--c-primary-soft: rgba(22, 114, 184, .09);--c-primary-ring: rgba(22, 114, 184, .28);--c-on-primary: #ffffff;--c-success: #1d8549;--c-success-soft: rgba(29, 133, 73, .1);--c-warning: #a86200;--c-warning-soft: rgba(214, 135, 0, .12);--c-danger: #c93030;--c-danger-soft: rgba(201, 48, 48, .08);--c-info: #1672b8;--c-info-soft: rgba(22, 114, 184, .09);--c-bg-base: #ffffff;--c-bg-surface: #ffffff;--c-bg-subtle: #f6f7f9;--c-bg-hover: #f0f1f4;--c-bg-selected: rgba(22, 114, 184, .08);--c-bg-inverse: #1d2129;--c-text-primary: #1d2129;--c-text-secondary: #4b5260;--c-text-muted: #6b7280;--c-text-disabled: #a9aeb7;--c-text-inverse: #ffffff;--c-border-subtle: #edeef1;--c-border-base: #e1e3e8;--c-border-strong: #c9ccd3;--s-1: 4px;--s-2: 8px;--s-3: 10px;--s-4: 12px;--s-5: 16px;--s-6: 20px;--s-8: 24px;--s-10: 32px;--r-xs: 4px;--r-sm: 6px;--r-md: 8px;--r-lg: 12px;--r-full: 9999px;--shadow-1: none;--shadow-2: 0 1px 2px rgba(20, 24, 33, .06);--shadow-3: 0 8px 24px -6px rgba(20, 24, 33, .16), 0 2px 6px rgba(20, 24, 33, .06);--shadow-4: 0 18px 48px -12px rgba(20, 24, 33, .28), 0 4px 12px rgba(20, 24, 33, .08);--font-xs: 11px;--font-sm: 12px;--font-base: 13px;--font-md: 14px;--font-lg: 15px;--font-xl: 18px;--fw-regular: 400;--fw-medium: 500;--fw-semibold: 600;--font-numeric: tabular-nums;--font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Arial, sans-serif;--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;--row-h: 32px;--control-h: 28px;--control-h-sm: 24px;--ease-out: cubic-bezier(.16, 1, .3, 1);--ease-spring: cubic-bezier(.22, 1, .36, 1);--dur-fast: .12s;--dur-base: .18s;--dur-slow: .26s;--z-base: 1;--z-sticky: 10;--z-overlay: 20;--z-modal: 30;--z-toast: 40;--z-tooltip: 50;color:var(--c-text-primary);color-scheme:light;font-family:var(--font-sans);font-size:var(--font-base);line-height:1.5;text-align:left}.floating-wrapper[data-theme=dark]{color-scheme:dark;--c-primary: #4da3e6;--c-primary-hover: #6cb4eb;--c-primary-active: #3a92d6;--c-primary-soft: rgba(77, 163, 230, .14);--c-primary-ring: rgba(77, 163, 230, .36);--c-on-primary: #08131c;--c-success: #4cc27e;--c-success-soft: rgba(76, 194, 126, .14);--c-warning: #e8a73c;--c-warning-soft: rgba(232, 167, 60, .15);--c-danger: #f0716b;--c-danger-soft: rgba(240, 113, 107, .14);--c-info: #4da3e6;--c-info-soft: rgba(77, 163, 230, .14);--c-bg-base: #18191c;--c-bg-surface: #18191c;--c-bg-subtle: #1f2024;--c-bg-hover: #26282d;--c-bg-selected: rgba(77, 163, 230, .13);--c-bg-inverse: #e6e7ea;--c-text-primary: #e6e7ea;--c-text-secondary: #b4b8c0;--c-text-muted: #8d929b;--c-text-disabled: #565a62;--c-text-inverse: #18191c;--c-border-subtle: #24262a;--c-border-base: #2d3035;--c-border-strong: #3b3f46;--shadow-2: 0 1px 2px rgba(0, 0, 0, .4);--shadow-3: 0 8px 24px -6px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .04);--shadow-4: 0 18px 48px -12px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .06)}.floating-wrapper:not([data-theme]){visibility:hidden}.floating-wrapper,.floating-wrapper *{box-sizing:border-box}:where(.floating-wrapper) :where(button,input,select,textarea){font:inherit;color:inherit}:where(.floating-wrapper) :where(button){cursor:pointer}:where(.floating-wrapper) :where(button:disabled){cursor:not-allowed}.floating-wrapper ::selection{background:var(--c-primary-ring);color:var(--c-text-primary)}.floating-wrapper input,.floating-wrapper textarea{caret-color:var(--c-primary);accent-color:var(--c-primary)}.floating-wrapper :focus-visible{outline:2px solid var(--c-primary-ring);outline-offset:1px}.floating-wrapper a{color:var(--c-primary);text-underline-offset:2px}.custom-scroll,.floating-wrapper .scroll{scrollbar-width:thin;scrollbar-color:var(--c-border-strong) transparent}.custom-scroll::-webkit-scrollbar,.floating-wrapper .scroll::-webkit-scrollbar{width:8px;height:8px}.custom-scroll::-webkit-scrollbar-thumb,.floating-wrapper .scroll::-webkit-scrollbar-thumb{background:var(--c-border-strong);border-radius:8px;border:2px solid transparent;background-clip:content-box}.custom-scroll::-webkit-scrollbar-thumb:hover,.floating-wrapper .scroll::-webkit-scrollbar-thumb:hover{background-color:var(--c-text-muted)}.floating-wrapper *{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.num{font-variant-numeric:tabular-nums}.flex-grow{flex:1}.icon-inline{display:inline-block;width:1em;height:1em;margin-right:6px;vertical-align:middle;position:relative;top:-.05em}.aah-card{background:var(--c-bg-surface);border-radius:var(--r-md);border:1px solid var(--c-border-base);padding:var(--s-4)}.aah-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-sm);border:1px solid var(--c-border-base);background:var(--c-bg-surface);color:var(--c-text-primary);font-size:var(--font-base);font-weight:var(--fw-medium);line-height:1;white-space:nowrap;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.aah-btn:hover:enabled{background:var(--c-bg-hover);border-color:var(--c-border-strong)}.aah-btn:active:enabled{background:var(--c-border-subtle)}.aah-btn:disabled{color:var(--c-text-disabled);background:var(--c-bg-subtle)}.aah-btn svg{flex:none;width:15px;height:15px}.aah-btn-primary{background:var(--c-primary);color:var(--c-on-primary);border-color:var(--c-primary)}.aah-btn-primary:hover:enabled{background:var(--c-primary-hover);border-color:var(--c-primary-hover)}.aah-btn-primary:active:enabled{background:var(--c-primary-active)}.aah-btn-primary:disabled{background:var(--c-primary-soft);border-color:transparent;color:var(--c-text-disabled)}.aah-btn-plain{background:transparent;border-color:transparent;color:var(--c-text-secondary)}.aah-btn-plain:hover:enabled{background:var(--c-bg-hover);border-color:transparent;color:var(--c-text-primary)}.aah-btn-small{height:var(--control-h-sm);padding:0 var(--s-2);font-size:var(--font-sm);border-radius:var(--r-xs)}.aah-btn-icon{width:var(--control-h);padding:0}.aah-btn-small.aah-btn-icon{width:var(--control-h-sm)}.aah-btn-danger{color:var(--c-danger)}.aah-btn-danger:hover:enabled{background:var(--c-danger-soft);border-color:var(--c-danger)}.aah-btn-danger-solid{background:var(--c-danger);border-color:var(--c-danger);color:#fff}.aah-btn-danger-solid:hover:enabled{filter:brightness(.94);background:var(--c-danger);border-color:var(--c-danger)}.aah-tag{display:inline-flex;align-items:center;gap:var(--s-1);height:20px;padding:0 6px;border-radius:var(--r-xs);font-size:var(--font-sm);font-weight:var(--fw-medium);line-height:1;white-space:nowrap;color:var(--c-text-secondary);background:var(--c-bg-subtle);border:1px solid var(--c-border-base)}button.aah-tag:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.aah-tag-primary{background:var(--c-primary-soft);color:var(--c-primary);border-color:transparent}.aah-tag-success{background:var(--c-success-soft);color:var(--c-success);border-color:transparent}.aah-tag-warning{background:var(--c-warning-soft);color:var(--c-warning);border-color:transparent}.aah-tag-danger{background:var(--c-danger-soft);color:var(--c-danger);border-color:transparent}.aah-input,.aah-select{width:100%;min-height:var(--control-h);padding:4px var(--s-3);border-radius:var(--r-sm);border:1px solid var(--c-border-base);background:var(--c-bg-surface);color:var(--c-text-primary);font-size:var(--font-base);transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}.aah-input::placeholder,.floating-wrapper textarea::placeholder,.floating-wrapper input::placeholder{color:var(--c-text-muted)}.aah-input:hover:enabled,.aah-select:hover:enabled{border-color:var(--c-border-strong)}.aah-input:focus,.aah-select:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.aah-input:disabled,.aah-select:disabled{color:var(--c-text-disabled);background:var(--c-bg-subtle)}.aah-input.recording{border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-ring)}.aah-select{cursor:pointer}.aah-alert{display:flex;align-items:flex-start;gap:var(--s-2);padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);font-size:var(--font-sm);line-height:1.6;color:var(--c-text-primary);background:var(--c-bg-subtle)}.aah-alert-info{background:var(--c-info-soft)}.aah-alert-success{background:var(--c-success-soft)}.aah-alert-warning{background:var(--c-warning-soft)}.aah-alert-danger{background:var(--c-danger-soft)}.aah-alert-warning svg{color:var(--c-warning)}.aah-alert-danger svg{color:var(--c-danger)}.aah-alert-info svg{color:var(--c-info)}.aah-section-title{display:flex;align-items:center;gap:6px;margin:0 0 var(--s-2);font-size:var(--font-sm);font-weight:var(--fw-semibold);color:var(--c-text-secondary)}.aah-section-title svg{width:14px;height:14px;color:var(--c-text-muted)}.aah-menu{position:absolute;z-index:var(--z-overlay);min-width:200px;padding:var(--s-1);background:var(--c-bg-surface);border:1px solid var(--c-border-base);border-radius:var(--r-md);box-shadow:var(--shadow-3)}.aah-menu-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:6px var(--s-3);border:0;border-radius:var(--r-xs);background:none;text-align:left;color:var(--c-text-primary)}.aah-menu-item:hover{background:var(--c-bg-hover)}.aah-menu-item small{color:var(--c-text-muted);font-size:var(--font-xs)}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.aah-slider{width:100%;accent-color:var(--c-primary)}.radio-group{display:flex;gap:var(--s-3)}.radio-item{display:inline-flex;align-items:center;gap:var(--s-1);cursor:pointer}.floating-wrapper[data-theme=dark] .aah-btn-danger-solid{color:#1f0b0a}.floating-wrapper[data-theme=dark] :is(.panel-body,.notice-full) img:not(.panel-avatar,.user-page__avatar){padding:2px;border-radius:var(--r-xs);background-color:#fff}', '.floating-wrapper{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:999999}.el_wrapper>.floating-wrapper,.el_wrapper>div,.el_wrapper>div>div{pointer-events:none;z-index:999999!important}.floating-dialog{position:fixed;display:flex;flex-direction:column;height:min(720px,calc(100vh - 80px));max-width:calc(100vw - 32px);pointer-events:auto!important;overflow:hidden;background:var(--c-bg-base);border:1px solid var(--c-border-base);border-radius:var(--r-lg);box-shadow:var(--shadow-4);container:panel / inline-size;z-index:999999}.panel-head{display:flex;align-items:center;gap:var(--s-2);height:44px;flex:none;padding:0 var(--s-2) 0 var(--s-4);cursor:move;-webkit-user-select:none;user-select:none}.panel-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:none}.panel-brand img{width:18px;height:18px;border-radius:4px}.panel-name{font-size:var(--font-md);font-weight:var(--fw-semibold);letter-spacing:-.01em;white-space:nowrap}.panel-version{font-size:var(--font-xs);color:var(--c-text-muted)}.panel-status{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;margin-left:var(--s-1);border:1px solid var(--c-border-base);border-radius:var(--r-full);background:var(--c-bg-surface);font-size:var(--font-sm);color:var(--c-text-secondary);white-space:nowrap}.panel-status:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.panel-status.is-run{color:var(--c-primary);border-color:var(--c-primary-ring);background:var(--c-primary-soft)}.panel-status.is-done{color:var(--c-success)}.panel-status.is-idle{color:var(--c-text-muted)}.panel-spacer{flex:1}.panel-actions{display:flex;align-items:center;gap:2px;flex:none}.panel-tool,.panel-account,.panel-icon-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--c-text-secondary);white-space:nowrap;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.panel-tool:hover,.panel-account:hover,.panel-icon-btn:hover{background:var(--c-bg-hover);color:var(--c-text-primary)}.panel-tool svg,.panel-icon-btn svg{width:16px;height:16px}.panel-tool.is-on{background:var(--c-primary-soft);color:var(--c-primary)}.panel-icon-btn{width:28px;padding:0;justify-content:center}.panel-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;color:var(--c-text-muted)}.panel-account-name{max-width:96px;overflow:hidden;text-overflow:ellipsis;color:var(--c-text-primary)}.panel-account-score{font-size:var(--font-sm);color:var(--c-text-muted)}@container panel (max-width: 639px){.panel-version,.panel-tool-label,.panel-account-name{display:none}.panel-tool{width:28px;padding:0;justify-content:center}}@container panel (max-width: 519px){.panel-account-score{display:none}}.notice-bar{flex:none;margin:0 var(--s-3) var(--s-2);border-radius:var(--r-sm);background:var(--c-bg-subtle)}.notice-row{display:flex;align-items:center;gap:var(--s-2);height:32px;padding:0 4px 0 var(--s-3)}.notice-icon{flex:none;width:15px;height:15px;color:var(--c-primary)}.notice-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-sm);color:var(--c-text-secondary)}.notice-full{max-height:180px;overflow:auto;padding:0 var(--s-3) var(--s-3) 33px;font-size:var(--font-sm);line-height:1.7;color:var(--c-text-secondary)}.notice-full img{max-width:100%;height:auto}.panel-nav{display:flex;gap:var(--s-1);flex:none;padding:0 var(--s-3);border-bottom:1px solid var(--c-border-base)}.panel-nav-item{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 var(--s-2);border:0;background:none;color:var(--c-text-muted);font-size:var(--font-md);font-weight:var(--fw-medium)}.panel-nav-item:hover{color:var(--c-text-primary)}.panel-nav-item:after{content:"";position:absolute;left:var(--s-2);right:var(--s-2);bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:transparent;transition:background-color var(--dur-base) var(--ease-out)}.panel-nav-item.is-active{color:var(--c-text-primary)}.panel-nav-item.is-active:after{background:var(--c-primary)}.panel-nav-count{font-size:var(--font-xs);font-weight:var(--fw-regular);color:var(--c-text-muted)}.panel-body{position:relative;flex:1 1 auto;min-height:0}.area{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;min-height:0}.area .scroll{min-height:0;overflow:auto;overscroll-behavior:contain}.area-foot{display:flex;align-items:center;gap:var(--s-2);min-height:48px;padding:var(--s-2) var(--s-3) var(--s-2) var(--s-4);border-top:1px solid var(--c-border-base);background:var(--c-bg-base)}.area-foot-spacer{flex:1}.area-foot-pop,.lib-menu-wrap{position:relative}.area-foot-pop .aah-menu,.lib-menu-wrap .aah-menu{right:0;bottom:calc(100% + 6px)}.search-sheet,.area-sheet{position:absolute;top:0;right:0;bottom:0;left:0;z-index:var(--z-overlay);display:flex;flex-direction:column;background:var(--c-bg-base);animation:sheet-in var(--dur-slow) var(--ease-out)}.search-sheet-head,.area-sheet-head{display:flex;align-items:center;gap:var(--s-2);flex:none;height:44px;padding:0 var(--s-2) 0 var(--s-4);border-bottom:1px solid var(--c-border-subtle)}.area-sheet-head{padding-left:var(--s-2)}.search-sheet-head h2,.area-sheet-head h2{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.search-sheet-hint{flex:1;font-size:var(--font-sm);color:var(--c-text-muted)}.search-sheet-body,.area-sheet-body{flex:1;min-height:0;overflow:auto}@keyframes sheet-in{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.floating-resize-handle{position:absolute;right:2px;bottom:2px;z-index:var(--z-overlay);width:14px;height:14px;cursor:nwse-resize;-webkit-user-select:none;user-select:none;background-image:linear-gradient(135deg,transparent 45%,var(--c-border-strong) 45%,var(--c-border-strong) 55%,transparent 55%),linear-gradient(135deg,transparent 70%,var(--c-border-strong) 70%,var(--c-border-strong) 80%,transparent 80%);opacity:.8}.floating-resize-handle:hover{opacity:1}.mini-ball-dock{position:fixed;right:20px;bottom:20px;z-index:9999999;display:flex;align-items:center;gap:var(--s-3);pointer-events:none}.mini-ball,.mini-bubble{pointer-events:auto}.mini-ball{--p: 0;position:relative;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:transparent;transition:transform var(--dur-base) var(--ease-out)}.mini-ball:hover{transform:translateY(-2px)}.mini-ball img{width:52px;height:52px;filter:drop-shadow(0 2px 6px rgba(20,24,33,.25))}.mini-ball.has-progress:before{content:"";position:absolute;top:-3px;right:-3px;bottom:-3px;left:-3px;border-radius:50%;background:conic-gradient(var(--c-primary) calc(var(--p) * 1%),rgba(20,24,33,.18) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}.mini-ball-value{position:absolute;left:50%;bottom:-10px;transform:translate(-50%);padding:0 6px;border-radius:var(--r-full);background:var(--c-bg-surface);box-shadow:var(--shadow-3);font-size:var(--font-xs);font-weight:var(--fw-semibold);line-height:16px;color:var(--c-text-primary);white-space:nowrap}.mini-ball-value small{font-size:var(--font-xs);font-weight:var(--fw-regular);color:var(--c-text-muted)}.mini-ball-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-full);border:2px solid var(--c-bg-surface);background:var(--c-danger);color:#fff;font-size:var(--font-xs);font-weight:var(--fw-semibold);line-height:14px}.mini-bubble{display:flex;flex-direction:column;gap:2px;max-width:240px;padding:var(--s-2) var(--s-3);border:1px solid var(--c-border-base);border-radius:var(--r-md);background:var(--c-bg-surface);box-shadow:var(--shadow-3);text-align:left;font-size:var(--font-sm);color:var(--c-text-secondary);animation:sheet-in var(--dur-slow) var(--ease-out)}.mini-bubble strong{font-size:var(--font-base);font-weight:var(--fw-semibold);color:var(--c-text-primary)}.mini-bubble:hover{border-color:var(--c-border-strong)}.panel-kbd{margin-left:2px}@container panel (max-width: 639px){.panel-tool .panel-kbd{display:none}}', ".modal-mask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:var(--z-modal);display:grid;place-items:center;padding:var(--s-4);background:#14182147;animation:sheet-in var(--dur-base) var(--ease-out)}.floating-wrapper[data-theme=dark] .modal-mask{background:#00000080}.modal-panel{display:flex;flex-direction:column;width:min(600px,100%);max-height:100%;border:1px solid var(--c-border-base);border-radius:var(--r-lg);background:var(--c-bg-surface);box-shadow:var(--shadow-4)}.modal-header{display:flex;align-items:center;justify-content:space-between;flex:none;height:48px;padding:0 var(--s-2) 0 var(--s-5);border-bottom:1px solid var(--c-border-subtle)}.modal-header h3{margin:0;font-size:var(--font-lg);font-weight:var(--fw-semibold)}.modal-body{display:flex;flex-direction:column;gap:var(--s-4);padding:var(--s-4) var(--s-5);overflow-y:auto}.modal-footer{display:flex;justify-content:flex-end;gap:var(--s-2);flex:none;padding:var(--s-3) var(--s-5);border-top:1px solid var(--c-border-subtle)}.modal-panel-large{width:min(760px,100%)}.form-row{display:flex;flex-direction:column;gap:6px}.form-row label{font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary)}.form-row label small{margin-left:6px;font-weight:var(--fw-regular);color:var(--c-text-muted)}.option-list{display:flex;flex-direction:column;gap:6px}.option-row{display:flex;align-items:center;gap:var(--s-2)}.option-selector{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h);height:var(--control-h);border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-muted);font-weight:var(--fw-semibold);transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.option-selector:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.option-selector.active{border-color:var(--c-primary);background:var(--c-bg-selected);color:var(--c-primary)}.reading-form-section+.reading-form-section{padding-top:var(--s-4);border-top:1px solid var(--c-border-base)}.reading-section-header{display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-3)}.reading-section-icon{width:16px;height:16px;color:var(--c-text-muted)}.reading-section-header h4{flex:1;margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.reading-sub-questions-editor{display:flex;flex-direction:column}.reading-sub-question-editor{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-3) 0;border-bottom:1px solid var(--c-border-subtle)}.reading-sub-question-header{display:flex;align-items:center;gap:var(--s-2)}.reading-sub-question-number{min-width:22px;font-size:var(--font-md);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}.reading-base-select-small{width:auto;min-width:120px}.reading-answer-list{display:flex;flex-direction:column;gap:6px}.reading-answer-row{display:flex;align-items:center;gap:var(--s-2)}.confirm-layer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:var(--z-modal);display:grid;place-items:center;padding:var(--s-5);background:#14182147;animation:sheet-in var(--dur-base) var(--ease-out)}.floating-wrapper[data-theme=dark] .confirm-layer{background:#00000080}.confirm-box{width:min(360px,100%);padding:var(--s-5);border:1px solid var(--c-border-base);border-radius:var(--r-lg);background:var(--c-bg-surface);box-shadow:var(--shadow-4)}.confirm-box h2{margin:0;font-size:var(--font-lg);font-weight:var(--fw-semibold)}.confirm-box p{margin:var(--s-2) 0 0;font-size:var(--font-base);line-height:1.6;color:var(--c-text-secondary)}.confirm-actions{display:flex;justify-content:flex-end;gap:var(--s-2);margin-top:var(--s-5)}", ".hljs{display:block;overflow-x:auto;padding:var(--s-3);border-radius:var(--r-sm);font-family:ui-monospace,SF Mono,Consolas,monospace;font-size:var(--font-sm);line-height:1.5}.floating-wrapper:not([data-theme=dark]) .hljs{background:#f6f8fa;color:#24292f;box-shadow:var(--shadow-1)}.floating-wrapper:not([data-theme=dark]) .hljs-keyword,.floating-wrapper:not([data-theme=dark]) .hljs-selector-tag,.floating-wrapper:not([data-theme=dark]) .hljs-built_in{color:#cf222e}.floating-wrapper:not([data-theme=dark]) .hljs-string,.floating-wrapper:not([data-theme=dark]) .hljs-attr{color:#0a3069}.floating-wrapper:not([data-theme=dark]) .hljs-number,.floating-wrapper:not([data-theme=dark]) .hljs-literal{color:#0550ae}.floating-wrapper:not([data-theme=dark]) .hljs-comment{color:#6e7781;font-style:italic}.floating-wrapper:not([data-theme=dark]) .hljs-title,.floating-wrapper:not([data-theme=dark]) .hljs-name{color:#8250df}.floating-wrapper[data-theme=dark] .hljs{background:#1f1f23;color:#f0f6fc;box-shadow:var(--shadow-1)}.floating-wrapper[data-theme=dark] .hljs-keyword,.floating-wrapper[data-theme=dark] .hljs-selector-tag,.floating-wrapper[data-theme=dark] .hljs-built_in{color:#ff7b72}.floating-wrapper[data-theme=dark] .hljs-string,.floating-wrapper[data-theme=dark] .hljs-attr{color:#a5d6ff}.floating-wrapper[data-theme=dark] .hljs-number,.floating-wrapper[data-theme=dark] .hljs-literal{color:#79c0ff}.floating-wrapper[data-theme=dark] .hljs-comment{color:#8b949e;font-style:italic}.floating-wrapper[data-theme=dark] .hljs-title,.floating-wrapper[data-theme=dark] .hljs-name{color:#d2a8ff}", ".segmented{display:inline-flex;padding:2px;gap:2px;background:var(--c-bg-base);border:1px solid var(--c-border-subtle);border-radius:var(--r-sm)}.segment-item{padding:var(--s-1) var(--s-3);border:none;border-radius:calc(var(--r-sm) - 2px);background:transparent;color:var(--c-text-muted);font-size:var(--font-sm);font-weight:var(--fw-medium);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}.segment-item.active{background:var(--c-bg-surface);color:var(--c-primary);box-shadow:var(--shadow-1)}.segment-item:focus-visible{outline:2px solid var(--c-primary-ring);outline-offset:2px}", '.switch{position:relative;display:inline-block;width:32px;height:18px;flex:none;cursor:pointer}.switch.disabled{cursor:not-allowed;opacity:.5}.switch input{position:absolute;opacity:0;width:0;height:0}.switch-slider{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--c-border-strong);border-radius:var(--r-full);transition:background-color var(--dur-base) var(--ease-out)}.switch-slider:before{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;box-shadow:0 1px 2px #14182133;transition:transform var(--dur-base) var(--ease-spring)}.switch input:checked+.switch-slider{background:var(--c-primary)}.switch input:checked+.switch-slider:before{transform:translate(14px)}.switch input:focus-visible+.switch-slider{box-shadow:0 0 0 3px var(--c-primary-ring)}', '.settings-rows{display:flex;flex-direction:column}.config-item{padding:12px 0;border-bottom:1px solid var(--c-border-subtle)}.config-item:last-child{border-bottom:0}.config-item-content{display:flex;justify-content:space-between;align-items:center;gap:16px}.config-label{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0}.label-wrapper{display:flex;flex-direction:column;gap:2px}.label-text{font-size:var(--font-base);font-weight:var(--fw-medium);color:var(--c-text-primary)}.label-desc{font-size:var(--font-sm);color:var(--c-text-muted);line-height:1.5;white-space:pre-line}.settings-range{min-width:220px}.settings-range .aah-slider{width:150px}.settings-range .num{min-width:56px;text-align:right;color:var(--c-text-secondary);font-size:var(--font-sm)}.config-control{display:flex;align-items:center;flex-shrink:0;gap:10px;flex-wrap:wrap;justify-content:flex-end}.checkbox-group{display:flex;flex-wrap:wrap;gap:10px}.alert-icon{flex:none;width:16px;height:16px}.base-input,.base-select{min-width:180px;min-height:var(--control-h);padding:4px 10px;border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-primary);font-size:var(--font-base);transition:border-color .2s ease,box-shadow .2s ease}.base-input:focus,.base-select:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.base-select{min-width:160px}.checkbox-item{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-sm);background:var(--c-bg-subtle);border:1px solid var(--c-border-subtle)}.hotkey-input-wrapper{position:relative;display:inline-flex;align-items:center;gap:8px}.hotkey-input-wrapper .hotkey-hint{font-size:var(--font-sm);color:var(--c-text-muted);background:var(--c-bg-subtle);padding:2px 8px;border-radius:var(--r-xs)}.hotkey-input-wrapper .hotkey-hint.danger{color:var(--c-danger);background:var(--c-danger-soft)}.hotkey-input-wrapper .base-input.recording{border-color:var(--c-danger);box-shadow:0 0 0 3px var(--c-danger-soft)}.hotkey-input-wrapper .base-input{cursor:pointer}.ai-config-panel{container-type:inline-size;container-name:aipanel;display:flex;flex-direction:column;gap:var(--s-4)}.ai-config-panel .aah-card{padding:0;border:0;border-radius:0;background:none}.ai-config-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-2);flex-wrap:wrap}.ai-config-section-head h4{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.ai-config-section-head p{margin:2px 0 0;color:var(--c-text-muted);font-size:var(--font-sm)}.ai-wizard{display:flex;flex-direction:column;gap:var(--s-4)}.ai-wizard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-2)}.ai-wizard-head h4{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.ai-wizard-head p{margin:2px 0 0;color:var(--c-text-muted);font-size:var(--font-sm)}.ai-wizard-count{color:var(--c-text-muted);font-size:var(--font-sm);font-variant-numeric:tabular-nums}.ai-wizard-steps{display:flex;align-items:center;gap:var(--s-5);margin:0;padding:0 0 var(--s-3);list-style:none;border-bottom:1px solid var(--c-border-base);color:var(--c-text-muted);font-size:var(--font-sm)}.ai-wizard-steps li{position:relative;display:flex;align-items:center;gap:6px}.ai-wizard-steps li+li:before{content:"";position:absolute;left:calc(-1 * var(--s-5) + 4px);width:calc(var(--s-5) - 8px);height:1px;background:var(--c-border-strong)}.ai-wizard-dot{width:8px;height:8px;border-radius:var(--r-full);border:1.5px solid var(--c-text-disabled)}.ai-wizard-steps li.done .ai-wizard-dot{border-color:var(--c-success);background:var(--c-success)}.ai-wizard-steps li.current{color:var(--c-text-primary);font-weight:var(--fw-medium)}.ai-wizard-steps li.current .ai-wizard-dot{border-color:var(--c-primary);background:var(--c-primary)}.ai-wizard-body{display:flex;flex-direction:column;gap:var(--s-3)}.ai-wizard-subject{margin:0;font-size:var(--font-md);font-weight:var(--fw-semibold)}.ai-wizard-actions{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ai-config-card-pick{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}.ai-config-card-pick:hover{background:var(--c-bg-hover)}.ai-config-card-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ai-config-channel-list{display:flex;flex-direction:column;gap:1px}.ai-config-channel-item{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s-2);min-height:40px;padding:6px var(--s-2);border:0;border-radius:var(--r-sm);background:none;color:var(--c-text-secondary);text-align:left;cursor:pointer}.ai-config-channel-item:hover{background:var(--c-bg-hover)}.ai-config-channel-item.active{background:var(--c-bg-selected);color:var(--c-text-primary)}.ai-config-channel-item.orphan{opacity:.6}.ai-config-channel-text{min-width:0;display:flex;flex-direction:column;gap:1px}.ai-config-channel-text strong,.ai-config-channel-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai-config-channel-text strong{font-weight:var(--fw-medium)}.ai-config-channel-text small{color:var(--c-text-muted);font-size:var(--font-xs)}.ai-config-channel-grid{display:flex;flex-direction:column;border-top:1px solid var(--c-border-subtle)}.ai-config-card{display:flex;flex-direction:column;gap:6px;padding:var(--s-3) var(--s-2);border:0;border-bottom:1px solid var(--c-border-subtle);border-radius:0;background:none}.ai-config-card.recommended{background:var(--c-bg-selected)}.ai-config-card-head{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;font-weight:var(--fw-medium)}.ai-config-card-promo{margin:0;color:var(--c-text-muted);font-size:var(--font-sm)}.ai-config-card-actions,.ai-config-instance-actions{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ai-config-instance-remove{align-self:flex-start}@container aipanel (min-width: 560px){.ai-config-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-4)}}@container aipanel (min-width: 820px){.ai-config-channel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.ai-config-manager{display:flex;flex-direction:column;gap:var(--s-4)}.ai-config-side{min-width:0;display:flex;flex-direction:column;gap:var(--s-4)}.ai-config-list-panel,.ai-config-global,.ai-config-detail{min-width:0;display:flex;flex-direction:column;gap:var(--s-3)}.ai-config-global{padding-top:var(--s-3);border-top:1px solid var(--c-border-base)}.ai-config-side-actions{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ai-config-inline-action{padding:0;border:none;background:none;color:var(--c-primary);font:inherit;font-weight:var(--fw-medium);cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ai-config-collapse{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);padding:0;border:none;background:none;color:var(--c-text-primary);font:inherit;font-weight:var(--fw-semibold);cursor:pointer}.ai-config-global-body{display:flex;flex-direction:column;gap:var(--s-3)}.ai-config-detail-empty{min-height:200px;align-items:center;justify-content:center;text-align:center}.ai-config-empty-icon{width:28px;height:28px;color:var(--c-text-muted)}.ai-config-add-modal{width:min(760px,100%)}@container aipanel (min-width: 720px){.ai-config-manager{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:0;align-items:start}.ai-config-side{padding-right:var(--s-4)}.ai-config-detail{min-height:100%;padding-left:var(--s-5);border-left:1px solid var(--c-border-base)}}.ai-config-delete-modal{width:min(420px,100%)}.ai-config-delete-text{margin:0;color:var(--c-text-secondary);line-height:1.6}.ai-config-field{min-width:0;display:flex;flex-direction:column;gap:6px}.ai-config-field span{color:var(--c-text-secondary);font-size:var(--font-sm);font-weight:var(--fw-medium)}.ai-config-field-help{margin:0;color:var(--c-text-muted);font-size:var(--font-sm);line-height:1.55}.ai-config-field-help a{margin-left:var(--s-1);color:var(--c-primary);font-weight:var(--fw-medium);text-decoration:none}.ai-config-field-help a:hover{text-decoration:underline}@container panel (max-width: 519px){.config-item-content{flex-direction:column;align-items:flex-start}.config-control{width:100%;justify-content:flex-start}}', '.user-page{display:flex;flex-direction:column;gap:var(--s-4);max-width:560px}.user-page__tabs{display:flex;gap:var(--s-4);border-bottom:1px solid var(--c-border-base)}.user-page__tab{position:relative;height:32px;padding:0;border:0;background:none;color:var(--c-text-muted);font-weight:var(--fw-medium)}.user-page__tab:hover,.user-page__tab.is-active{color:var(--c-text-primary)}.user-page__tab.is-active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--c-primary)}.user-page__form{display:flex;flex-direction:column;gap:var(--s-3)}.user-page__field{display:flex;flex-direction:column;gap:4px}.user-page__field>span{font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary)}.user-page__form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);margin-top:var(--s-1)}.user-page__form-actions .aah-btn{min-width:96px}.user-page__helper{font-size:var(--font-sm);color:var(--c-text-muted)}.user-page__link-btn{padding:0;border:0;background:none;color:var(--c-primary);font-size:inherit}.user-page__link-btn:hover{text-decoration:underline;text-underline-offset:2px}.user-page__avatar{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;color:var(--c-text-muted)}.user-page__score{margin-left:6px;font-size:var(--font-lg);font-weight:var(--fw-semibold);color:var(--c-text-primary)}.user-page__apikey{margin-top:4px;font-family:var(--font-mono);font-size:var(--font-sm);color:var(--c-text-secondary);word-break:break-all}.user-page__tips{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.user-page__feedback{display:flex;flex-direction:column;gap:var(--s-3);max-width:560px}.user-page__feedback-text{min-height:96px;padding:var(--s-2) var(--s-3);line-height:1.6;resize:vertical}.user-page__feedback-diag{display:grid;grid-template-columns:auto 1fr;gap:4px var(--s-3);margin:0;padding:var(--s-2) var(--s-3);border:1px solid var(--c-border-subtle);border-radius:var(--r-sm);background:var(--c-bg-subtle);font-size:var(--font-sm)}.user-page__feedback-diag dt{color:var(--c-text-muted)}.user-page__feedback-diag dd{margin:0;color:var(--c-text-primary);overflow-wrap:anywhere}.user-page__feedback-error{color:var(--c-danger)}.user-page__feedback-fold{align-self:flex-start}.user-page__feedback-list{display:flex;flex-direction:column}.user-page__feedback-item{display:flex;flex-direction:column;gap:4px;padding:var(--s-2) 0;border-top:1px solid var(--c-border-subtle);font-size:var(--font-sm)}.user-page__feedback-item header{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);color:var(--c-text-muted)}.user-page__feedback-body,.user-page__feedback-reply{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.user-page__feedback-body{color:var(--c-text-secondary)}.user-page__feedback-reply{padding-left:var(--s-2);border-left:2px solid var(--c-primary);color:var(--c-text-primary)}', '.ai-workbench{display:flex;flex-direction:column;min-height:100%}.ai-tabs{display:flex;align-items:center;gap:var(--s-4);padding:0 var(--s-3) 0 var(--s-4);border-bottom:1px solid var(--c-border-base)}.ai-tab{position:relative;height:36px;padding:0;border:0;background:none;color:var(--c-text-muted);font-weight:var(--fw-medium)}.ai-tab:hover,.ai-tab.is-active{color:var(--c-text-primary)}.ai-tab.is-active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--c-primary)}.ai-tabs-spacer{flex:1}.ai-status{display:inline-flex;align-items:center;gap:6px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-sm);color:var(--c-text-secondary)}.ai-status i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c-success)}.ai-status.is-warning i{background:var(--c-warning)}.ai-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);flex:1;min-height:0}.ai-input{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border-right:1px solid var(--c-border-base)}.ai-field-label{font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary)}.ai-textarea{width:100%;min-height:160px;padding:var(--s-2) var(--s-3);border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-primary);line-height:1.6;resize:vertical}.ai-textarea:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.ai-field-hint{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.ai-command-row{display:flex;gap:var(--s-2)}.ai-service-details{margin-top:auto;font-size:var(--font-sm);color:var(--c-text-muted)}.ai-service-details summary{cursor:pointer}.ai-service-details .copyright-content{margin-top:var(--s-2);line-height:1.7}.ai-result{min-width:0;padding:var(--s-4) var(--s-5) var(--s-6)}.ai-result-head{display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-3)}.ai-result-head .aah-section-title{margin:0}.ai-result-note{font-size:var(--font-sm);color:var(--c-text-muted)}.ai-placeholder{margin:var(--s-6) 0;text-align:center;font-size:var(--font-sm);color:var(--c-text-muted)}.ai-placeholder.is-loading{color:var(--c-primary);animation:streaming-pulse 1.4s ease-in-out infinite}.ai-markdown{font-size:var(--font-base);line-height:1.75;overflow-wrap:anywhere}.ai-result>.aah-alert{margin-bottom:var(--s-3);align-items:center}.official-options li{display:flex;gap:var(--s-2)}.official-result-list{margin:0;padding:0;list-style:none}.official-result-item{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-3) 0;border-bottom:1px solid var(--c-border-subtle)}.official-result-head{display:flex;align-items:center;gap:var(--s-2)}.official-result-num{font-weight:var(--fw-semibold);color:var(--c-text-muted)}.official-question{line-height:1.65;overflow-wrap:anywhere}.official-options{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none;font-size:var(--font-sm);color:var(--c-text-secondary)}.official-answer{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s-2)}.official-answer-label{font-size:var(--font-sm);color:var(--c-text-muted)}@container panel (max-width: 719px){.ai-split{grid-template-columns:1fr}.ai-input{border-right:0;border-bottom:1px solid var(--c-border-base)}.ai-status{display:none}}', '.ask-area{grid-template-columns:minmax(240px,300px) 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"list detail" "foot foot"}.ask-area.is-empty{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:"detail"}.ask-list{grid-area:list}.ask-detail{grid-area:detail}.ask-strip{display:none}.ask-area>.area-foot{grid-area:foot}@container panel (max-width: 719px){.ask-area{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"strip" "detail" "foot"}.ask-list{display:none}.ask-strip{display:block;grid-area:strip}}.status-glyph{flex:none;display:block}.status-glyph.is-todo{color:var(--c-text-disabled)}.status-glyph.is-run{color:var(--c-primary)}.status-glyph.is-done{color:var(--c-success)}.status-glyph.is-none{color:var(--c-danger)}.status-glyph.is-wait{color:var(--c-warning)}.status-glyph-arc{transform-origin:7px 7px;animation:glyph-spin .9s linear infinite}@keyframes glyph-spin{to{transform:rotate(360deg)}}.ask-list{margin:0;padding:var(--s-1) 0;list-style:none;border-right:1px solid var(--c-border-base)}.ask-row{display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;align-items:center;gap:var(--s-2);height:var(--row-h);margin:0 var(--s-1);padding:0 var(--s-2);border-radius:var(--r-sm);cursor:pointer}.ask-row:hover{background:var(--c-bg-hover)}.ask-row.is-current{background:var(--c-bg-selected)}.ask-row-num{font-size:var(--font-sm);color:var(--c-text-muted)}.ask-row.is-current .ask-row-num{color:var(--c-primary);font-weight:var(--fw-semibold)}.ask-row-stem{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c-text-secondary)}.ask-row.is-current .ask-row-stem{color:var(--c-text-primary)}.ask-row.is-todo .ask-row-stem{color:var(--c-text-muted)}.ask-row-src{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-xs);color:var(--c-text-muted)}.ask-row.is-none .ask-row-src{color:var(--c-danger)}.ask-row.is-wait .ask-row-src{color:var(--c-warning)}.ask-strip{max-height:166px;overflow:auto;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent);padding:var(--s-2) var(--s-4) var(--s-3);border-bottom:1px solid var(--c-border-base)}.ask-strip summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:var(--font-sm);font-weight:var(--fw-medium);color:var(--c-text-secondary);list-style:none}.ask-strip summary::-webkit-details-marker{display:none}.ask-strip-meta{font-weight:var(--fw-regular);color:var(--c-text-muted)}.ask-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px;margin-top:var(--s-2)}.ask-cell{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:26px;padding:0;border:1px solid var(--c-border-subtle);border-radius:var(--r-xs);background:var(--c-bg-surface);font-size:var(--font-xs);color:var(--c-text-secondary)}.ask-cell:hover{border-color:var(--c-border-strong)}.ask-cell.is-current{border-color:var(--c-primary);background:var(--c-bg-selected);color:var(--c-primary);font-weight:var(--fw-semibold)}.ask-detail{padding:var(--s-4) var(--s-6) var(--s-6)}.ask-detail-head{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-4)}.ask-detail-num{font-size:var(--font-xl);font-weight:var(--fw-semibold);letter-spacing:-.02em;line-height:1}.ask-detail-state{display:inline-flex;align-items:center;gap:5px;font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-detail-state.is-none{color:var(--c-danger)}.ask-detail-state.is-wait{color:var(--c-warning)}.ask-detail-actions{display:inline-flex;gap:var(--s-1);margin-left:auto}.ask-stem{margin-bottom:var(--s-3);font-size:var(--font-md);line-height:1.7;color:var(--c-text-primary);overflow-wrap:anywhere}.ask-stem img,.ask-option-text img{max-width:100%;height:auto;vertical-align:middle;border-radius:var(--r-xs)}.reading-passage{max-height:220px;overflow:auto;padding:var(--s-3);border-radius:var(--r-sm);background:var(--c-bg-subtle);font-size:var(--font-base)}.ask-sub{margin-top:var(--s-4)}.ask-sub-title{margin-bottom:var(--s-2);font-weight:var(--fw-medium)}.ask-option{display:flex;align-items:flex-start;gap:var(--s-2);padding:7px var(--s-3);margin-bottom:4px;border:1px solid var(--c-border-base);border-radius:var(--r-sm);line-height:1.55;overflow-wrap:anywhere}.ask-option-key{flex:none;width:14px;color:var(--c-text-muted);font-weight:var(--fw-medium)}.ask-option-text{flex:1;min-width:0}.ask-option.is-hit{border-color:var(--c-primary);background:var(--c-bg-selected)}.ask-option.is-hit .ask-option-key{color:var(--c-primary)}.ask-option-check{flex:none;width:16px;height:16px;margin-top:2px;color:var(--c-primary)}.ask-match-table{width:100%;margin-top:var(--s-2);border-collapse:collapse}.ask-match-table td{padding:6px var(--s-2);border-bottom:1px solid var(--c-border-subtle);vertical-align:middle}.ask-detail>.aah-alert{margin-top:var(--s-3)}.ask-preview{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border:1px dashed var(--c-warning);border-radius:var(--r-md);background:var(--c-warning-soft)}.ask-preview-head{display:flex;align-items:center;gap:6px;margin-bottom:var(--s-2)}.ask-preview-reason{font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-preview-answer{font-size:var(--font-md);font-weight:var(--fw-semibold)}.ask-preview-note{margin:var(--s-2) 0;font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-preview-actions{display:flex;gap:var(--s-2)}.ask-sources,.ask-ai{margin-top:var(--s-6)}.ask-source-table{border:1px solid var(--c-border-base);border-radius:var(--r-md);overflow:hidden}.ask-source-row{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr) auto;align-items:baseline;gap:var(--s-3);padding:8px var(--s-3);border-bottom:1px solid var(--c-border-subtle);font-size:var(--font-sm)}.ask-source-row:last-child{border-bottom:0}.ask-source-row.is-used{background:var(--c-bg-selected)}.ask-source-name{display:inline-flex;align-items:center;gap:6px;font-weight:var(--fw-medium);color:var(--c-text-primary);white-space:nowrap}.ask-source-name .aah-tag{height:18px;font-size:var(--font-xs)}.ask-source-answer{min-width:0;color:var(--c-text-primary);overflow-wrap:anywhere}.ask-source-answer .aah-btn{margin-left:var(--s-2)}.ask-source-miss{color:var(--c-text-muted)}.ask-source-time{font-size:var(--font-xs);color:var(--c-text-muted)}.ask-source-empty{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.answer-field-html+.answer-field-html{margin-top:2px}.answer-field-html p{margin:0}.ask-ai-streaming{margin-left:var(--s-1);font-weight:var(--fw-regular);color:var(--c-primary);animation:streaming-pulse 1.4s ease-in-out infinite}@keyframes streaming-pulse{50%{opacity:.45}}.ai-answer-markdown{font-size:var(--font-base);color:var(--c-text-primary);line-height:1.7}.ask-empty{grid-area:detail;align-self:center;justify-self:center;max-width:420px;padding:var(--s-8);color:var(--c-text-secondary)}.ask-empty-icon{width:32px;height:32px;color:var(--c-text-muted)}.ask-empty h2{margin:var(--s-3) 0 var(--s-1);font-size:var(--font-lg);font-weight:var(--fw-semibold);color:var(--c-text-primary)}.ask-empty p{margin:0 0 var(--s-3)}.ask-empty ul{margin:0 0 var(--s-5);padding-left:18px;font-size:var(--font-sm);line-height:1.9;color:var(--c-text-muted)}.ask-empty-actions{display:flex;gap:var(--s-2)}.ask-empty-types{margin-top:var(--s-4);font-size:var(--font-sm);color:var(--c-text-secondary)}.ask-tally{display:flex;flex-wrap:wrap;gap:4px var(--s-4);font-size:var(--font-sm);color:var(--c-text-muted)}.ask-tally span{display:inline-flex;align-items:center;gap:5px}.ask-tally b{font-weight:var(--fw-semibold);color:var(--c-text-primary)}.ask-tally .is-none b{color:var(--c-danger)}.ask-tally .is-wait b{color:var(--c-warning)}.ask-run-btn{min-width:104px}.ask-tips{width:320px;max-height:360px;padding:var(--s-3) var(--s-4);font-size:var(--font-sm);line-height:1.7;color:var(--c-text-secondary)}.ask-tips-forms{display:flex;flex-wrap:wrap;gap:4px;margin:var(--s-2) 0}.ask-tips summary{cursor:pointer;color:var(--c-text-primary)}@container panel (max-width: 599px){.ask-tally{flex-wrap:nowrap;gap:var(--s-3)}.ask-tally i{display:none}.ask-detail{padding:var(--s-3) var(--s-4) var(--s-5)}}.native-checkbox{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--font-sm);color:var(--c-text-primary);cursor:pointer}.native-checkbox input{width:16px;height:16px;accent-color:var(--c-primary)}.ask-chain{display:flex;flex-wrap:wrap;gap:4px var(--s-5);margin:0 0 var(--s-2);padding:0;list-style:none;font-size:var(--font-sm)}.ask-chain-step{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--c-text-secondary)}.ask-chain-step+.ask-chain-step:before{content:"";position:absolute;left:calc(-1 * var(--s-5) + 4px);width:calc(var(--s-5) - 8px);height:1px;background:var(--c-border-strong)}.ask-chain-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--c-text-disabled);transition:background-color var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out)}.ask-chain-state{color:var(--c-text-muted)}.ask-chain-step.is-run .ask-chain-dot{border-color:var(--c-primary);background:var(--c-primary-soft);animation:streaming-pulse 1.2s ease-in-out infinite}.ask-chain-step.is-run .ask-chain-state{color:var(--c-primary)}.ask-chain-step.is-hit .ask-chain-dot{border-color:var(--c-success);background:var(--c-success)}.ask-chain-step.is-hit .ask-chain-state{color:var(--c-success);font-weight:var(--fw-medium)}.ask-chain-step.is-miss .ask-chain-dot{border-color:var(--c-danger)}.ask-chain-step.is-wait .ask-chain-dot{border-color:var(--c-warning);background:linear-gradient(90deg,var(--c-warning) 50%,transparent 50%)}.ask-chain-step.is-wait .ask-chain-state{color:var(--c-warning)}.ask-chain-step.is-off{color:var(--c-text-muted)}.ask-chain-step.is-off .ask-chain-dot{border-style:dashed}.ask-chain-hint{margin-bottom:var(--s-2)}.ask-tally i{font-style:normal}.floating-wrapper kbd{display:inline-flex;align-items:center;min-width:18px;height:18px;padding:0 4px;border:1px solid var(--c-border-base);border-bottom-width:2px;border-radius:var(--r-xs);background:var(--c-bg-subtle);font-family:var(--font-mono);font-size:var(--font-xs);color:var(--c-text-secondary)}.ai-explanation p{color:var(--c-text-secondary);font-size:12px;line-height:1.6}.ai-explanation .explanation-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.ai-explanation .explanation-pair{padding:10px 0;border-top:1px solid var(--c-border-base)}.ai-explanation .explanation-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;max-height:380px;overflow:auto;margin:6px 0 12px}.ai-explanation .explanation-image{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.ai-explanation .explanation-image img{max-width:100%;max-height:120px;object-fit:contain}.ai-explanation textarea{width:100%;resize:vertical}', ".question-tool{display:flex;flex-direction:column;gap:var(--s-3);height:100%}.qt-hint{margin:0;font-size:var(--font-sm);color:var(--c-text-muted)}.qt-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}.qt-strategy{display:inline-flex;align-items:center;gap:var(--s-3);font-size:var(--font-sm)}.qt-strategy-label{color:var(--c-text-secondary)}.qt-radio{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.qt-stats{font-size:var(--font-sm);color:var(--c-text-muted)}.qt-stats b{font-weight:var(--fw-semibold);color:var(--c-text-primary)}.qt-stats .qt-stat-error{color:var(--c-danger)}.qt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:360px;border:1px solid var(--c-border-base);border-radius:var(--r-md);overflow:hidden}.qt-textarea{width:100%;min-height:100%;padding:var(--s-3);border:0;border-right:1px solid var(--c-border-base);background:var(--c-bg-surface);color:var(--c-text-primary);font-family:var(--font-mono);font-size:var(--font-sm);line-height:1.7;resize:none}.qt-textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--c-primary-soft)}.qt-preview{margin:0;padding:0 var(--s-3);list-style:none;overflow:auto;background:var(--c-bg-subtle)}.qt-empty{padding:var(--s-8) 0;text-align:center;font-size:var(--font-sm);color:var(--c-text-muted)}.qt-row{display:flex;flex-direction:column;gap:4px;padding:var(--s-3) 0;border-bottom:1px solid var(--c-border-base);font-size:var(--font-sm)}.qt-row-head{display:flex;align-items:center;gap:var(--s-2)}.qt-title-no{min-width:20px;font-weight:var(--fw-semibold);color:var(--c-text-muted)}.qt-status{margin-left:auto;color:var(--c-text-muted)}.qt-row.is-create .qt-status{color:var(--c-success)}.qt-row.is-overwrite .qt-status{color:var(--c-warning)}.qt-row.is-error .qt-status{color:var(--c-danger);font-weight:var(--fw-medium)}.qt-question{margin:0;color:var(--c-text-primary);line-height:1.6;overflow-wrap:anywhere}.qt-options{display:flex;flex-wrap:wrap;gap:2px var(--s-3);color:var(--c-text-secondary)}.qt-options .is-true{color:var(--c-primary);font-weight:var(--fw-medium)}.qt-answer{margin:0;color:var(--c-text-secondary)}.qt-error{margin:0;padding-left:16px;color:var(--c-danger)}@container panel (max-width: 719px){.qt-grid{grid-template-columns:1fr}.qt-textarea{min-height:220px;border-right:0;border-bottom:1px solid var(--c-border-base)}}", ".log-page{display:flex;flex-direction:column;gap:var(--s-2)}.log-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);padding-bottom:var(--s-2);border-bottom:1px solid var(--c-border-base)}.log-count{font-size:var(--font-sm);color:var(--c-text-muted)}.log-list{margin:0;padding:0;list-style:none}.log-row{display:grid;grid-template-columns:148px 52px minmax(0,1fr);align-items:baseline;gap:var(--s-3);padding:6px 0;border-bottom:1px solid var(--c-border-subtle);font-size:var(--font-sm)}.log-time{color:var(--c-text-muted)}.log-level{display:inline-flex;align-items:center;gap:5px;color:var(--c-text-secondary)}.log-level i{width:6px;height:6px;border-radius:50%;background:var(--c-text-disabled)}.log-row-success .log-level i{background:var(--c-success)}.log-row-warning .log-level{color:var(--c-warning)}.log-row-warning .log-level i{background:var(--c-warning)}.log-row-error .log-level{color:var(--c-danger)}.log-row-error .log-level i{background:var(--c-danger)}.log-msg{min-width:0;color:var(--c-text-primary);line-height:1.5;overflow-wrap:anywhere}.log-empty{margin:var(--s-6) 0;text-align:center;font-size:var(--font-sm);color:var(--c-text-muted)}@container panel (max-width: 719px){.log-row{grid-template-columns:52px minmax(0,1fr)}.log-time{grid-column:1 / -1}}", ".lib-area{grid-template-rows:auto minmax(0,1fr) auto}.lib-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--c-border-base)}.lib-search{display:flex;align-items:center;gap:6px;flex:1 1 220px;min-width:0;height:var(--control-h);padding:0 var(--s-3);border:1px solid var(--c-border-base);border-radius:var(--r-sm);background:var(--c-bg-surface);color:var(--c-text-muted);transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}.lib-search:focus-within{border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}.lib-search svg{flex:none;width:15px;height:15px}.lib-search input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;color:var(--c-text-primary)}.lib-search-state{font-size:var(--font-xs);white-space:nowrap}.lib-chips{display:flex;flex-wrap:wrap;gap:4px}.lib-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 var(--s-2);border:1px solid var(--c-border-base);border-radius:var(--r-full);background:var(--c-bg-surface);font-size:var(--font-sm);color:var(--c-text-secondary)}.lib-chip:hover{border-color:var(--c-border-strong);color:var(--c-text-primary)}.lib-chip.is-on{border-color:var(--c-text-primary);background:var(--c-text-primary);color:var(--c-text-inverse)}.lib-chip.is-scope{border-style:dashed;border-color:var(--c-primary);color:var(--c-primary)}.lib-chip.is-scope.is-on{border-style:solid;background:var(--c-primary);border-color:var(--c-primary);color:var(--c-on-primary)}.lib-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);min-height:0}.lib-list{padding:var(--s-1) 0}.lib-row{margin:0 var(--s-1)}.lib-row-main{display:grid;grid-template-columns:52px minmax(0,1fr);gap:1px var(--s-2);width:100%;padding:7px var(--s-2);border:0;border-radius:var(--r-sm);background:none;text-align:left}.lib-row-main:hover{background:var(--c-bg-hover)}.lib-row.is-current>.lib-row-main{background:var(--c-bg-selected)}.lib-row-type{grid-row:span 2;padding-top:1px;font-size:var(--font-xs);color:var(--c-text-muted)}.lib-row-stem{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c-text-primary)}.lib-row-answer{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-sm);color:var(--c-text-muted)}.lib-row-inline{display:none}.lib-more{display:flex;width:calc(100% - 16px);margin:var(--s-2) var(--s-2) var(--s-3)}.lib-pane{padding:var(--s-4) var(--s-6) var(--s-6);border-left:1px solid var(--c-border-base)}.lib-pane-empty{margin:var(--s-8) 0;text-align:center;color:var(--c-text-muted)}@container panel (max-width: 719px){.lib-split{grid-template-columns:1fr}.lib-pane{display:none}.lib-row.is-current .lib-row-inline{display:block;padding:var(--s-2) var(--s-3) var(--s-4) calc(52px + var(--s-4))}}.lib-detail-head{display:flex;align-items:center;gap:var(--s-1);margin-bottom:var(--s-3)}.lib-detail-spacer{flex:1}.lib-detail-stem img{max-width:100%;height:auto;vertical-align:middle;border-radius:var(--r-xs)}.lib-detail-stem{margin-bottom:var(--s-3);font-size:var(--font-md);line-height:1.7;overflow-wrap:anywhere}.lib-detail-sub{margin-bottom:var(--s-3)}.lib-detail-sub-title{margin-bottom:6px;font-weight:var(--fw-medium)}.lib-detail-answer{margin-top:var(--s-5)}.lib-detail-answer-list{display:flex;flex-wrap:wrap;gap:4px}.lib-answer-chip{padding:2px var(--s-2);border-radius:var(--r-xs);background:var(--c-bg-selected);color:var(--c-primary);font-weight:var(--fw-medium)}.floating-wrapper .highlight{padding:0 1px;border-radius:2px;background:var(--c-warning-soft);color:inherit}.lib-empty{display:flex;flex-direction:column;align-items:center;gap:var(--s-2);padding:var(--s-10) var(--s-6);text-align:center;color:var(--c-text-muted)}.lib-empty p{margin:0;font-weight:var(--fw-medium);color:var(--c-text-primary)}.lib-empty span{max-width:320px;font-size:var(--font-sm)}.lib-empty-icon{width:28px;height:28px}.lib-count{font-size:var(--font-sm);color:var(--c-text-muted)}.lib-count b{color:var(--c-text-primary);font-weight:var(--fw-semibold)}.lib-uploading{margin-left:var(--s-2);color:var(--c-primary)}.lib-file-input{display:none}.lib-menu{min-width:240px}.lib-drop{position:absolute;inset:var(--s-2);z-index:var(--z-overlay);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-2);border:2px dashed var(--c-primary);border-radius:var(--r-md);background:color-mix(in srgb,var(--c-bg-base) 88%,transparent);color:var(--c-primary);pointer-events:none}.lib-drop svg{width:28px;height:28px}.lib-drop p{margin:0;font-weight:var(--fw-medium)}.lib-area .area-sheet-body .question-tool{padding:var(--s-4)}", ".settings-area{grid-template-columns:200px minmax(0,1fr)}.settings-nav{display:flex;flex-direction:column;gap:1px;padding:var(--s-3) var(--s-2);border-right:1px solid var(--c-border-base);background:var(--c-bg-subtle)}.settings-search{flex:none;margin-bottom:var(--s-2)}.settings-nav-item{display:flex;align-items:center;gap:var(--s-2);height:30px;padding:0 var(--s-2);border:0;border-radius:var(--r-sm);background:none;color:var(--c-text-secondary);text-align:left}.settings-nav-item svg{flex:none;width:16px;height:16px;color:var(--c-text-muted)}.settings-nav-item span{flex:1}.settings-nav-item:hover{background:var(--c-bg-hover);color:var(--c-text-primary)}.settings-nav-item.is-active{background:var(--c-bg-surface);color:var(--c-text-primary);font-weight:var(--fw-medium);box-shadow:inset 0 0 0 1px var(--c-border-base)}.settings-nav-item.is-active svg{color:var(--c-primary)}.settings-nav-chevron{display:none}.settings-nav-empty{margin:var(--s-3) var(--s-2);font-size:var(--font-sm);color:var(--c-text-muted)}.settings-pane{padding:var(--s-5) var(--s-6) var(--s-8)}.settings-back{display:none;margin:0 0 var(--s-2) -6px}.settings-pane-head{margin-bottom:var(--s-3)}.settings-pane-head h2{margin:0;font-size:var(--font-lg);font-weight:var(--fw-semibold)}.settings-pane-head p{margin:2px 0 0;font-size:var(--font-sm);color:var(--c-text-muted)}.settings-group-title{margin-top:var(--s-6);padding-bottom:var(--s-1);border-bottom:1px solid var(--c-border-base)}.settings-pane-head+.settings-group-title{margin-top:var(--s-2)}.settings-notice-body{font-size:var(--font-sm);line-height:1.7;color:var(--c-text-secondary)}.settings-notice-body img{max-width:100%;height:auto}@container panel (max-width: 719px){.settings-area{grid-template-columns:1fr}.settings-nav{border-right:0;background:var(--c-bg-base);padding:var(--s-3) var(--s-3)}.settings-nav-item{height:40px;border-bottom:1px solid var(--c-border-subtle);border-radius:0}.settings-nav-item.is-active{background:none;box-shadow:none;font-weight:var(--fw-regular)}.settings-nav-chevron{display:block}.settings-area.is-drilled .settings-nav{display:none}.settings-area:not(.is-drilled) .settings-pane{display:none}.settings-back{display:inline-flex}.settings-pane{padding:var(--s-3) var(--s-4) var(--s-6)}}" ].join("\n"), Qv = "__aiAskHookedXHRSend", installXHRHook = (e, t) => {
     const n = Object.getOwnPropertyDescriptor(e.prototype, "send"), a = (null == n ? void 0 : n.value) ?? e.prototype.send;
-    if ("function" == typeof (r = a) && true === r[Gv]) return false;
+    if ("function" == typeof (r = a) && true === r[Qv]) return false;
     var r;
     if ("function" != typeof a) return false;
     if (false === (null == n ? void 0 : n.configurable) && false === n.writable) return false;
@@ -21671,7 +21626,7 @@
         t.call(this, this);
       })), i.call(this, e);
     };
-    return Object.defineProperty(hookedSend, Gv, {
+    return Object.defineProperty(hookedSend, Qv, {
       value: true
     }), Object.defineProperty(e.prototype, "send", {
       configurable: false,
@@ -21680,19 +21635,19 @@
     }), true;
   }, get_href = () => location.href, comHook = () => {
     if (hookXHR(), /onlineexamh5new.zhihuishu.com/i.test(get_href())) {
-      const e = G.yxyz;
-      G.yxyz = function(t, n) {
-        !G.yxyzpush && (G.yxyzpush = []);
+      const e = K.yxyz;
+      K.yxyz = function(t, n) {
+        !K.yxyzpush && (K.yxyzpush = []);
         let a = e(t, n);
-        return G.yxyzpush.push({
+        return K.yxyzpush.push({
           ...t,
           data: a
         }), a;
       };
     }
     if (/icve.com.cn/i.test(get_href()) || /courshare.cn/i.test(get_href()) || /webtrn.cn/i.test(get_href())) {
-      const e = G.open;
-      G.open = function() {
+      const e = K.open;
+      K.open = function() {
         return arguments[2] = "", e.apply(this, arguments);
       };
     }
@@ -21704,7 +21659,7 @@
       };
     }
     if (/91huayi.com/i.test(get_href())) {
-      const e = G.$, t = null == e ? void 0 : e.cookie;
+      const e = K.$, t = null == e ? void 0 : e.cookie;
       "function" == typeof t && (e.cookie = function(e, n, a) {
         return "string" == typeof e && e.startsWith("switchTime") && void 0 !== n ? (n = void 0, 
         t.apply(this, [ e, n, a ])) : t.apply(this, arguments);
@@ -21717,7 +21672,7 @@
        case /geovisearth\.com/i.test(location.host):
         if (4 === this.readyState && this.responseURL && this.responseURL.includes("/education/exam/startExam")) try {
           const e = "string" == typeof this.response ? this.response : this.responseText, t = JSON.parse(e), n = t && t.data ? Object.values(t.data) : [];
-          n.length > 0 && (G.antaiques = n, n.length, waitUntil((() => z(".n-card.n-modal .el-carousel__item").length > 0), {
+          n.length > 0 && (K.antaiques = n, n.length, waitUntil((() => j(".n-card.n-modal .el-carousel__item").length > 0), {
             timeout: 15e3
           }).then((() => vuePageChange())).catch((() => {})));
         } catch (a) {}
@@ -21728,7 +21683,7 @@
           const e = "string" == typeof this.response ? this.response : this.responseText;
           if (!e || !e.includes("workExamParts")) break;
           const t = JSON.parse(e), n = t.rt || t, a = extractZhihuishuExamQuestions(n).length;
-          a > 0 && (G.zhsques = n);
+          a > 0 && (K.zhsques = n);
         } catch (a) {}
         break;
 
@@ -21757,43 +21712,43 @@
             return Array.isArray(l) && l.length <= 500 ? l : [];
           })(this.responseURL, e.length <= 2097152 ? JSON.parse(e) : null, location.href);
           if (null === t) break;
-          G.qsques = t, t.length;
+          K.qsques = t, t.length;
         } catch {
-          G.qsques = [];
+          K.qsques = [];
         }
         break;
 
        case /bgzk-edu\.cn/i.test(location.host):
         if (4 === this.readyState && this.responseURL && this.responseURL.includes("/student/course/quiz/detail")) try {
           const t = "string" == typeof this.response ? this.response : this.responseText, n = JSON.parse(t), a = null == (e = null == n ? void 0 : n.data) ? void 0 : e.studentQuestions;
-          Array.isArray(a) && a.length > 0 && (G.bgzkquiz = n.data, G.bgzkques = a, a.length);
+          Array.isArray(a) && a.length > 0 && (K.bgzkquiz = n.data, K.bgzkques = a, a.length);
         } catch (a) {}
         break;
 
        case /cce.org.uooconline.com/i.test(get_href()):
         if (4 === this.readyState && this.responseURL && this.responseURL.includes("/exam/view?cid=")) try {
           const e = JSON.parse(this.response);
-          (null == (t = null == e ? void 0 : e.data) ? void 0 : t.questions) && (G.cceques = e.data.questions);
+          (null == (t = null == e ? void 0 : e.data) ? void 0 : t.questions) && (K.cceques = e.data.questions);
         } catch {}
         break;
 
        case /cj-edu.com/i.test(get_href()):
         if (4 === this.readyState && this.responseURL && this.responseURL.includes("api/student/getHomeworkStudentInfo.do")) try {
           const e = JSON.parse(this.response);
-          void 0 !== (null == e ? void 0 : e.data) && (G.cjques = e.data);
+          void 0 !== (null == e ? void 0 : e.data) && (K.cjques = e.data);
         } catch {}
         break;
 
        case /gxk.yxlearning.com/i.test(get_href()):
         if (4 === this.readyState && this.responseURL && this.responseURL.includes("cms/paper/start-do-paper-or-test.gson")) try {
           const e = JSON.parse(this.response);
-          void 0 !== (null == (n = null == e ? void 0 : e.attribute) ? void 0 : n.data) && (G.yxques = e.attribute.data);
+          void 0 !== (null == (n = null == e ? void 0 : e.attribute) ? void 0 : n.data) && (K.yxques = e.attribute.data);
         } catch {}
       }
     }));
-  }, Vv = [ "copy", "cut", "paste", "selectstart", "contextmenu" ], Wv = new Set([ "text", "password", "email", "search", "url", "tel", "number" ]), isTextControl = e => {
+  }, Jv = [ "copy", "cut", "paste", "selectstart", "contextmenu" ], Zv = new Set([ "text", "password", "email", "search", "url", "tel", "number" ]), isTextControl = e => {
     const t = null == e ? void 0 : e.nodeName;
-    return "TEXTAREA" === t || "INPUT" === t && Wv.has(e.type);
+    return "TEXTAREA" === t || "INPUT" === t && Zv.has(e.type);
   };
 
   (e => {
@@ -21801,11 +21756,11 @@
     const t = e, n = getRuntime();
     "function" != typeof n.GM_xmlhttpRequest && (n.GM_xmlhttpRequest = t), n.GM || (n.GM = {}), 
     "function" != typeof n.GM.xmlHttpRequest && (n.GM.xmlHttpRequest = t);
-  })(K);
+  })(G);
 
   const loadVue = () => {
     var e;
-    const t = pinia.createPinia(), n = vue.createApp(Bv);
+    const t = pinia.createPinia(), n = vue.createApp(Vv);
     n.use(t);
     const a = document.createElement("div"), r = document.createElement("div");
     r.id = "AiAskApp", ((e, t) => {
@@ -21816,7 +21771,7 @@
       } catch {
         return false;
       }
-    })(window, ga.iframe) ? (r.id = "AiAskAppTop", null == (e = window.top) || e.document.body.appendChild(a)) : document.body.append(a);
+    })(window, wa.iframe) ? (r.id = "AiAskAppTop", null == (e = window.top) || e.document.body.appendChild(a)) : document.body.append(a);
     const i = a.attachShadow({
       mode: "closed"
     });
@@ -21827,16 +21782,16 @@
       }, stopSelectionChange = n => {
         n.target === t && t.activeElement === e.host && isTextControl(e.activeElement) && n.stopPropagation();
       };
-      for (const a of Vv) e.addEventListener(a, stopEditingEvent);
+      for (const a of Jv) e.addEventListener(a, stopEditingEvent);
       return null == n || n.addEventListener("selectionchange", stopSelectionChange, true), 
       () => {
-        for (const t of Vv) e.removeEventListener(t, stopEditingEvent);
+        for (const t of Jv) e.removeEventListener(t, stopEditingEvent);
         null == n || n.removeEventListener("selectionchange", stopSelectionChange, true);
       };
     }(i);
     try {
       const e = document.createElement("style");
-      e.textContent = Kv, i.appendChild(e);
+      e.textContent = Wv, i.appendChild(e);
     } catch (o) {
       console.error("应用样式表时出错:", o);
     }
@@ -21847,20 +21802,20 @@
     };
   };
 
-  let Qv = null, Jv = false;
+  let Xv = null, Yv = false;
 
   const installHooks = () => {
-    Jv || isPageClaimedByNewLine(document) || (Jv = true, comHook(), aa.filter((e => isRuleMatched(e) && e.hook)).forEach((e => {
+    Yv || isPageClaimedByNewLine(document) || (Yv = true, comHook(), sa.filter((e => isRuleMatched(e) && e.hook)).forEach((e => {
       e.hook();
     })));
   }, run = () => {
     if (isPageClaimedByNewLine(document)) return;
-    if (Qv) return;
+    if (Xv) return;
     var e;
     installHooks(), (e = document.createElement("iframe")).style.display = "none", document.body.appendChild(e), 
     window.console = e.contentWindow.console;
-    (G === G.top || [ /\/work\/doHomeWorkNew/i, /selectWorkQuestionYiPiYue/i, /page\/quiz\/stu\/answerQuestion2/i, /page\/active\/stuActiveList/i, /uooconline.com/i, /edu-edu.com/i, /hblearning\/exam\/portal\/exam.jsp/i ].some((e => e.test(location.href))) || aa.some((e => "hook" !== e.type && isRuleMatched(e)))) && (Qv = loadVue(), 
-    parseRule(aa));
+    (K === K.top || [ /\/work\/doHomeWorkNew/i, /selectWorkQuestionYiPiYue/i, /page\/quiz\/stu\/answerQuestion2/i, /page\/active\/stuActiveList/i, /uooconline.com/i, /edu-edu.com/i, /hblearning\/exam\/portal\/exam.jsp/i ].some((e => e.test(location.href))) || sa.some((e => "hook" !== e.type && isRuleMatched(e)))) && (Xv = loadVue(), 
+    parseRule(sa));
   }, watchOwnership = () => {
     const e = ((e, t, n = ("undefined" == typeof MutationObserver ? void 0 : MutationObserver)) => {
       let a = isPageClaimedByNewLine(e);
@@ -21874,19 +21829,19 @@
       }));
       return s.observe(r, {
         attributes: true,
-        attributeFilter: [ Fn ]
+        attributeFilter: [ Kn ]
       }), () => {
         i = true, s.disconnect();
       };
     })(document, (e => {
       var t, n;
-      e ? Qv && (null == (t = getAskStore()) || t.pause(), null == (n = null == getAiStore ? void 0 : getAiStore()) || n.cancelOperations(), 
-      Qv.stopEditingProtection(), Qv.app.unmount(), Qv.main_root.remove(), Qv = null) : run();
+      e ? Xv && (null == (t = getAskStore()) || t.pause(), null == (n = null == getAiStore ? void 0 : getAiStore()) || n.cancelOperations(), 
+      Xv.stopEditingProtection(), Xv.app.unmount(), Xv.main_root.remove(), Xv = null) : run();
     }));
     window.addEventListener("pagehide", (t => {
       var n, a;
       null == (n = getAskStore()) || n.pause(), null == (a = null == getAiStore ? void 0 : getAiStore()) || a.cancelOperations(), 
-      t.persisted || (e(), null == Qv || Qv.stopEditingProtection());
+      t.persisted || (e(), null == Xv || Xv.stopEditingProtection());
     }));
   };
 
