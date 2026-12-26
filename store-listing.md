@@ -87,3 +87,7 @@ Chrome 的扩展管理页地址是 `chrome://extensions/`。找不到面板时�
 - QQ 群：723753744
 
 本脚本仅供学习与交流使用，答案不保证正确。请遵守目标平台的使用规则，自行核对并承担使用后果。
+
+## 维护者验证
+
+在源码仓库推送受信提交后，运行 `./scripts/local-ci.sh --scope full --publish-status`。合并前确认 PR 最新提交的 GitHub Commit Status `local-ci/verified` 为绿色。日常 CI 在本机运行，GitHub Actions 仅手动补跑 CI。
